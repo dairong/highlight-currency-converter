@@ -119,7 +119,9 @@ European Central Bank's daily feed and serves it as JSON. If a custom
 server cannot be reached or does not have the pair, the extension
 falls back to Frankfurter. A custom rate server is optional and used
 at your own risk: only point the extension at a server you trust,
-since its rates are what you will see.
+since its rates are what you will see. The server must send CORS
+headers, as the included Worker does; the extension does not request
+extra site permissions for custom servers.
 
 ## Privacy
 
