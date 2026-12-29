@@ -94,11 +94,14 @@ function loadBackground(options = {}) {
       getURL: (p) => "chrome-extension://test/" + p
     },
     commands: { onCommand: { addListener: () => {} } },
-    tabs: {
+    tabs: Object.assign({
       query: () => Promise.resolve([]),
+      get: () => Promise.resolve(null),
       sendMessage: () => Promise.reject(new Error("no tab"))
-    },
-    scripting: { executeScript: () => Promise.reject(new Error("no tab")) },
+    }, options.tabs || {}),
+    scripting: Object.assign(
+      { executeScript: () => Promise.reject(new Error("no tab")) },
+      options.scripting || {}),
     windows: { create: () => Promise.resolve({}) },
     action: {},
     i18n: {
@@ -403,6 +406,57 @@ test("top menu item names only the target and defaults are forceable", async () 
   const ids = menus.map((menu) => menu.id);
   assert.ok(ids.includes("from-CAD-USD"), "explicit default from item");
   assert.ok(ids.includes("to-CAD-USD"), "explicit default to item");
+});
+
+test("page context menu offers whole-page conversion to the target", async () => {
+  const menus = await buildMenusFor("CAD", "EUR");
+  const item = menus.find((menu) => menu.id === "convert-page");
+  assert.ok(item, "page conversion menu item missing");
+  assert.deepEqual(Array.from(item.contexts), ["page"]);
+  assert.match(item.title, /EUR/);
+  assert.equal(new Set(menus.map((menu) => menu.id)).size, menus.length);
+});
+
+test("the conversion card can start whole-page conversion for its tab", async () => {
+  const calls = { get: [], sent: [], injected: [] };
+  const { state } = loadBackground({
+    sync: { from: "CAD", to: "USD" },
+    tabs: {
+      query: () => { throw new Error("should use the sender tab"); },
+      get: (id) => {
+        calls.get.push(id);
+        return Promise.resolve({ id, url: "https://example.com/" });
+      },
+      sendMessage: (tabId, message, options) => {
+        calls.sent.push([tabId, message.type, options]);
+        if (message.type === "annotatePage") {
+          return Promise.resolve(
+            { ok: true, count: 2, capped: false, top: true });
+        }
+        return Promise.resolve({ ok: true });
+      }
+    },
+    scripting: {
+      executeScript: (options) => {
+        calls.injected.push(options);
+        return Promise.resolve([{ frameId: 0 }]);
+      }
+    }
+  });
+  const contentSender = {
+    id: "test-extension-id",
+    url: "https://example.com/",
+    tab: { id: 7 }
+  };
+  const response = await sendMessage(state,
+    { type: "annotatePage", to: "USD" }, contentSender);
+  assert.equal(response.ok, true);
+  assert.equal(response.result.count, 2);
+  assert.ok(calls.get.length > 0 && calls.get.every((id) => id === 7));
+  assert.equal(calls.injected[0].target.tabId, 7);
+  assert.equal(calls.injected[0].target.allFrames, true);
+  assert.ok(calls.sent.some(([tabId, type]) =>
+    tabId === 7 && type === "annotatePage"));
 });
 
 test("implausible rates and impossible dates are rejected", async () => {

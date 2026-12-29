@@ -43,9 +43,11 @@ tracking of any kind.
   dozen characters on each side, locally, to see whether a currency
   marker sits next to the number, and it may expand your highlight to
   include that marker. Whole-page conversion, started only by clicking
-  Convert prices on this page in the popup, reads the visible text of
-  the current page locally to find explicitly marked prices and draw
-  converted chips beside them; Turn off removes the chips. It does not
+  Convert prices on this page in the popup, the matching button on the
+  conversion card, or the matching page context menu item, reads the
+  visible text of the current page locally to find explicitly marked
+  prices and draw converted chips beside them; Turn off removes the
+  chips. It does not
   record or transmit page content. The chips themselves are drawn on
   the page, so the site can see the converted values shown, the same
   way it can see anything else rendered in its page. The extension

@@ -55,6 +55,8 @@ button.action { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; border:
   color: #17202a; border-radius: 9px; padding: 7px 10px; font-size: 13px; font-weight: 600;
   cursor: pointer; font-family: inherit; }
 button.action:hover { background: #e8eff3; }
+button.action.page-action { flex-basis: 100%; }
+button.action:disabled { opacity: 0.5; cursor: default; }
 .spinner { width: 18px; height: 18px; margin: 10px 0 6px; border-radius: 50%;
   border: 2.5px solid #dce6ec; border-top-color: #0f766e; animation: spin 700ms linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -356,6 +358,7 @@ button.action:hover { background: #e8eff3; }
         escapeHtml(t("swap", [], "Swap")) + "</button>" +
       '<button class="action" data-action="make-default">' +
         escapeHtml(t("makeDefault", [], "Make default")) + "</button>" +
+      '<button class="action page-action" data-action="convert-page"></button>' +
       "</div></div>";
     document.documentElement.appendChild(host);
     document.addEventListener("mousedown", onOutsideClick, true);
@@ -375,7 +378,8 @@ button.action:hover { background: #e8eff3; }
       meta: root.querySelector(".meta"),
       actions: root.querySelector(".actions"),
       copyButton: root.querySelector('[data-action="copy"]'),
-      makeDefaultButton: root.querySelector('[data-action="make-default"]')
+      makeDefaultButton: root.querySelector('[data-action="make-default"]'),
+      convertPageButton: root.querySelector('[data-action="convert-page"]')
     };
     CurrencyLib.fillCurrencySelect(els.fromSelect, true);
     CurrencyLib.fillCurrencySelect(els.toSelect, true);
@@ -387,6 +391,7 @@ button.action:hover { background: #e8eff3; }
       else if (action === "swap") swap();
       else if (action === "copy") copyResult();
       else if (action === "make-default") makeDefault();
+      else if (action === "convert-page") convertAllOnPage();
     });
     root.addEventListener("change", function (event) {
       if (!state) return;
@@ -537,6 +542,11 @@ button.action:hover { background: #e8eff3; }
       isDefault && !state.defaultSaved ? "none" : "";
     els.makeDefaultButton.textContent = state.defaultSaved ||
       t("makeDefault", [], "Make default");
+    if (state.to) {
+      els.convertPageButton.textContent = t("convertPageTo", [state.to],
+        "Convert prices on this page to $1");
+    }
+    els.convertPageButton.disabled = Boolean(state.pageBusy);
 
     var liveRect = selectionRect();
     if (liveRect) state.rect = liveRect;
@@ -558,6 +568,28 @@ button.action:hover { background: #e8eff3; }
           current.defaultSaved = t("couldNotSave", [], "Could not save");
         }
         render();
+      }
+    );
+  }
+
+  function convertAllOnPage() {
+    if (!state || !state.to || state.pageBusy) return;
+    var current = state;
+    current.pageBusy = true;
+    render();
+    chrome.runtime.sendMessage(
+      { type: "annotatePage", to: current.to },
+      function (response) {
+        if (state !== current) return;
+        current.pageBusy = false;
+        if (chrome.runtime.lastError || !response || !response.ok) {
+          current.error = (response && response.error) ||
+            t("pageConvertUnavailable", [],
+              "Price conversion is not available on this page.");
+          render();
+          return;
+        }
+        removeCard();
       }
     );
   }
@@ -636,7 +668,8 @@ button.action:hover { background: #e8eff3; }
       rate: null,
       date: null,
       stale: false,
-      copied: null
+      copied: null,
+      pageBusy: false
     };
     loadRate();
   }
@@ -652,18 +685,20 @@ button.action:hover { background: #e8eff3; }
       error: error,
       rate: null,
       copied: null,
-      defaultSaved: null
+      defaultSaved: null,
+      pageBusy: false
     };
     render();
   }
 
 
   /* ---------------- Whole-page annotate-beside mode ----------------
-   * Manual and per page only, started from the popup. The site's
-   * prices are never edited: a chip with the converted value and its
-   * unit is inserted after each explicitly marked price, and Turn
-   * off removes every chip, restoring the page text exactly. Bare numbers
-   * and a bare "$" are skipped, as in lib.scanPrices.
+   * Manual and per page only, started from the popup, the conversion
+   * card, or the page context menu. The site's prices are never
+   * edited: a chip with the converted value and its unit is inserted
+   * after each explicitly marked price, and Turn off removes every
+   * chip, restoring the page text exactly. Bare numbers and a bare
+   * "$" are skipped, as in lib.scanPrices.
    */
   var pageMode = null;
   var PAGE_MAX_NODES = 15000;
