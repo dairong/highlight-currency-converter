@@ -107,7 +107,8 @@ Tools, under the Productivity group, as selected in the dashboard.
   real captures and ready for the next submission:
   1. `01-conversion-card.png`: yen price highlighted on a booking page,
      USD conversion card open next to it.
-  2. `02-popup-settings.png`: toolbar popup with Settings open.
+  2. `02-popup-settings.png`: popup opened by clicking the extension
+     icon, with Settings open. The popup is also the settings page.
   3. `03-card-cad-eur.png`: CAD price highlighted, EUR card open.
   The older context-menu screenshot was dropped rather than refreshed,
   since it predated the current menu label and the three captures above

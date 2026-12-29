@@ -62,7 +62,10 @@ way rather than from the Web Store.
 
 <img src="docs/assets/card-cad-eur.png" alt="Conversion card showing a Canadian dollar price converted to euros, with Copy, Swap, and Make default buttons" width="640">
 
-<img src="docs/assets/popup-settings.png" alt="Toolbar popup converting an amount, with the Settings section open below" width="420">
+Clicking the extension icon opens this popup. It converts amounts and
+is also the settings page.
+
+<img src="docs/assets/popup-settings.png" alt="Popup opened by clicking the extension icon, converting an amount with Settings open below. This popup is also the settings page." width="420">
 
 Thirty currencies are supported: CAD, USD, EUR, GBP, AUD, NZD, JPY,
 CHF, CNY, HKD, SGD, MXN, BRL, INR, KRW, ZAR, SEK, NOK, DKK, PLN, CZK,
