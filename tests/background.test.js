@@ -25,8 +25,7 @@ const RATES = {
   JPY: 168.2, CHF: 0.941, CNY: 7.72, HKD: 8.31, SGD: 1.435, MXN: 21.5,
   BRL: 6.06, INR: 90.5, KRW: 1470, ZAR: 18.2, SEK: 11.1, NOK: 11.4,
   DKK: 7.46, PLN: 4.31, CZK: 25.1, HUF: 395, ILS: 3.65, TRY: 36.5,
-  THB: 36.8, MYR: 4.72, IDR: 16800, PHP: 62.5, ISK: 138, RON: 4.97,
-  BGN: 1.956
+  THB: 36.8, MYR: 4.72, IDR: 16800, PHP: 62.5, ISK: 138, RON: 4.97
 };
 
 function frankfurterRows() {
@@ -321,6 +320,19 @@ test("oversized rate responses are refused", async () => {
   assert.equal(response.ok, false);
 });
 
+test("a table missing most currencies is rejected", async () => {
+  const rows = frankfurterRows().slice(0, 5);
+  const { state } = loadBackground({
+    fetch: () => Promise.resolve({
+      ok: true, status: 200,
+      text: () => Promise.resolve(JSON.stringify(rows))
+    })
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, false);
+});
+
 test("non-date strings from a rate server are not propagated", async () => {
   const rows = frankfurterRows().map((row) => ({
     ...row, date: "<img src=x onerror=alert(1)>"
@@ -353,8 +365,26 @@ test("content scripts cannot change the rate server", async () => {
   assert.equal(pair.ok, true);
 });
 
-test("a table missing a supported currency is rejected", async () => {
-  const rows = frankfurterRows().filter((row) => row.quote !== "BGN");
+test("a table missing one currency still converts other pairs", async () => {
+  // Regression: BGN retired from the ECB list and the all-currencies
+  // requirement broke every conversion in 1.4.0.
+  const rows = frankfurterRows().filter((row) => row.quote !== "RON");
+  const { state } = loadBackground({
+    fetch: () => Promise.resolve({
+      ok: true, status: 200,
+      text: () => Promise.resolve(JSON.stringify(rows))
+    })
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, true);
+  const missing = await sendMessage(state,
+    { type: "getRate", from: "RON", to: "USD" });
+  assert.equal(missing.ok, false);
+});
+
+test("a table missing most currencies is rejected", async () => {
+  const rows = frankfurterRows().slice(0, 5);
   const { state } = loadBackground({
     fetch: () => Promise.resolve({
       ok: true, status: 200,
