@@ -12,6 +12,16 @@
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
 
+## 1.5.1 (December 29, 2026)
+
+Whole-page conversion is now also offered from the conversion card and
+the page context menu, so converting every explicitly marked price on
+a page does not require opening the toolbar popup. The card button uses
+the card's current target currency; the context menu item uses the
+saved default target. Both convert prices in every detected source
+currency, keep the site's original prices untouched, and leave Turn off
+on the floating bar. No new permissions or privacy change.
+
 ## 1.5.0 (December 29, 2026)
 
 Whole-page annotate-beside prototype (issue #18, open for local

@@ -64,12 +64,14 @@ way rather than from the Web Store.
 - **Toolbar popup:** type an amount and convert it directly. Opening
   the popup also prefills the amount from your current page selection
   when there is one.
-- **Whole page:** in the toolbar popup, **Convert prices on this page**
-  annotates every explicitly marked price on the current page with a
-  small chip beside it showing the converted value and its unit, for
-  example `≈ $166.00 USD`. The site's original prices stay exactly as
-  written, a floating bar shows the count and rate date, and **Turn
-  off** removes every chip. It runs only when you click it, on that
+- **Whole page:** **Convert prices on this page** in the toolbar
+  popup, the matching button on the conversion card, or the page
+  right-click menu annotates every explicitly marked price on the
+  current page, in every detected source currency, with a small chip
+  beside it showing the converted value and its unit, for example
+  `≈ $166.00 USD`. The site's original prices stay exactly as written,
+  a floating bar shows the count, target, and rate date, and **Turn
+  off** removes every chip. It runs only when you invoke it, on that
   page only: there is no automatic conversion and no per-site memory.
   Bare numbers and a bare `$` are skipped, because on a whole page
   there is no selection or default to disambiguate them.
@@ -143,13 +145,14 @@ extra site permissions for custom servers.
 No data collection, no analytics, no advertising, no tracking. The
 highlighted amount is converted locally and never sent anywhere. Whole-page
 conversion reads the visible text of the current page locally, only
-after you click it in the popup, and sends none of it anywhere. The
+after you ask for it from the popup, the conversion card, or the page
+context menu, and sends none of it anywhere. The
 only network request is the public daily rate table described above,
 which contains no amount, no currency pair, and no highlighted text,
 unless you configure your own rate server. Page access is temporary
 and user-invoked: the card is drawn only after you use the right-click
 item or keyboard shortcut on that page, and whole-page chips appear
-only after you click Convert prices on this page in the popup. See [PRIVACY.md](PRIVACY.md)
+only after you invoke whole-page conversion there. See [PRIVACY.md](PRIVACY.md)
 for the full policy.
 
 Permissions, in plain terms: context menus and storage for the menu

@@ -2,6 +2,7 @@
 
 Date: December 29, 2026
 Status: variant B prototype implemented in 1.5.0 under issue #18,
+extended with card and page context-menu entry points in 1.5.1,
 open for local testing. This document is the design analysis behind
 that decision, kept so the reasoning is not lost.
 
@@ -128,5 +129,7 @@ follows the shared technical design above: popup entry point using
 the popup's To currency, explicit markers only, bare dollar skipped,
 split-element assembly, caps, debounced mutation observer with a
 circuit breaker, all-frames injection with aggregated count, floating
-bar with Turn off, and no new permissions. Inline replacement and
-automatic per-site conversion remain off the table.
+bar with Turn off, and no new permissions. 1.5.1 adds the same action
+to the conversion card (using the card's current target) and to the
+page context menu (using the saved default target). Inline replacement
+and automatic per-site conversion remain off the table.

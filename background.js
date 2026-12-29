@@ -144,6 +144,15 @@ function buildMenus(settings) {
       title: t("menuSettings", [], "Settings..."),
       contexts: ["selection", "action"]
     });
+    // Whole-page conversion is also reachable without opening the
+    // popup, from the page context menu. It uses the saved target
+    // currency, the same one the menu labels already track.
+    createMenuItem({
+      id: "convert-page",
+      title: t("convertPageTo", [settings.to],
+        "Convert prices on this page to $1"),
+      contexts: ["page"]
+    });
   });
 }
 
@@ -541,6 +550,12 @@ chrome.contextMenus.onClicked.addListener(function (info, tab) {
     });
     return;
   }
+  if (info.menuItemId === "convert-page") {
+    getSettings().then(function (settings) {
+      return annotateActiveTab(settings.to, tab && tab.id);
+    }).catch(function () { /* restricted page or tab changed */ });
+    return;
+  }
   var match = /^(?:from|to)-([A-Z]{3})-([A-Z]{3})$/.exec(info.menuItemId);
   if (match) {
     convertSelectionText(text, tab, match[1], match[2], false, null, info.frameId);
@@ -589,17 +604,20 @@ chrome.commands.onCommand.addListener(function (command) {
  * host permissions and is deliberately not offered.
  */
 var annotateChain = Promise.resolve();
-function annotateActiveTab(to) {
+function annotateActiveTab(to, tabId) {
   var run = annotateChain.then(function () {
-    return annotateActiveTabNow(to);
+    return annotateActiveTabNow(to, tabId);
   });
   annotateChain = run.catch(function () {});
   return run;
 }
-function annotateActiveTabNow(to) {
-  return chrome.tabs.query({ active: true, currentWindow: true })
-    .then(function (tabs) {
-      var tab = tabs && tabs[0];
+function annotateActiveTabNow(to, tabId) {
+  var tabPromise = typeof tabId === "number"
+    ? chrome.tabs.get(tabId)
+    : chrome.tabs.query({ active: true, currentWindow: true })
+        .then(function (tabs) { return tabs && tabs[0]; });
+  return tabPromise
+    .then(function (tab) {
       if (!tab || !tab.id) throw new Error("No active tab");
       var codes = CurrencyLib.CODES.filter(function (code) {
         return code !== to;
@@ -710,23 +728,27 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   }
 
   if (message.type === "annotatePage") {
-    // Only the popup may start whole-page mode, never a content
-    // script running in a web page.
-    if (sender.tab || !sender.url ||
-        sender.url.indexOf(chrome.runtime.getURL("popup.html")) !== 0 ||
+    // Started from the popup or from the conversion card drawn on the
+    // active tab. A web page itself cannot reach this listener, and a
+    // content script from another extension fails the sender id check.
+    var fromPopup = !sender.tab && sender.url &&
+      sender.url.indexOf(chrome.runtime.getURL("popup.html")) === 0;
+    var fromCard = Boolean(sender.tab && sender.tab.id);
+    if ((!fromPopup && !fromCard) ||
         CurrencyLib.CODES.indexOf(message.to) === -1) {
       sendResponse({ ok: false,
         error: t("pageConvertUnavailable", [],
           "Price conversion is not available on this page.") });
       return false;
     }
-    annotateActiveTab(message.to).then(function (result) {
-      sendResponse({ ok: true, result: result });
-    }).catch(function () {
-      sendResponse({ ok: false,
-        error: t("pageConvertUnavailable", [],
-          "Price conversion is not available on this page.") });
-    });
+    annotateActiveTab(message.to, fromCard ? sender.tab.id : undefined)
+      .then(function (result) {
+        sendResponse({ ok: true, result: result });
+      }).catch(function () {
+        sendResponse({ ok: false,
+          error: t("pageConvertUnavailable", [],
+            "Price conversion is not available on this page.") });
+      });
     return true;
   }
 

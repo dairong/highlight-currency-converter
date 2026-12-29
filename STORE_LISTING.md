@@ -48,8 +48,9 @@ How it works:
 - Highlight a whole price block, like "$120 per night, $840 total", and
   every figure is converted.
 - Copy the result, or swap the pair, without leaving the page.
-- Or convert the whole page at once: one click in the popup annotates
-  every explicitly marked price with a chip beside it showing the
+- Or convert the whole page at once from the popup, the conversion
+  card, or the page right-click menu: every explicitly marked price
+  in every detected source currency gets a chip beside it showing the
   converted value and its unit. The site's prices stay untouched, and
   Turn off removes every chip. Manual and per page only, never
   automatic.
@@ -86,8 +87,8 @@ Tools, under the Productivity group, as selected in the dashboard.
   the selection and the popup can prefill the highlighted amount.
 - **scripting**: Injects the conversion-card script into the current tab
   under the activeTab grant, including whole-page annotation when the
-  user asks for it in the popup. No content script runs on pages the
-  user has not invoked the extension on.
+  user asks for it from the popup, conversion card, or page context menu.
+  No content script runs on pages the user has not invoked the extension on.
 - **No host permission**: The public daily exchange-rate table is
   downloaded from api.frankfurter.dev as an ordinary CORS request,
   which that service explicitly allows from any origin. The request

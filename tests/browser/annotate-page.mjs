@@ -216,6 +216,83 @@ try {
     assert.equal(restored.replace(/\s+/g, " ").trim(),
       expected.replace(/\s+/g, " ").trim());
   });
+
+  // The conversion card also offers the whole-page action, using the
+  // card's current target currency. Open the card from a selection,
+  // click its closed-shadow button through chrome.dom, and verify the
+  // page annotates and the card closes.
+  await page.evaluate(() => {
+    const el = document.getElementById("adjacent");
+    el.scrollIntoView({ block: "center" });
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges(); sel.addRange(range);
+    document.body.focus();
+  });
+  await new Promise((r) => setTimeout(r, 300));
+  xinput("key", "ctrl+shift+y");
+  await page.waitForFunction(() =>
+    document.querySelector('[id^="highlight-currency-converter-host"]'),
+    { timeout: 10000 });
+  await new Promise((r) => setTimeout(r, 400));
+  await page.screenshot({ path: path.join(OUT,
+    "currency-converter-card-page-action.png") });
+  const cardAction = await worker.evaluate(async () => {
+    const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+    const results = await chrome.scripting.executeScript({
+      target: { tabId: tabs[0].id },
+      func: () => {
+        const host = document.querySelector(
+          '[id^="highlight-currency-converter-host"]');
+        if (!host) return null;
+        const root = chrome.dom.openOrClosedShadowRoot(host);
+        const button = root &&
+          root.querySelector('[data-action="convert-page"]');
+        const card = root && root.querySelector(".card");
+        if (!button || !card) return null;
+        const rect = button.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const data = {
+          label: button.textContent,
+          fits: rect.left >= cardRect.left - 0.5 &&
+            rect.right <= cardRect.right + 0.5 &&
+            rect.bottom <= cardRect.bottom + 0.5,
+          clipped: button.scrollWidth > button.clientWidth + 1
+        };
+        button.click();
+        return data;
+      }
+    });
+    return results[0] && results[0].result;
+  });
+  check("card offers convert-all action with target and no clipping", () => {
+    assert.match(cardAction && cardAction.label || "", /USD/);
+    assert.equal(cardAction && cardAction.fits, true, "button outside card");
+    assert.equal(cardAction && cardAction.clipped, false, "label clipped");
+  });
+  await page.waitForFunction(() =>
+    document.querySelectorAll("[data-hcc-chip]").length > 10,
+    { timeout: 10000 });
+  await page.waitForFunction(() =>
+    !document.querySelector('[id^="highlight-currency-converter-host"]'),
+    { timeout: 5000 });
+  check("card convert-all annotates page and closes card", () => {});
+  const cardBarBox = await page.evaluate(() => {
+    const r = document.querySelector("[data-hcc-bar]")
+      .getBoundingClientRect();
+    return { x: r.x, y: r.y, width: r.width, height: r.height };
+  });
+  await page.mouse.click(cardBarBox.x + cardBarBox.width - 42,
+    cardBarBox.y + cardBarBox.height / 2);
+  await page.waitForFunction(() =>
+    document.querySelectorAll("[data-hcc-chip]").length === 0 &&
+    !document.querySelector("[data-hcc-bar]"), { timeout: 5000 });
+  const restoredAgain = await page.evaluate(() => document.body.innerText);
+  check("turn off after card conversion restores page text", () => {
+    assert.equal(restoredAgain.replace(/\s+/g, " ").trim(),
+      restored.replace(/\s+/g, " ").trim());
+  });
   check("no page errors", () => assert.deepEqual(errors, []));
 } finally {
   await browser.close();
