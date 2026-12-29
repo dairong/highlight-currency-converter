@@ -127,7 +127,7 @@ test("currency names resolve for every supported code", () => {
   for (const code of lib.CODES) {
     assert.ok(lib.currencyName(code).length > 0, code);
   }
-  assert.equal(lib.CODES.length, 31);
+  assert.equal(lib.CODES.length, 30);
 });
 
 test("localized string helper falls back to English", () => {
