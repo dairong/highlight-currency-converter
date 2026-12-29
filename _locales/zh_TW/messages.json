@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "反白價格並按右鍵即可轉換。尚未指派鍵盤快速鍵。"
+  },
+  "convertPageTo": {
+    "message": "將此頁價格轉換為 $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "已將 $COUNT$ 個價格轉換為 $CODE$。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "此頁無法轉換價格。"
+  },
+  "turnOff": {
+    "message": "關閉"
+  },
+  "approxAmount": {
+    "message": "約 $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "因頁面不斷變化而暫停。"
   }
 }

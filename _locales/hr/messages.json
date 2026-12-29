@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Označite cijenu i desnim klikom je pretvorite. Tipkovnički prečac još nije dodijeljen."
+  },
+  "convertPageTo": {
+    "message": "Pretvori cijene na ovoj stranici u $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ cijena pretvoreno u $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Pretvaranje cijena nije dostupno na ovoj stranici."
+  },
+  "turnOff": {
+    "message": "Isključi"
+  },
+  "approxAmount": {
+    "message": "otprilike $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Pauzirano jer se stranica stalno mijenja."
   }
 }

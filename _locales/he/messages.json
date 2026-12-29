@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "סמנו מחיר ולחצו לחיצה ימנית כדי להמיר אותו. עדיין לא הוקצה קיצור מקלדת."
+  },
+  "convertPageTo": {
+    "message": "המרת המחירים בדף זה ל-$CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ מחירים הומרו ל-$CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "המרת מחירים אינה זמינה בדף זה."
+  },
+  "turnOff": {
+    "message": "כיבוי"
+  },
+  "approxAmount": {
+    "message": "בערך $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "מושהה כי הדף משתנה כל הזמן."
   }
 }

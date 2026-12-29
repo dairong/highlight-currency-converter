@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Iezīmējiet cenu un noklikšķiniet ar labo pogu, lai to konvertētu. Tastatūras īsinājumtaustiņš vēl nav piešķirts."
+  },
+  "convertPageTo": {
+    "message": "Konvertēt šīs lapas cenas uz $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ cenas konvertētas uz $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Cenu konvertēšana šajā lapā nav pieejama."
+  },
+  "turnOff": {
+    "message": "Izslēgt"
+  },
+  "approxAmount": {
+    "message": "aptuveni $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Apturēts, jo lapa pastāvīgi mainās."
   }
 }

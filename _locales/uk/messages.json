@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Виділіть ціну та клацніть правою кнопкою, щоб конвертувати її. Сполучення клавіш ще не призначено."
+  },
+  "convertPageTo": {
+    "message": "Конвертувати ціни на цій сторінці в $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ цін конвертовано в $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Конвертація цін недоступна на цій сторінці."
+  },
+  "turnOff": {
+    "message": "Вимкнути"
+  },
+  "approxAmount": {
+    "message": "приблизно $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Призупинено, бо сторінка постійно змінюється."
   }
 }

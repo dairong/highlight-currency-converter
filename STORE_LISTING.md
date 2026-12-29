@@ -4,7 +4,7 @@ Listing copy and reviewer answers for Highlight Currency Converter.
 Version 1.3.2 was submitted on December 28, 2026 and is pending review,
 so the extension is not on the Chrome Web Store yet. Localized summaries
 and descriptions for 54 locales are prepared in `store/locales/`, ready to
-paste into the dashboard after the first release is published. The latest tagged build, 1.4.14, has not been submitted. The localized
+paste into the dashboard after the first release is published. The latest tagged build, 1.5.0, has not been submitted. The localized
 store copy in `store/locales/` predates the current menu label and
 adjacent-currency detection and should be refreshed before it is applied.
 Refreshing and applying the localized listings is tracked in issue #10,
@@ -48,6 +48,11 @@ How it works:
 - Highlight a whole price block, like "$120 per night, $840 total", and
   every figure is converted.
 - Copy the result, or swap the pair, without leaving the page.
+- Or convert the whole page at once: one click in the popup annotates
+  every explicitly marked price with a chip beside it showing the
+  converted value and its unit. The site's prices stay untouched, and
+  Turn off removes every chip. Manual and per page only, never
+  automatic.
 
 Rates are daily reference rates from central banks via Frankfurter
 (frankfurter.dev), shown with their date on every card. They are ideal for
@@ -80,8 +85,9 @@ Tools, under the Productivity group, as selected in the dashboard.
   shortcut, or toolbar popup, so the conversion card can be shown next to
   the selection and the popup can prefill the highlighted amount.
 - **scripting**: Injects the conversion-card script into the current tab
-  under the activeTab grant. No content script runs on pages the user has
-  not invoked the extension on.
+  under the activeTab grant, including whole-page annotation when the
+  user asks for it in the popup. No content script runs on pages the
+  user has not invoked the extension on.
 - **No host permission**: The public daily exchange-rate table is
   downloaded from api.frankfurter.dev as an ordinary CORS request,
   which that service explicitly allows from any origin. The request
@@ -90,12 +96,14 @@ Tools, under the Productivity group, as selected in the dashboard.
 
 ## Privacy practices answers
 
-- Single purpose: Convert a user-highlighted price between currencies and
-  display the result in place.
+- Single purpose: Convert prices between currencies and display the
+  results in place, for a highlighted price or, on request, every
+  explicitly marked price on the page.
 - Data collected: None. No personally identifiable information, no health,
   financial, authentication, personal communications, location, web
   history, user activity, or website content is collected or transmitted.
-  Highlighted text is processed locally only.
+  Highlighted text and, for whole-page conversion, visible page text
+  are processed locally only and never transmitted.
 - Data sold or shared: No.
 - Remote code: No. All code is in the package. The only network responses
   are JSON exchange-rate tables, which are data, not code.

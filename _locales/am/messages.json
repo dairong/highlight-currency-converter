@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "ዋጋ አጉልተህ ለመቀየር በቀኝ ጠቅ አድርግ። ገና የቁልፍ ሰሌዳ አቋራጭ አልተመደበም።"
+  },
+  "convertPageTo": {
+    "message": "በዚህ ገጽ ላይ ያሉትን ዋጋዎች ወደ $CODE$ ቀይር",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ ዋጋዎች ወደ $CODE$ ተቀይረዋል።",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "በዚህ ገጽ ላይ የዋጋ መቀየር አይገኝም።"
+  },
+  "turnOff": {
+    "message": "አጥፋ"
+  },
+  "approxAmount": {
+    "message": "በግምት $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "ገጹ እየተቀየረ ስለሆነ ቆሟል።"
   }
 }

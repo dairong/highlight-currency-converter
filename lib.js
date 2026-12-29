@@ -285,7 +285,7 @@
     ["hong kong dollars?", "HKD"],
     ["singapore dollars?", "SGD"],
     ["euros?", "EUR"],
-    ["pounds?(?: sterling)?", "GBP"],
+    ["pounds sterling", "GBP"],
     ["yen", "JPY"],
     ["yuan|renminbi", "CNY"],
     ["swiss francs?", "CHF"],
@@ -352,6 +352,103 @@
       };
     }
     return null;
+  }
+
+
+  /*
+   * Whole-page scan: every explicitly marked price in a block of text,
+   * with its span, duplicates kept. Bare numbers and a bare "$" are
+   * never returned: on a whole page there is no user selection or
+   * configured default to disambiguate them, so guessing would repeat
+   * the same wrong call hundreds of times.
+   */
+  var SCAN_MARKER = "CA\\$|C\\$|Can\\$|US\\$|AU\\$|A\\$|NZ\\$|HK\\$|MX\\$|" +
+    "R\\$|S\\$|CN[\\u00a5\\uFFE5]|JP[\\u00a5\\uFFE5]|[\\u00a5\\uFFE5]" +
+    "|\\u20ac|\\u00a3|\\u20b9|\\u20a9|\\u20ba|\\u20aa|\\u0e3f|z\\u0142" +
+    "|K\\u010d|Ft|RMB|canadian dollars?|u\\.?s\\.? dollars?" +
+    "|american dollars?|australian dollars?|new zealand dollars?" +
+    "|hong kong dollars?|singapore dollars?|euros?|pounds sterling" +
+    "|yen|yuan|renminbi|swiss francs?|mexican pesos?|" + CODES.join("|");
+  var SCAN_AMOUNT = "\\d{1,2}(?:,\\d{2}){1,4},\\d{3}(?:\\.\\d{1,4})?" +
+    "|\\d{1,3}(?:[,.']\\d{3}){1,5}(?:[.,]\\d{1,4})?(?!\\d)" +
+    "|\\d{1,2}(?: \\d{3}){1,5}(?:[.,]\\d{1,4})?(?!\\d)" +
+    "|\\d{1,15}[.,]\\d{1,4}|\\d{1,15}";
+  var scanPattern = null;
+  function scanPrices(text, limit) {
+    if (!text || typeof text !== "string") return [];
+    var cleaned = text.replace(/[\u00a0\u202f\u2009]/g, " ")
+      .replace(/\u2212/g, "-");
+    if (!scanPattern) {
+      scanPattern = new RegExp(
+        "(?<![\\p{L}\\p{N}])(-)?[ ]*(?:(" + SCAN_MARKER + ")[ ]*(" +
+        SCAN_AMOUNT + ")|(" + SCAN_AMOUNT + ")[ ]*(" + SCAN_MARKER +
+        "))(?![\\p{L}\\p{N}])", "giu");
+    }
+    scanPattern.lastIndex = 0;
+    var prices = [];
+    var max = typeof limit === "number" ? limit : 1000;
+    var match;
+    while (prices.length < max &&
+        (match = scanPattern.exec(cleaned)) !== null) {
+      var marker = match[2] || match[5];
+      var amountText = match[3] || match[4];
+      // Codes are case-sensitive and Ft is forint only with that
+      // casing, matching detectCurrency and adjacent detection.
+      if (/^[A-Za-z]{3}$/.test(marker) &&
+          CODES.indexOf(marker.toUpperCase()) !== -1 &&
+          marker !== marker.toUpperCase()) {
+        scanPattern.lastIndex = match.index + 1;
+        continue;
+      }
+      if (/^ft$/i.test(marker) && marker !== "Ft") {
+        scanPattern.lastIndex = match.index + 1;
+        continue;
+      }
+      // A suffix marker glued to another number prefixes that next
+      // price instead: "20000 \u00a522,750" is yen for the second
+      // figure, not the first. Reject and rescan from the marker so
+      // the real price is still found. With a space ("100 EUR 200")
+      // the marker reads as the first price's suffix, as in Europe.
+      if (match[5] &&
+          /^\d/.test(cleaned.slice(match.index + match[0].length))) {
+        scanPattern.lastIndex = match.index + match[0].length -
+          marker.length;
+        continue;
+      }
+      // Truncation guards: a scale suffix or trailing decimal means
+      // the regex shrank a larger figure ("\u20ac1.2bn", "100 EUR2").
+      var afterMatch = cleaned.charAt(match.index + match[0].length);
+      var beforeMatch = cleaned.slice(0, match.index);
+      if (/[\p{L}\p{N}]/u.test(afterMatch) ||
+          (afterMatch === "." &&
+           /\d/.test(cleaned.charAt(match.index + match[0].length + 1))) ||
+          /[\d.]$/.test(beforeMatch) ||
+          /[A-Z]{3}\s*\/\s*$/.test(beforeMatch) ||
+          /^\s+times\b/i.test(
+            cleaned.slice(match.index + match[0].length))) {
+        scanPattern.lastIndex = match.index + match[0].length;
+        continue;
+      }
+      var code = detectCurrency(marker);
+      var value = normalizeToken(amountText);
+      if (!code || value === null || value === 0 ||
+          Math.abs(value) >= 1e12) {
+        scanPattern.lastIndex = match.index + match[0].length;
+        continue;
+      }
+      // A minus after another figure is a range, not a sign:
+      // "C$120 - C$840" is two positive prices.
+      if (match[1] && !/\d\s*$/.test(
+          cleaned.slice(0, match.index))) value = -value;
+      prices.push({
+        amount: value,
+        code: code,
+        index: match.index,
+        length: match[0].length,
+        text: text.slice(match.index, match.index + match[0].length)
+      });
+    }
+    return prices;
   }
 
   // Intl's narrow symbol for CAD, AUD, and friends is a bare "$", which is
@@ -421,6 +518,14 @@
     }
   }
 
+
+  // Chip text for whole-page annotation. The unit is always spelled
+  // out as symbol plus code, so a converted figure is never a bare
+  // number whose currency the reader has to infer from context.
+  function formatAnnotation(amount, code) {
+    return "\u2248 " + formatMoney(amount, code) + " " + code;
+  }
+
   var rateFormatter = null;
   function formatRate(rate) {
     rateFormatter = rateFormatter || new Intl.NumberFormat(uiLocale(), {
@@ -448,6 +553,8 @@
     parseAmount: parseAmount,
     detectCurrency: detectCurrency,
     detectAdjacentCurrency: detectAdjacentCurrency,
+    scanPrices: scanPrices,
+    formatAnnotation: formatAnnotation,
     formatMoney: formatMoney,
     formatRate: formatRate,
     formatRateLine: formatRateLine

@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "വില ഹൈലൈറ്റ് ചെയ്ത് പരിവർത്തനം ചെയ്യാൻ വലത് ക്ലിക്ക് ചെയ്യുക. കീബോർഡ് കുറുക്കുവഴി ഇതുവരെ നിശ്ചയിച്ചിട്ടില്ല."
+  },
+  "convertPageTo": {
+    "message": "ഈ പേജിലെ വിലകൾ $CODE$ ആക്കി മാറ്റുക",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ വിലകൾ $CODE$ ആക്കി മാറ്റി.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "ഈ പേജിൽ വില മാറ്റം ലഭ്യമല്ല."
+  },
+  "turnOff": {
+    "message": "ഓഫാക്കുക"
+  },
+  "approxAmount": {
+    "message": "ഏകദേശം $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "പേജ് മാറിക്കൊണ്ടിരിക്കുന്നതിനാൽ നിർത്തിവച്ചു."
   }
 }

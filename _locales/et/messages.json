@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Tõsta hind esile ja teisendamiseks klõpsa parema nupuga. Klaviatuuri otseteed pole veel määratud."
+  },
+  "convertPageTo": {
+    "message": "Teisenda selle lehe hinnad valuutasse $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ hinda teisendati valuutasse $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Hindade teisendamine pole sellel lehel saadaval."
+  },
+  "turnOff": {
+    "message": "Lülita välja"
+  },
+  "approxAmount": {
+    "message": "ligikaudu $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Peatatud, sest leht muutub pidevalt."
   }
 }

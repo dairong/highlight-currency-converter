@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Bôi đen giá và nhấp chuột phải để chuyển đổi. Chưa có phím tắt nào được gán."
+  },
+  "convertPageTo": {
+    "message": "Chuyển đổi giá trên trang này sang $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "Đã chuyển đổi $COUNT$ giá sang $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Chuyển đổi giá không khả dụng trên trang này."
+  },
+  "turnOff": {
+    "message": "Tắt"
+  },
+  "approxAmount": {
+    "message": "khoảng $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Đã tạm dừng vì trang này liên tục thay đổi."
   }
 }

@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Ressalta un preu i fes clic amb el botó dret per convertir-lo. Encara no hi ha cap drecera de teclat assignada."
+  },
+  "convertPageTo": {
+    "message": "Converteix els preus d'aquesta pàgina a $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ preus convertits a $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "La conversió de preus no està disponible en aquesta pàgina."
+  },
+  "turnOff": {
+    "message": "Desactiva"
+  },
+  "approxAmount": {
+    "message": "aproximadament $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "En pausa perquè aquesta pàgina canvia contínuament."
   }
 }

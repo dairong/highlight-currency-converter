@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Выделите цену и щёлкните правой кнопкой, чтобы конвертировать её. Сочетание клавиш ещё не назначено."
+  },
+  "convertPageTo": {
+    "message": "Конвертировать цены на этой странице в $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ цен конвертировано в $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Конвертация цен недоступна на этой странице."
+  },
+  "turnOff": {
+    "message": "Выключить"
+  },
+  "approxAmount": {
+    "message": "примерно $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Приостановлено, потому что страница постоянно меняется."
   }
 }

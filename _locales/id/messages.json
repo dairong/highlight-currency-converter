@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Sorot harga dan klik kanan untuk mengonversinya. Belum ada pintasan keyboard yang ditetapkan."
+  },
+  "convertPageTo": {
+    "message": "Konversi harga di halaman ini ke $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ harga dikonversi ke $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Konversi harga tidak tersedia di halaman ini."
+  },
+  "turnOff": {
+    "message": "Matikan"
+  },
+  "approxAmount": {
+    "message": "sekitar $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Dijeda karena halaman ini terus berubah."
   }
 }

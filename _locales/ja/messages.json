@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "価格を選択して右クリックすると変換できます。キーボード ショートカットはまだ割り当てられていません。"
+  },
+  "convertPageTo": {
+    "message": "このページの価格を $CODE$ に変換",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ 件の価格を $CODE$ に変換しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "このページでは価格変換を利用できません。"
+  },
+  "turnOff": {
+    "message": "オフにする"
+  },
+  "approxAmount": {
+    "message": "約 $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "ページが変化し続けるため一時停止しました。"
   }
 }

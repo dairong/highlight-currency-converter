@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "ಬೆಲೆಯನ್ನು ಹೈಲೈಟ್ ಮಾಡಿ ಪರಿವರ್ತಿಸಲು ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ. ಇನ್ನೂ ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್ ನಿಯೋಜಿಸಿಲ್ಲ."
+  },
+  "convertPageTo": {
+    "message": "ಈ ಪುಟದ ಬೆಲೆಗಳನ್ನು $CODE$ ಗೆ ಪರಿವರ್ತಿಸಿ",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ ಬೆಲೆಗಳನ್ನು $CODE$ ಗೆ ಪರಿವರ್ತಿಸಲಾಗಿದೆ.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "ಈ ಪುಟದಲ್ಲಿ ಬೆಲೆ ಪರಿವರ್ತನೆ ಲಭ್ಯವಿಲ್ಲ."
+  },
+  "turnOff": {
+    "message": "ಆಫ್ ಮಾಡಿ"
+  },
+  "approxAmount": {
+    "message": "ಸುಮಾರು $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "ಪುಟ ಬದಲಾಗುತ್ತಿರುವುದರಿಂದ ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ."
   }
 }

@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "I-highlight ang presyo at i-right-click para i-convert ito. Wala pang nakatalagang keyboard shortcut."
+  },
+  "convertPageTo": {
+    "message": "I-convert ang mga presyo sa pahinang ito sa $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ presyo ang na-convert sa $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Hindi available ang pag-convert ng presyo sa pahinang ito."
+  },
+  "turnOff": {
+    "message": "I-off"
+  },
+  "approxAmount": {
+    "message": "humigit-kumulang $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Naka-pause dahil patuloy na nagbabago ang pahina."
   }
 }

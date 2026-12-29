@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Zvýraznite cenu a kliknutím pravým tlačidlom ju preveďte. Klávesová skratka zatiaľ nie je priradená."
+  },
+  "convertPageTo": {
+    "message": "Previesť ceny na tejto stránke na $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ cien prevedených na $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Prevod cien nie je na tejto stránke dostupný."
+  },
+  "turnOff": {
+    "message": "Vypnúť"
+  },
+  "approxAmount": {
+    "message": "približne $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Pozastavené, pretože sa stránka stále mení."
   }
 }

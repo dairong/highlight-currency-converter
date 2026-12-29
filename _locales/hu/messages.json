@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Jelöljön ki egy árat, és kattintson rá jobb gombbal az átváltáshoz. Még nincs billentyűparancs hozzárendelve."
+  },
+  "convertPageTo": {
+    "message": "Az oldal árainak átváltása erre: $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ ár átváltva erre: $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Az árak átváltása ezen az oldalon nem érhető el."
+  },
+  "turnOff": {
+    "message": "Kikapcsolás"
+  },
+  "approxAmount": {
+    "message": "körülbelül $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Szünetel, mert az oldal folyamatosan változik."
   }
 }

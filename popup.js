@@ -18,6 +18,8 @@
   var changeShortcutButton = document.getElementById("change-shortcut");
   var shortcutStatusEl = document.getElementById("shortcut-status");
   var diagnosticsButton = document.getElementById("copy-diagnostics");
+  var convertPageButton = document.getElementById("convert-page");
+  var pageStatusEl = document.getElementById("page-status");
 
   var defaults = { from: "CAD", to: "USD" };
   var lastConvertedText = "";
@@ -77,6 +79,8 @@
     makeDefaultButton.textContent = isDefault
       ? t("defaultPair", [], "Default pair")
       : t("makeDefault", [], "Make default");
+    convertPageButton.textContent = t("convertPageTo", [toSelect.value],
+      "Convert prices on this page to $1");
   }
 
   function convert() {
@@ -342,6 +346,34 @@
     } catch (error) {
       copyShortcutSettingsAddress();
     }
+  });
+
+  // Whole-page annotate-beside mode: manual, per page, originals
+  // untouched. The background injects under the same activeTab grant
+  // as the card; Turn off lives in the floating bar on the page.
+  convertPageButton.addEventListener("click", function () {
+    convertPageButton.disabled = true;
+    pageStatusEl.textContent = t("converting", [], "Converting...");
+    pageStatusEl.className = "status";
+    var target = toSelect.value;
+    chrome.runtime.sendMessage(
+      { type: "annotatePage", to: target },
+      function (response) {
+        convertPageButton.disabled = false;
+        if (chrome.runtime.lastError || !response || !response.ok) {
+          pageStatusEl.textContent = (response && response.error) ||
+            t("pageConvertUnavailable", [],
+              "Price conversion is not available on this page.");
+          pageStatusEl.className = "status error";
+          return;
+        }
+        pageStatusEl.textContent = t("pagePricesConverted",
+          [String(response.result.count), target],
+          "$1 prices converted to $2.") +
+          (response.result.capped ? " +" : "");
+        pageStatusEl.className = "status";
+      }
+    );
   });
 
   // A diagnostics block the user can paste into a problem report. It

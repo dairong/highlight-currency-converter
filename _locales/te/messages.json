@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "ధరను హైలైట్ చేసి మార్చడానికి కుడి క్లిక్ చేయండి. కీబోర్డ్ షార్ట్‌కట్ ఇంకా కేటాయించలేదు."
+  },
+  "convertPageTo": {
+    "message": "ఈ పేజీ ధరలను $CODE$ లోకి మార్చండి",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ ధరలు $CODE$ లోకి మార్చబడ్డాయి.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "ఈ పేజీలో ధర మార్పిడి అందుబాటులో లేదు."
+  },
+  "turnOff": {
+    "message": "ఆఫ్ చేయండి"
+  },
+  "approxAmount": {
+    "message": "సుమారు $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "పేజీ మారుతూ ఉండటంతో ఆపివేయబడింది."
   }
 }

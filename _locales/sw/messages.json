@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Angazia bei na ubofye kulia kuibadilisha. Njia ya mkato ya kibodi bado haijapewa."
+  },
+  "convertPageTo": {
+    "message": "Badilisha bei kwenye ukurasa huu kuwa $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "Bei $COUNT$ zimebadilishwa kuwa $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Ubadilishaji wa bei haupatikani kwenye ukurasa huu."
+  },
+  "turnOff": {
+    "message": "Zima"
+  },
+  "approxAmount": {
+    "message": "takriban $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Imesimamishwa kwa sababu ukurasa unaendelea kubadilika."
   }
 }

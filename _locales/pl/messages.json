@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Zaznacz cenę i kliknij prawym przyciskiem, aby ją przeliczyć. Skrót klawiaturowy nie jest jeszcze przypisany."
+  },
+  "convertPageTo": {
+    "message": "Przelicz ceny na tej stronie na $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "Przeliczono $COUNT$ cen na $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Przeliczanie cen jest niedostępne na tej stronie."
+  },
+  "turnOff": {
+    "message": "Wyłącz"
+  },
+  "approxAmount": {
+    "message": "około $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Wstrzymano, ponieważ strona ciągle się zmienia."
   }
 }

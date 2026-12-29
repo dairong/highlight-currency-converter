@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "किंमत हायलाइट करा आणि रूपांतरित करण्यासाठी उजवे क्लिक करा. अद्याप कीबोर्ड शॉर्टकट नियुक्त नाही."
+  },
+  "convertPageTo": {
+    "message": "या पृष्ठावरील किंमती $CODE$ मध्ये बदला",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ किंमती $CODE$ मध्ये बदलल्या.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "या पृष्ठावर किंमत रूपांतरण उपलब्ध नाही."
+  },
+  "turnOff": {
+    "message": "बंद करा"
+  },
+  "approxAmount": {
+    "message": "सुमारे $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "पृष्ठ सतत बदलत असल्याने थांबवले आहे."
   }
 }

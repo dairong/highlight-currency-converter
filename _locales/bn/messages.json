@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "একটি দাম হাইলাইট করে রূপান্তর করতে ডান-ক্লিক করুন। এখনো কোনো কীবোর্ড শর্টকাট নির্ধারিত হয়নি।"
+  },
+  "convertPageTo": {
+    "message": "এই পৃষ্ঠার দাম $CODE$-এ রূপান্তর করুন",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$টি দাম $CODE$-এ রূপান্তরিত হয়েছে।",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "এই পৃষ্ঠায় দাম রূপান্তর উপলব্ধ নয়।"
+  },
+  "turnOff": {
+    "message": "বন্ধ করুন"
+  },
+  "approxAmount": {
+    "message": "প্রায় $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "পৃষ্ঠাটি বারবার বদলাচ্ছে বলে থামানো হয়েছে।"
   }
 }

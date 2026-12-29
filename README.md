@@ -64,6 +64,15 @@ way rather than from the Web Store.
 - **Toolbar popup:** type an amount and convert it directly. Opening
   the popup also prefills the amount from your current page selection
   when there is one.
+- **Whole page:** in the toolbar popup, **Convert prices on this page**
+  annotates every explicitly marked price on the current page with a
+  small chip beside it showing the converted value and its unit, for
+  example `≈ $166.00 USD`. The site's original prices stay exactly as
+  written, a floating bar shows the count and rate date, and **Turn
+  off** removes every chip. It runs only when you click it, on that
+  page only: there is no automatic conversion and no per-site memory.
+  Bare numbers and a bare `$` are skipped, because on a whole page
+  there is no selection or default to disambiguate them.
 
 <img src="docs/assets/context-menu.png" alt="Right-click menu for a highlighted yen price, showing Convert to USD and submenus for other currencies" width="760">
 
@@ -132,17 +141,21 @@ extra site permissions for custom servers.
 ## Privacy
 
 No data collection, no analytics, no advertising, no tracking. The
-highlighted amount is converted locally and never sent anywhere. The
+highlighted amount is converted locally and never sent anywhere. Whole-page
+conversion reads the visible text of the current page locally, only
+after you click it in the popup, and sends none of it anywhere. The
 only network request is the public daily rate table described above,
 which contains no amount, no currency pair, and no highlighted text,
 unless you configure your own rate server. Page access is temporary
 and user-invoked: the card is drawn only after you use the right-click
-item or keyboard shortcut on that page. See [PRIVACY.md](PRIVACY.md)
+item or keyboard shortcut on that page, and whole-page chips appear
+only after you click Convert prices on this page in the popup. See [PRIVACY.md](PRIVACY.md)
 for the full policy.
 
 Permissions, in plain terms: context menus and storage for the menu
 items, your default pair, and the cached rates; active tab and
-scripting to draw the card on the page you invoke it on. The extension
+scripting to draw the card, or the whole-page chips, on the page you
+invoke it on. The extension
 requests no site access permission at all: the rate table is a public
 file that Frankfurter serves with CORS headers, so Chrome lets the
 extension read it the same way any web page could. There is no "read
@@ -179,7 +192,20 @@ Run the unit tests with:
 
     node --test tests/*.test.js
 
-GitHub Actions runs the same command on every push and pull request.
+GitHub Actions runs the same command on every push and pull request,
+plus a browser job that drives the extension in Chrome for Testing
+against the manual test page.
+
+For manual testing, open [docs/manual-test.html](docs/manual-test.html):
+download or clone the repository and open that file locally in Chrome
+(GitHub shows the file, it does not run it). It covers booking-style
+split prices, currency markers and formats, an iframe, inputs and
+hidden content that must be skipped, dynamic content, and the pass
+criteria. If conversion does nothing on the local file, enable
+**Allow access to file URLs** for the extension at
+`chrome://extensions` and reload. The same page is driven by the
+automated Chrome harness in `tests/browser/annotate-page.mjs`.
+
 The extension is also driven end to end in a real Chrome during
 development: the native right-click menu, the card, the keyboard
 shortcut, the toolbar popup at several widths and zoom levels, card

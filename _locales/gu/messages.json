@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "કિંમત હાઇલાઇટ કરો અને તેને કન્વર્ટ કરવા જમણું ક્લિક કરો. હજુ કોઈ કીબોર્ડ શોર્ટકટ નક્કી નથી."
+  },
+  "convertPageTo": {
+    "message": "આ પૃષ્ઠની કિંમતો $CODE$ માં ફેરવો",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ કિંમતો $CODE$ માં ફેરવાઈ.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "આ પૃષ્ઠ પર કિંમત રૂપાંતર ઉપલબ્ધ નથી."
+  },
+  "turnOff": {
+    "message": "બંધ કરો"
+  },
+  "approxAmount": {
+    "message": "આશરે $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "પૃષ્ઠ સતત બદલાતું હોવાથી અટકાવ્યું છે."
   }
 }

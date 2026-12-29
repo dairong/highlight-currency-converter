@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Bir fiyatı vurgulayıp dönüştürmek için sağ tıklayın. Henüz klavye kısayolu atanmadı."
+  },
+  "convertPageTo": {
+    "message": "Bu sayfadaki fiyatları $CODE$ para birimine çevir",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ fiyat $CODE$ para birimine çevrildi.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Bu sayfada fiyat çevirme kullanılamıyor."
+  },
+  "turnOff": {
+    "message": "Kapat"
+  },
+  "approxAmount": {
+    "message": "yaklaşık $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Sayfa sürekli değiştiği için duraklatıldı."
   }
 }

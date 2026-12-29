@@ -22,3 +22,28 @@ jobs:
           node-version: 22
       - name: Run tests
         run: node --test tests/*.test.js
+
+  # Drives the real extension in Chrome for Testing against
+  # docs/manual-test.html: popup click, whole-page chips with units,
+  # iframe, dynamic content, Turn off restoring the page exactly.
+  # Real X11 input grants activeTab the way a user shortcut press
+  # does; programmatic popup opening alone does not grant it.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install harness dependencies
+        run: |
+          npm install --no-save --prefix tests/browser puppeteer-core@26.3.0 @puppeteer/browsers@2.10.10
+          python3 -m venv /tmp/hcc-venv
+          /tmp/hcc-venv/bin/pip install python-xlib==0.33
+          tests/browser/node_modules/.bin/browsers install chrome@156.0.8078.4 --path /tmp/hcc-browsers | tee /tmp/hcc-chrome.txt
+      - name: Run browser harness
+        run: |
+          export CHROME_BIN="$(sed -n 's/^chrome@[^ ]* //p' /tmp/hcc-chrome.txt)"
+          export HCC_PYTHON=/tmp/hcc-venv/bin/python
+          xvfb-run -a -s "-screen 0 1400x1000x24" node tests/browser/annotate-page.mjs

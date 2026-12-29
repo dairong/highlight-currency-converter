@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Επισημάνετε μια τιμή και κάντε δεξί κλικ για μετατροπή. Δεν έχει οριστεί ακόμη συντόμευση πληκτρολογίου."
+  },
+  "convertPageTo": {
+    "message": "Μετατροπή τιμών αυτής της σελίδας σε $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ τιμές μετατράπηκαν σε $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Η μετατροπή τιμών δεν είναι διαθέσιμη σε αυτή τη σελίδα."
+  },
+  "turnOff": {
+    "message": "Απενεργοποίηση"
+  },
+  "approxAmount": {
+    "message": "περίπου $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Σε παύση επειδή η σελίδα αλλάζει συνεχώς."
   }
 }

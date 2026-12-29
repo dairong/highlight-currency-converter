@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Pažymėkite kainą ir spustelėkite dešinįjį mygtuką, kad konvertuotumėte. Spartusis klavišas dar nepriskirtas."
+  },
+  "convertPageTo": {
+    "message": "Konvertuoti šio puslapio kainas į $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ kainų konvertuota į $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Kainų konvertavimas šiame puslapyje negalimas."
+  },
+  "turnOff": {
+    "message": "Išjungti"
+  },
+  "approxAmount": {
+    "message": "maždaug $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Pristabdyta, nes puslapis nuolat keičiasi."
   }
 }

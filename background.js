@@ -580,6 +580,113 @@ chrome.commands.onCommand.addListener(function (command) {
   });
 });
 
+
+/* ---------------- Whole-page annotate-beside mode ----------------
+ * Started only from the popup, under the same activeTab grant as the
+ * card. Rates for every source currency are derived from the cached
+ * daily table, so the page text never leaves the browser and no new
+ * permission is needed. Automatic or per-site conversion would need
+ * host permissions and is deliberately not offered.
+ */
+var annotateChain = Promise.resolve();
+function annotateActiveTab(to) {
+  var run = annotateChain.then(function () {
+    return annotateActiveTabNow(to);
+  });
+  annotateChain = run.catch(function () {});
+  return run;
+}
+function annotateActiveTabNow(to) {
+  return chrome.tabs.query({ active: true, currentWindow: true })
+    .then(function (tabs) {
+      var tab = tabs && tabs[0];
+      if (!tab || !tab.id) throw new Error("No active tab");
+      var codes = CurrencyLib.CODES.filter(function (code) {
+        return code !== to;
+      });
+      return Promise.all(codes.map(function (code) {
+        return getRate(code, to).then(function (result) {
+          return { code: code, result: result };
+        }).catch(function () { return null; });
+      })).then(function (entries) {
+        var rates = {};
+        var dates = [];
+        var stale = false;
+        entries.forEach(function (entry) {
+          if (!entry) return;
+          rates[entry.code] = entry.result.rate;
+          if (entry.result.date) dates.push(entry.result.date);
+          if (entry.result.stale) stale = true;
+        });
+        if (!Object.keys(rates).length) {
+          throw new Error("No rates available");
+        }
+        dates.sort();
+        var message = {
+          type: "annotatePage",
+          to: to,
+          rates: rates,
+          date: dates.length ? dates[0] : null,
+          stale: stale
+        };
+        return chrome.tabs.get(tab.id).then(function (current) {
+          if (!current || current.url !== tab.url) {
+            throw new Error("Tab changed");
+          }
+          return injectAll();
+        });
+        function injectAll() {
+        var inject = function (allFrames) {
+          return chrome.scripting.executeScript({
+            target: { tabId: tab.id, allFrames: allFrames },
+            files: ["lib.js", "content.js"]
+          });
+        };
+        return inject(true).catch(function () {
+          // A restricted subframe can reject the whole injection;
+          // the top frame alone still covers most pages.
+          return inject(false);
+        }).then(function (results) {
+          var frameIds = (results || []).map(function (entry) {
+            return entry.frameId;
+          });
+          if (!frameIds.length) frameIds = [0];
+          return Promise.all(frameIds.map(function (frameId) {
+            return chrome.tabs.sendMessage(tab.id, message,
+              { frameId: frameId }).catch(function () { return null; });
+          }));
+        }).then(function (responses) {
+          var ok = responses.filter(function (response) {
+            return response && response.ok;
+          });
+          if (!ok.some(function (response) { return response.top; })) {
+            // Chips without the top-frame bar would strand the user
+            // with no Turn off. Clear any partial frame instead.
+            chrome.tabs.sendMessage(tab.id,
+              { type: "annotatePageOff" }).catch(function () {});
+            throw new Error("Page cannot be annotated");
+          }
+          var total = ok.reduce(function (sum, response) {
+            return sum + (response.count || 0);
+          }, 0);
+          // The floating bar lives in the top frame but should
+          // report the all-frames total the popup shows.
+          chrome.tabs.sendMessage(tab.id,
+            { type: "annotatePageCount", count: total },
+            { frameId: 0 }).catch(function () {});
+          return {
+            count: total,
+            capped: ok.some(function (response) {
+              return response.capped;
+            }),
+            frames: ok.length
+          };
+        });
+        }
+      });
+    });
+}
+
 /* ---------------- Messages from the card and popup ---------------- */
 
 var settingsChain = Promise.resolve();
@@ -600,6 +707,38 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         });
       });
     return true;
+  }
+
+  if (message.type === "annotatePage") {
+    // Only the popup may start whole-page mode, never a content
+    // script running in a web page.
+    if (sender.tab || !sender.url ||
+        sender.url.indexOf(chrome.runtime.getURL("popup.html")) !== 0 ||
+        CurrencyLib.CODES.indexOf(message.to) === -1) {
+      sendResponse({ ok: false,
+        error: t("pageConvertUnavailable", [],
+          "Price conversion is not available on this page.") });
+      return false;
+    }
+    annotateActiveTab(message.to).then(function (result) {
+      sendResponse({ ok: true, result: result });
+    }).catch(function () {
+      sendResponse({ ok: false,
+        error: t("pageConvertUnavailable", [],
+          "Price conversion is not available on this page.") });
+    });
+    return true;
+  }
+
+  if (message.type === "pageAnnotateOff") {
+    // The floating bar's Turn off: clear chips in every frame of
+    // that tab, not only the frame that held the bar.
+    if (sender.tab && sender.tab.id) {
+      chrome.tabs.sendMessage(sender.tab.id,
+        { type: "annotatePageOff" }).catch(function () {});
+    }
+    sendResponse({ ok: true });
+    return false;
   }
 
   if (message.type === "getSettings") {

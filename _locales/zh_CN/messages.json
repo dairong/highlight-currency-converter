@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "高亮价格并右键点击即可转换。尚未分配键盘快捷键。"
+  },
+  "convertPageTo": {
+    "message": "将此页价格转换为 $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "已将 $COUNT$ 个价格转换为 $CODE$。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "此页无法转换价格。"
+  },
+  "turnOff": {
+    "message": "关闭"
+  },
+  "approxAmount": {
+    "message": "约 $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "因页面不断变化而暂停。"
   }
 }

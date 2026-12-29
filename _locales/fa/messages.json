@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "قیمتی را برجسته کنید و برای تبدیل، راست‌کلیک کنید. هنوز میانبر صفحه‌کلیدی تعیین نشده است."
+  },
+  "convertPageTo": {
+    "message": "قیمت‌های این صفحه را به $CODE$ تبدیل کن",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ قیمت به $CODE$ تبدیل شد.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "تبدیل قیمت در این صفحه در دسترس نیست."
+  },
+  "turnOff": {
+    "message": "خاموش کردن"
+  },
+  "approxAmount": {
+    "message": "حدود $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "متوقف شد چون این صفحه مدام تغییر می‌کند."
   }
 }

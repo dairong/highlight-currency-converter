@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Highlight a price and right-click to convert it. No keyboard shortcut is assigned yet."
+  },
+  "convertPageTo": {
+    "message": "Convert prices on this page to $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ prices converted to $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Price conversion is not available on this page."
+  },
+  "turnOff": {
+    "message": "Turn off"
+  },
+  "approxAmount": {
+    "message": "approximately $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Paused because this page keeps changing."
   }
 }

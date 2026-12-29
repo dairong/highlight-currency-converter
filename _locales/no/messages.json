@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Merk en pris og høyreklikk for å konvertere den. Ingen tastatursnarvei er tilordnet ennå."
+  },
+  "convertPageTo": {
+    "message": "Konverter priser på denne siden til $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ priser konvertert til $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Priskonvertering er ikke tilgjengelig på denne siden."
+  },
+  "turnOff": {
+    "message": "Slå av"
+  },
+  "approxAmount": {
+    "message": "omtrent $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Pauset fordi siden hele tiden endrer seg."
   }
 }

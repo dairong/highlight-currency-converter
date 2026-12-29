@@ -209,3 +209,21 @@ footer { row-gap: 2px; }
   overflow-wrap: anywhere;
 }
 #change-shortcut { margin-top: 0; margin-inline-start: auto; }
+
+.page-convert {
+  width: 100%;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+.page-convert:hover { border-color: var(--accent); color: var(--accent); }
+.page-convert:disabled { opacity: 0.5; cursor: default; }
+#page-status { margin-top: 6px; text-align: center; }
+#page-status:empty { min-height: 0; margin-top: 0; }

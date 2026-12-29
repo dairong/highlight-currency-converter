@@ -5,12 +5,29 @@
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
   2026, pending review with automatic publishing after approval. It is
   not live yet.
-- **Latest tagged version in this repo:** 1.4.14, not yet submitted.
+- **Latest tagged version in this repo:** 1.5.0, not yet submitted.
   The next store submission, once 1.3.2 clears review, should be the
-  latest 1.4.x build.
+  latest tagged build.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
+
+## 1.5.0 (December 29, 2026)
+
+Whole-page annotate-beside prototype (issue #18, open for local
+testing). A popup button, Convert prices on this page, annotates
+every explicitly marked price on the current page with a chip beside
+it showing the converted value and its unit, symbol plus code. The
+site's original prices are never edited, a floating bar shows the
+count, target currency, and rate date, and Turn off removes every
+chip and restores the page text exactly. Manual and per page only: no
+automatic conversion, no per-site memory, no new permissions. Bare
+numbers and a bare dollar sign are skipped, as are inputs, editable,
+hidden, and code content. Split-element booking prices, iframes, and
+dynamic content are handled, with caps on nodes scanned and prices
+annotated. A reusable manual test page lives at
+`docs/manual-test.html` and is driven by an automated Chrome harness
+in CI. New strings are localized in all 54 locales.
 
 ## 1.4.14 (December 29, 2026)
 

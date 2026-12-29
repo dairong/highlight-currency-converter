@@ -233,3 +233,45 @@ test("duplicate-heavy selections stop scanning after bounded matches", () => {
   const text = "$120 ".repeat(5000) + "$999";
   assert.deepEqual(lib.parseAmounts(text), [120]);
 });
+
+test("page scan finds explicit prices with spans, skips bare amounts", () => {
+  const text = "Room CA$234.59, total 840 CAD, bare $99, rating 4.8, " +
+    "yen \u00a540,950 and 20,000 JPY, euro 1.234,56 \u20ac, code 450 cad";
+  const found = lib.scanPrices(text);
+  assert.deepEqual(found.map((p) => [p.amount, p.code]), [
+    [234.59, "CAD"], [840, "CAD"], [40950, "JPY"], [20000, "JPY"],
+    [1234.56, "EUR"]
+  ]);
+  for (const p of found) {
+    assert.equal(text.slice(p.index, p.index + p.length), p.text);
+  }
+});
+
+test("page scan keeps duplicates and rejects neighboring markers", () => {
+  assert.equal(lib.scanPrices("CA$100 CA$100").length, 2);
+  assert.deepEqual(lib.scanPrices("100 EUR 200"), [
+    { amount: 100, code: "EUR", index: 0, length: 7, text: "100 EUR" }
+  ]);
+  assert.deepEqual(lib.scanPrices("6 ft tall, 2026-12-29, 50% off"), []);
+  assert.equal(lib.scanPrices("450CAD")[0].code, "CAD");
+  assert.equal(lib.scanPrices("CN\u00a5100")[0].code, "CNY");
+});
+
+test("annotation always includes an unambiguous unit", () => {
+  assert.equal(lib.formatAnnotation(166, "USD"), "\u2248 $166.00 USD");
+  assert.equal(lib.formatAnnotation(152.59, "EUR"), "\u2248 \u20ac152.59 EUR");
+  assert.match(lib.formatAnnotation(1234.5, "CAD"), /CAD$/);
+});
+
+test("page scan rejects ranges-as-negative, merges, and truncations", () => {
+  assert.deepEqual(
+    lib.scanPrices("C$120 - C$840").map((p) => p.amount), [120, 840]);
+  assert.deepEqual(
+    lib.scanPrices("\u20ac100 200 items").map((p) => p.amount), [100]);
+  assert.deepEqual(lib.scanPrices("180 pounds"), []);
+  assert.equal(lib.scanPrices("100 pounds sterling")[0].code, "GBP");
+  assert.deepEqual(lib.scanPrices("I will TRY 5 times"), []);
+  assert.deepEqual(lib.scanPrices("\u20ac1.2bn"), []);
+  assert.deepEqual(lib.scanPrices("USD/JPY 150.25"), []);
+  assert.equal(lib.scanPrices("-C$25")[0].amount, -25);
+});

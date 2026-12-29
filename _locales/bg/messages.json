@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Маркирайте цена и щракнете с десния бутон, за да я конвертирате. Все още няма зададена клавишна комбинация."
+  },
+  "convertPageTo": {
+    "message": "Преобразувай цените на тази страница в $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ цени са преобразувани в $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Преобразуването на цени не е достъпно на тази страница."
+  },
+  "turnOff": {
+    "message": "Изключи"
+  },
+  "approxAmount": {
+    "message": "приблизително $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "На пауза, защото страницата се променя постоянно."
   }
 }

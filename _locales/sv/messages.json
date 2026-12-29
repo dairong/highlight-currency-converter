@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Markera ett pris och högerklicka för att konvertera det. Ingen tangentbordsgenväg är tilldelad än."
+  },
+  "convertPageTo": {
+    "message": "Konvertera priser på den här sidan till $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ priser konverterade till $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Priskonvertering är inte tillgänglig på den här sidan."
+  },
+  "turnOff": {
+    "message": "Stäng av"
+  },
+  "approxAmount": {
+    "message": "ungefär $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Pausad eftersom sidan hela tiden ändras."
   }
 }

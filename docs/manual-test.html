@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlight Currency Converter manual test page</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 32px auto; max-width: 880px;
+    padding: 0 20px 64px; color: #17202a; background: #f7fafc; line-height: 1.55; }
+  section { background: #fff; border: 1px solid #d7e0e7; border-radius: 14px;
+    padding: 18px 22px; margin: 18px 0; }
+  h1 { font-size: 28px; } h2 { font-size: 19px; margin-top: 0; }
+  .price { font-size: 30px; font-weight: 750; }
+  .muted { color: #637282; } code { background: #eef3f6; padding: 1px 5px;
+    border-radius: 5px; }
+  table { border-collapse: collapse; } td { padding: 4px 18px 4px 0; }
+  iframe { width: 100%; height: 150px; border: 1px solid #d7e0e7;
+    border-radius: 10px; background: #fff; }
+  input, textarea { font: inherit; padding: 6px 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); }
+  @media (prefers-color-scheme: dark) {
+    body { background: #171e27; color: #eef3f7; }
+    section, iframe { background: #1c242e; border-color: #33424f; }
+    .muted { color: #9fb0bf; } code { background: #28333f; }
+  }
+</style>
+</head>
+<body>
+<h1>Highlight Currency Converter manual test page</h1>
+<p>This page is for manual testing of the extension, especially the
+whole-page annotate-beside mode. Open it locally in Chrome, click the
+extension icon, set <strong>To</strong> to USD, then click
+<strong>Convert prices on this page to USD</strong>. If you opened this
+file from disk and nothing happens, enable
+<strong>Allow access to file URLs</strong> for the extension at
+<code>chrome://extensions</code> and reload.</p>
+<p>Pass criteria are listed at the bottom. Expected chip examples are
+written inside <code>code</code> elements on purpose, because code
+blocks must be skipped by the page scan.</p>
+
+<section id="booking">
+  <h2>Booking-style split prices</h2>
+  <p class="muted">Whistler Lodge, 7 nights, free cancellation</p>
+  <p class="price" id="split-price"><span>CA$</span><span>234</span><sup>59</sup></p>
+  <p id="split-total">Total <span>CAD</span> <span>840</span><span class="cents">.00</span>
+    including taxes C$96.40</p>
+  <p id="bare-dollar">Bare dollar, must be skipped: $120 per night</p>
+  <p id="already-target">Already in target currency, must be skipped when converting to USD: US$99</p>
+</section>
+
+<section id="markers">
+  <h2>Explicit markers and formats</h2>
+  <table>
+    <tr><td>Euro symbol</td><td id="eur">€525.30</td></tr>
+    <tr><td>European format</td><td id="eur-eu">1.234,56 €</td></tr>
+    <tr><td>Decimal comma</td><td id="eur-comma">12,34 €</td></tr>
+    <tr><td>Pound</td><td id="gbp">£120</td></tr>
+    <tr><td>Yen prefix</td><td id="jpy">¥40,950</td></tr>
+    <tr><td>Yen code suffix</td><td id="jpy-code">20,000 JPY</td></tr>
+    <tr><td>Yuan</td><td id="cny">CN¥100</td></tr>
+    <tr><td>Australian dollar</td><td id="aud">A$150</td></tr>
+    <tr><td>Indian grouping</td><td id="inr">₹1,00,000</td></tr>
+    <tr><td>Swiss franc code</td><td id="chf">CHF 88</td></tr>
+    <tr><td>Code suffix</td><td id="cad-code">450 CAD</td></tr>
+    <tr><td>Lowercase code, must be skipped</td><td id="cad-lower">450 cad</td></tr>
+    <tr><td>Forint</td><td id="huf">12,000 Ft</td></tr>
+    <tr><td>Feet, must be skipped</td><td id="feet">6 ft tall</td></tr>
+    <tr><td>Range, both ends</td><td id="range">C$120–C$840</td></tr>
+    <tr><td>Negative refund</td><td id="negative">Refund -C$25.50</td></tr>
+    <tr><td>Zero, must be skipped</td><td id="zero">C$0 today</td></tr>
+    <tr><td>Long amount, power notation</td><td id="long">€123,456,789,012</td></tr>
+    <tr><td>Adjacent marker for highlight test</td><td id="adjacent">Total due ¥40,950</td></tr>
+  </table>
+</section>
+
+<section id="iframe-section">
+  <h2>Iframe</h2>
+  <p>Control outside the frame: <span id="outside">¥12,300</span></p>
+  <iframe title="Iframe price test" srcdoc="<!doctype html><html><body style='font-family:system-ui,sans-serif;margin:20px'><p id='inside'>Total due ¥40,950</p><p>Hotel CA$234 per night</p><p>Bare $50 must be skipped</p></body></html>"></iframe>
+</section>
+
+<section id="skipped">
+  <h2>Must be skipped</h2>
+  <p><label>Input <input id="skip-input" value="C$500"></label></p>
+  <p><label>Textarea <textarea id="skip-textarea">C$600</textarea></label></p>
+  <p id="skip-editable" contenteditable="true">Editable C$700</p>
+  <p id="skip-hidden" hidden>Hidden C$800</p>
+  <p id="skip-aria" aria-hidden="true">Aria hidden C$900</p>
+  <p id="skip-sr" class="sr-only">Screen reader only C$1000</p>
+  <pre id="skip-code">Code block C$1100</pre>
+  <p id="skip-plain">Plain numbers 1234, rating 4.8, date 2026-12-29, 50% off</p>
+</section>
+
+<section id="dynamic">
+  <h2>Dynamic content</h2>
+  <p>With page conversion on, click the button. The new listing should
+  gain a chip within about a second, without clicking Convert again.</p>
+  <button id="add-listing" type="button">Add a listing</button>
+  <div id="dynamic-list"></div>
+</section>
+
+<section id="criteria">
+  <h2>Expected behavior and pass criteria</h2>
+  <ol>
+    <li>Every explicitly marked price outside the target currency gets
+      one chip beside it, and the chip includes the unit, for example
+      <code>≈ $166.00 USD</code>, never a bare number.</li>
+    <li>Original prices stay visible and unchanged. The floating bar
+      shows the converted count, target currency, and rate date, with
+      a Turn off button.</li>
+    <li>Split booking prices convert as one amount, including
+      superscript cents.</li>
+    <li>Bare dollar amounts, bare numbers, lowercase codes, feet,
+      zero, inputs, editable, hidden, aria-hidden, screen-reader-only,
+      and code content get no chip.</li>
+    <li>Prices already in the target currency get no chip.</li>
+    <li>The iframe prices get chips too, and the count includes them.</li>
+    <li>Dynamic listings added after conversion get chips
+      automatically.</li>
+    <li>Turn off removes every chip and the bar, and the page text is
+      exactly as it was before.</li>
+    <li>Highlighting one price and right-clicking still shows the
+      conversion card, including digits-only highlights beside a
+      currency marker.</li>
+  </ol>
+</section>
+
+<script>
+  let added = 0;
+  document.getElementById("add-listing").addEventListener("click", () => {
+    added += 1;
+    const p = document.createElement("p");
+    p.id = "dynamic-" + added;
+    p.textContent = "New listing " + added + ": CA$" + (700 + added * 10) +
+      " total, bare $50 skipped";
+    document.getElementById("dynamic-list").appendChild(p);
+  });
+</script>
+</body>
+</html>

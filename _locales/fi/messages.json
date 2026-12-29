@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Korosta hinta ja muunna se napsauttamalla hiiren kakkospainikkeella. Pikanäppäintä ei ole vielä määritetty."
+  },
+  "convertPageTo": {
+    "message": "Muunna tämän sivun hinnat valuuttaan $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ hintaa muunnettu valuuttaan $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Hintojen muunnos ei ole käytettävissä tällä sivulla."
+  },
+  "turnOff": {
+    "message": "Sammuta"
+  },
+  "approxAmount": {
+    "message": "noin $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Keskeytetty, koska sivu muuttuu jatkuvasti."
   }
 }

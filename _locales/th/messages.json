@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "ไฮไลต์ราคาแล้วคลิกขวาเพื่อแปลง ยังไม่ได้กำหนดแป้นพิมพ์ลัด"
+  },
+  "convertPageTo": {
+    "message": "แปลงราคาในหน้านี้เป็น $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "แปลงราคา $COUNT$ รายการเป็น $CODE$ แล้ว",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "การแปลงราคาใช้ไม่ได้ในหน้านี้"
+  },
+  "turnOff": {
+    "message": "ปิด"
+  },
+  "approxAmount": {
+    "message": "ประมาณ $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "หยุดชั่วคราวเพราะหน้านี้เปลี่ยนแปลงตลอด"
   }
 }

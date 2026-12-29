@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "가격을 선택하고 마우스 오른쪽 버튼을 클릭해 변환하세요. 아직 키보드 단축키가 할당되지 않았습니다."
+  },
+  "convertPageTo": {
+    "message": "이 페이지의 가격을 $CODE$(으)로 변환",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$개 가격을 $CODE$(으)로 변환했습니다.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "이 페이지에서는 가격 변환을 사용할 수 없습니다."
+  },
+  "turnOff": {
+    "message": "끄기"
+  },
+  "approxAmount": {
+    "message": "약 $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "페이지가 계속 바뀌어 일시 중지했습니다."
   }
 }

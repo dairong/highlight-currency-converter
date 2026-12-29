@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Označite cenu i desnim klikom je pretvorite. Prečica na tastaturi još nije dodeljena."
+  },
+  "convertPageTo": {
+    "message": "Претвори цене на овој страници у $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ цена је претворено у $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Претварање цена није доступно на овој страници."
+  },
+  "turnOff": {
+    "message": "Искључи"
+  },
+  "approxAmount": {
+    "message": "отприлике $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Паузирано јер се страница стално мења."
   }
 }

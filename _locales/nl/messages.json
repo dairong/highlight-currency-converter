@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Markeer een prijs en klik met de rechtermuisknop om deze om te rekenen. Er is nog geen sneltoets toegewezen."
+  },
+  "convertPageTo": {
+    "message": "Prijzen op deze pagina omrekenen naar $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ prijzen omgerekend naar $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Prijsomrekening is niet beschikbaar op deze pagina."
+  },
+  "turnOff": {
+    "message": "Uitschakelen"
+  },
+  "approxAmount": {
+    "message": "ongeveer $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Gepauzeerd omdat deze pagina steeds verandert."
   }
 }

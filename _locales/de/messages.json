@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Markieren Sie einen Preis und klicken Sie mit der rechten Maustaste, um ihn umzurechnen. Es ist noch kein Tastaturkürzel zugewiesen."
+  },
+  "convertPageTo": {
+    "message": "Preise auf dieser Seite in $CODE$ umrechnen",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ Preise in $CODE$ umgerechnet.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Preisumrechnung ist auf dieser Seite nicht verfügbar."
+  },
+  "turnOff": {
+    "message": "Ausschalten"
+  },
+  "approxAmount": {
+    "message": "ungefähr $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Pausiert, weil sich diese Seite ständig ändert."
   }
 }

@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Evidențiați un preț și faceți clic dreapta pentru a-l converti. Nu este încă atribuită nicio comandă rapidă de la tastatură."
+  },
+  "convertPageTo": {
+    "message": "Convertește prețurile de pe această pagină în $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ prețuri convertite în $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Conversia prețurilor nu este disponibilă pe această pagină."
+  },
+  "turnOff": {
+    "message": "Dezactivează"
+  },
+  "approxAmount": {
+    "message": "aproximativ $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "În pauză deoarece pagina se schimbă continuu."
   }
 }

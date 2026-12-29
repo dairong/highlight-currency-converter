@@ -657,6 +657,420 @@ button.action:hover { background: #e8eff3; }
     render();
   }
 
+
+  /* ---------------- Whole-page annotate-beside mode ----------------
+   * Manual and per page only, started from the popup. The site's
+   * prices are never edited: a chip with the converted value and its
+   * unit is inserted after each explicitly marked price, and Turn
+   * off removes every chip, restoring the page text exactly. Bare numbers
+   * and a bare "$" are skipped, as in lib.scanPrices.
+   */
+  var pageMode = null;
+  var PAGE_MAX_NODES = 15000;
+  var PAGE_MAX_PRICES = 300;
+  var PAGE_SKIP_TAGS = {
+    SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1,
+    INPUT: 1, SELECT: 1, OPTION: 1, CODE: 1, PRE: 1, SVG: 1,
+    CANVAS: 1, IFRAME: 1, OBJECT: 1, EMBED: 1
+  };
+
+  function pageNodeSkipped(node, visibilityCache) {
+    if (document.body &&
+        document.body.getAttribute("aria-hidden") === "true") return true;
+    var element = node.parentElement;
+    if (!element) return true;
+    var current = element;
+    while (current && current !== document.body) {
+      if (PAGE_SKIP_TAGS[current.tagName]) return true;
+      if (current.getAttribute &&
+          (current.getAttribute("aria-hidden") === "true" ||
+           current.hasAttribute("hidden") ||
+           current.hasAttribute("data-hcc-chip") ||
+           current.hasAttribute("data-hcc-bar"))) return true;
+      if (current.isContentEditable) return true;
+      var className = typeof current.className === "string"
+        ? current.className : "";
+      if (/\b(sr-only|visually-hidden|screen-reader-only)\b/.test(className)) {
+        return true;
+      }
+      current = current.parentElement;
+    }
+    if (element.checkVisibility) {
+      if (!visibilityCache.has(element)) {
+        visibilityCache.set(element, element.checkVisibility({
+          checkOpacity: true, checkVisibilityCSS: true
+        }));
+      }
+      if (!visibilityCache.get(element)) return true;
+    }
+    return false;
+  }
+
+  function isCentsNode(node) {
+    var element = node.parentElement;
+    if (!element) return false;
+    if (element.tagName === "SUP") return true;
+    var hint = (typeof element.className === "string"
+      ? element.className : "") + " " + (element.id || "");
+    return /\b(cents?|centavos?)\b/i.test(hint);
+  }
+
+  // Assemble one block's inline text with a char-to-node map, so a
+  // price split across spans (symbol, digits, superscript cents, as
+  // booking sites render them) scans as one price and the chip can
+  // still be inserted at the exact end position.
+  function assembleBlock(segments) {
+    var text = "";
+    var map = [];
+    var previous = null;
+    segments.forEach(function (node) {
+      if (node === null) { // hard separator: <br> or skipped subtree
+        if (text.length && !/\s$/.test(text)) {
+          text += " ";
+          map.push({ node: previous, offset: previous.length });
+        }
+        previous = null;
+        return;
+      }
+      var raw = node.data;
+      if (previous && text.length) {
+        var prevTrimmed = previous.data.replace(/\s+$/, "");
+        var currTrimmed = raw.replace(/^\s+/, "");
+        var separator = " ";
+        if (isCentsNode(node) && /^\d{2}$/.test(currTrimmed) &&
+            /\d$/.test(prevTrimmed)) {
+          separator = ".";
+        } else if ((/(\$|\u20ac|\u00a3|\u00a5|\uFFE5|\u20b9|\u20a9|\u20ba|\u20aa|\u0e3f)$/
+              .test(prevTrimmed) && /^\d/.test(currTrimmed)) ||
+            (/\d$/.test(prevTrimmed) &&
+              /^([.,]|CA\$|C\$|US\$|AU\$|A\$|NZ\$|HK\$|MX\$|R\$|S\$|\u20ac|\u00a3|\u00a5|\uFFE5|[A-Z]{3}\b)/
+              .test(currTrimmed)) ||
+            (/[.,]$/.test(prevTrimmed) && /^\d/.test(currTrimmed))) {
+          separator = "";
+        }
+        if (separator) {
+          text += separator;
+          map.push({ node: node, offset: 0 });
+        }
+      }
+      for (var i = 0; i < raw.length; i++) {
+        text += raw[i];
+        map.push({ node: node, offset: i });
+      }
+      previous = node;
+    });
+    return { text: text, map: map };
+  }
+
+  function makeChip(converted, to) {
+    var chip = document.createElement("span");
+    chip.setAttribute("data-hcc-chip", "1");
+    var dark = window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    chip.style.cssText =
+      "display:inline-block!important;margin-inline-start:6px!important;" +
+      "padding:1px 7px!important;border-radius:999px!important;" +
+      "font-size:0.82em!important;font-weight:650!important;" +
+      "line-height:1.5!important;vertical-align:baseline!important;" +
+      "white-space:nowrap!important;unicode-bidi:isolate!important;" +
+      (dark
+        ? "background:#17302c!important;color:#2dd4bf!important;" +
+          "border:1px solid rgba(45,212,191,0.45)!important;"
+        : "background:#eef7f5!important;color:#0f766e!important;" +
+          "border:1px solid rgba(15,118,110,0.35)!important;");
+    chip.lang = CurrencyLib.uiLocale();
+    chip.dir = CurrencyLib.bidiDir();
+    chip.textContent = CurrencyLib.formatAnnotation(converted, to);
+    chip.setAttribute("aria-label", t("approxAmount",
+      [CurrencyLib.formatMoney(converted, to) + " " + to],
+      "approximately $1"));
+    chip.title = chip.getAttribute("aria-label");
+    return chip;
+  }
+
+  function insertChip(job) {
+    var node = job.node;
+    var offset = job.offset;
+    var chip = makeChip(job.converted, pageMode.to);
+    var interactive = node.parentElement &&
+      node.parentElement.closest("a,button,label");
+    if (interactive && interactive !== document.body &&
+        interactive.parentNode) {
+      interactive.parentNode.insertBefore(chip, interactive.nextSibling);
+    } else if (offset < node.length) {
+      var tail = node.splitText(offset);
+      chip._hccRestore = { node: node, tail: tail };
+      tail.parentNode.insertBefore(chip, tail);
+    } else {
+      var anchor = node;
+      var parent = node.parentElement;
+      // Climb out of superscript/cents/link wrappers so the chip is
+      // full size and not part of a link.
+      while (parent && parent !== document.body &&
+          (parent.tagName === "SUP" || parent.tagName === "A" ||
+           /\b(cents?|centavos?)\b/i.test(typeof parent.className === "string"
+             ? parent.className : ""))) {
+        anchor = parent;
+        parent = parent.parentElement;
+      }
+      if (anchor.parentNode) {
+        anchor.parentNode.insertBefore(chip, anchor.nextSibling);
+      }
+    }
+    pageMode.chips.push(chip);
+  }
+
+  function removeChips() {
+    if (!pageMode) return;
+    pageMode.chips.forEach(function (chip) {
+      var restore = chip._hccRestore;
+      chip.remove();
+      // Merge back only the exact pair this chip split, never a
+      // blanket normalize that would merge unrelated text nodes.
+      if (restore && restore.node.parentNode &&
+          restore.tail.parentNode === restore.node.parentNode &&
+          restore.node.nextSibling === restore.tail) {
+        restore.node.data += restore.tail.data;
+        restore.tail.remove();
+      }
+    });
+    pageMode.chips = [];
+    // Chips the page itself cloned are untracked; Turn off and
+    // rescans must not leave them behind.
+    document.querySelectorAll("[data-hcc-chip]").forEach(function (chip) {
+      chip.remove();
+    });
+  }
+
+  function scanAndAnnotate() {
+    removeChips();
+    var jobs = [];
+    var capped = false;
+    if (!document.body) return { count: 0, capped: false };
+    var walker = document.createTreeWalker(
+      document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    var blocks = new Map();
+    var visibilityCache = new Map();
+    var visited = 0;
+    var collected = 0;
+    var totalChars = 0;
+    var lastRoot = null;
+    var node;
+    while ((node = walker.nextNode()) !== null) {
+      if (++visited > PAGE_MAX_NODES * 3 || collected >= PAGE_MAX_NODES ||
+          totalChars > 400000) {
+        capped = true;
+        break;
+      }
+      if (node.nodeType === 1) {
+        if (node.tagName === "BR" && lastRoot && blocks.has(lastRoot)) {
+          blocks.get(lastRoot).push(null);
+        }
+        continue;
+      }
+      if (!node.data) continue;
+      if (node.data.length > 20000) { capped = true; continue; }
+      if (pageNodeSkipped(node, visibilityCache)) {
+        if (lastRoot && blocks.has(lastRoot)) {
+          blocks.get(lastRoot).push(null);
+        }
+        continue;
+      }
+      collected++;
+      totalChars += node.data.length;
+      var root = blockRoot(node);
+      if (!blocks.has(root)) blocks.set(root, []);
+      blocks.get(root).push(node);
+      lastRoot = root;
+    }
+    blocks.forEach(function (segments) {
+      if (jobs.length >= PAGE_MAX_PRICES) { capped = true; return; }
+      var assembled = assembleBlock(segments);
+      var prices = CurrencyLib.scanPrices(assembled.text,
+        PAGE_MAX_PRICES - jobs.length);
+      prices.forEach(function (price) {
+        if (price.code === pageMode.to) return;
+        var rate = pageMode.rates[price.code];
+        if (typeof rate !== "number" || !isFinite(rate)) return;
+        var end = assembled.map[price.index + price.length - 1];
+        if (!end) return;
+        jobs.push({
+          node: end.node,
+          offset: end.offset + 1,
+          converted: price.amount * rate
+        });
+      });
+      if (prices.length >= PAGE_MAX_PRICES) capped = true;
+    });
+    // Insert from the end of the page backwards so splitting a text
+    // node never invalidates an earlier job's offsets.
+    for (var i = jobs.length - 1; i >= 0; i--) insertChip(jobs[i]);
+    pageMode.count = jobs.length;
+    pageMode.capped = capped;
+    return { count: jobs.length, capped: capped };
+  }
+
+  function updateBar() {
+    if (!pageMode || !pageMode.barText) return;
+    var text = t("pagePricesConverted",
+      [String(pageMode.count + (pageMode.otherFrames || 0)), pageMode.to],
+      "$1 prices converted to $2.");
+    if (pageMode.date) text += " " + pageMode.date;
+    if (pageMode.stale) {
+      text += " \u00b7 " + t("lastSavedRateShort", [], "last saved rate");
+    }
+    if (pageMode.capped) text += " +";
+    if (pageMode.paused) {
+      text += " " + t("pageConvertPaused", [],
+        "Paused because this page keeps changing.");
+    }
+    pageMode.barText.textContent = text;
+  }
+
+  function buildBar() {
+    if (window.top !== window || !document.body) return;
+    var host = document.createElement("div");
+    host.setAttribute("data-hcc-bar", "1");
+    host.style.cssText =
+      "all:initial!important;position:fixed!important;" +
+      "bottom:16px!important;inset-inline-end:16px!important;" +
+      "z-index:2147483647!important;";
+    var root = host.attachShadow({ mode: "closed" });
+    var dark = window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.innerHTML =
+      "<style>.bar{font-family:-apple-system,BlinkMacSystemFont," +
+      "'Segoe UI',Roboto,sans-serif;display:flex;gap:10px;" +
+      "align-items:center;padding:9px 12px;border-radius:12px;" +
+      "font-size:13px;box-shadow:0 10px 32px rgba(10,20,35,0.28);" +
+      (dark
+        ? "background:#1c242e;color:#eef3f7;border:1px solid " +
+          "rgba(255,255,255,0.16);"
+        : "background:#ffffff;color:#17202a;border:1px solid " +
+          "rgba(23,32,42,0.14);") +
+      "}button{font:inherit;font-weight:650;cursor:pointer;" +
+      "border-radius:8px;padding:5px 10px;border:1px solid " +
+      (dark ? "rgba(255,255,255,0.2);background:#28333f;color:#eef3f7;"
+            : "rgba(23,32,42,0.16);background:#f4f7f9;color:#17202a;") +
+      "}</style><div class=\"bar\" dir=\"" + CurrencyLib.bidiDir() +
+      "\"><span role=\"status\" aria-live=\"polite\"></span>" +
+      "<button type=\"button\"></button></div>";
+    pageMode.barText = root.querySelector("span");
+    host.lang = CurrencyLib.uiLocale();
+    var button = root.querySelector("button");
+    button.textContent = t("turnOff", [], "Turn off");
+    button.addEventListener("click", function () { stopPageMode(true); });
+    document.body.appendChild(host);
+    pageMode.bar = host;
+    updateBar();
+  }
+
+  function scheduleRescan() {
+    if (!pageMode || pageMode.paused) return;
+    if (!pageMode.firstMutation) pageMode.firstMutation = Date.now();
+    clearTimeout(pageMode.timer);
+    // Debounce, but never starve: a page mutating continuously
+    // still rescans at least every two seconds.
+    var delay = Math.max(0, Math.min(350,
+      pageMode.firstMutation + 2000 - Date.now()));
+    pageMode.timer = setTimeout(function () {
+      pageMode.firstMutation = null;
+      if (!pageMode) return;
+      var now = Date.now();
+      pageMode.rescans = pageMode.rescans.filter(function (stamp) {
+        return now - stamp < 10000;
+      });
+      pageMode.rescans.push(now);
+      if (pageMode.rescans.length > 15) {
+        // Circuit breaker: a page that re-renders on every DOM
+        // change would flicker forever. Keep current chips, stop
+        // watching, and say so in the bar.
+        pageMode.paused = true;
+        if (pageMode.observer) pageMode.observer.disconnect();
+        updateBar();
+        return;
+      }
+      if (pageMode.observer) pageMode.observer.disconnect();
+      try {
+        scanAndAnnotate();
+      } catch (error) { /* keep bar and observer alive */ }
+      if (window.top === window &&
+          (!pageMode.bar || !pageMode.bar.isConnected)) {
+        pageMode.bar = null;
+        buildBar();
+      }
+      updateBar();
+      observePage();
+    }, 350);
+  }
+
+  function observePage() {
+    if (!pageMode || pageMode.paused || !document.body) return;
+    if (!pageMode.observer) {
+      pageMode.observer = new MutationObserver(function (mutations) {
+        var relevant = mutations.some(function (mutation) {
+          var target = mutation.target;
+          var element = target.nodeType === 1 ? target
+            : target.parentElement;
+          return !(element && element.closest &&
+            element.closest("[data-hcc-chip],[data-hcc-bar]"));
+        });
+        if (relevant) scheduleRescan();
+      });
+    }
+    pageMode.observer.observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true,
+      attributeFilter: ["class", "style", "hidden", "aria-hidden"]
+    });
+  }
+
+  function stopPageMode(notifyBackground) {
+    if (!pageMode) return;
+    clearTimeout(pageMode.timer);
+    if (pageMode.observer) pageMode.observer.disconnect();
+    removeChips();
+    if (pageMode.bar) pageMode.bar.remove();
+    pageMode = null;
+    if (notifyBackground) {
+      try {
+        chrome.runtime.sendMessage({ type: "pageAnnotateOff" },
+          function () { void chrome.runtime.lastError; });
+      } catch (error) { /* background may be asleep; local off is done */ }
+    }
+  }
+
+  function startPageMode(message) {
+    stopPageMode(false);
+    var rates = {};
+    Object.keys(message.rates || {}).forEach(function (code) {
+      if (CurrencyLib.CODES.indexOf(code) !== -1 &&
+          typeof message.rates[code] === "number" &&
+          isFinite(message.rates[code])) {
+        rates[code] = message.rates[code];
+      }
+    });
+    pageMode = {
+      to: message.to,
+      rates: rates,
+      date: typeof message.date === "string" ? message.date : null,
+      stale: Boolean(message.stale),
+      chips: [],
+      count: 0,
+      capped: false,
+      paused: false,
+      rescans: [],
+      observer: null,
+      timer: null,
+      bar: null,
+      barText: null
+    };
+    var result = scanAndAnnotate();
+    buildBar();
+    observePage();
+    return result;
+  }
+
   chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
     if (!message || !message.type) return false;
     if (!sender || sender.id !== chrome.runtime.id) return false;
@@ -711,6 +1125,33 @@ button.action:hover { background: #e8eff3; }
         showConversion(amounts, detected || message.from, message.to, detected,
           message.defaultFrom, message.defaultTo);
       }
+      sendResponse({ ok: true });
+      return false;
+    }
+
+    if (message.type === "annotatePage") {
+      if (CurrencyLib.CODES.indexOf(message.to) === -1) {
+        sendResponse({ ok: false });
+        return false;
+      }
+      var result = startPageMode(message);
+      sendResponse({ ok: true, count: result.count,
+        capped: result.capped, top: window.top === window });
+      return false;
+    }
+
+    if (message.type === "annotatePageCount") {
+      if (pageMode && typeof message.count === "number") {
+        pageMode.otherFrames =
+          Math.max(0, message.count - pageMode.count);
+        updateBar();
+      }
+      sendResponse({ ok: true });
+      return false;
+    }
+
+    if (message.type === "annotatePageOff") {
+      stopPageMode(false);
       sendResponse({ ok: true });
       return false;
     }

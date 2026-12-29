@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Serlahkan harga dan klik kanan untuk menukarnya. Pintasan papan kekunci belum ditetapkan."
+  },
+  "convertPageTo": {
+    "message": "Tukar harga pada halaman ini kepada $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ harga ditukar kepada $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "Penukaran harga tidak tersedia pada halaman ini."
+  },
+  "turnOff": {
+    "message": "Matikan"
+  },
+  "approxAmount": {
+    "message": "kira-kira $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "Dijeda kerana halaman ini terus berubah."
   }
 }

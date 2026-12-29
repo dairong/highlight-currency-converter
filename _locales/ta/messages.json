@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "விலையைத் தேர்ந்தெடுத்து மாற்ற வலது கிளிக் செய்யவும். விசைப்பலகை குறுக்குவழி இன்னும் ஒதுக்கப்படவில்லை."
+  },
+  "convertPageTo": {
+    "message": "இந்தப் பக்கத்தின் விலைகளை $CODE$ ஆக மாற்றுக",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ விலைகள் $CODE$ ஆக மாற்றப்பட்டன.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "இந்தப் பக்கத்தில் விலை மாற்றம் கிடைக்காது."
+  },
+  "turnOff": {
+    "message": "அணைக்க"
+  },
+  "approxAmount": {
+    "message": "தோராயமாக $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "பக்கம் மாறிக்கொண்டே இருப்பதால் நிறுத்தப்பட்டது."
   }
 }

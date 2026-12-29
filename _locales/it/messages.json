@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "Evidenzia un prezzo e fai clic destro per convertirlo. Nessuna scorciatoia da tastiera è ancora assegnata."
+  },
+  "convertPageTo": {
+    "message": "Converti i prezzi di questa pagina in $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "$COUNT$ prezzi convertiti in $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "La conversione dei prezzi non è disponibile su questa pagina."
+  },
+  "turnOff": {
+    "message": "Disattiva"
+  },
+  "approxAmount": {
+    "message": "circa $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "In pausa perché questa pagina cambia di continuo."
   }
 }

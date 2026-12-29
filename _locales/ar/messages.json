@@ -207,5 +207,41 @@
   },
   "shortcutNoteUnassigned": {
     "message": "ظلّل سعرًا وانقر بزر الماوس الأيمن لتحويله. لم يُعيّن اختصار لوحة مفاتيح بعد."
+  },
+  "convertPageTo": {
+    "message": "حوّل أسعار هذه الصفحة إلى $CODE$",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "pagePricesConverted": {
+    "message": "تم تحويل $COUNT$ سعرًا إلى $CODE$.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "code": {
+        "content": "$2"
+      }
+    }
+  },
+  "pageConvertUnavailable": {
+    "message": "تحويل الأسعار غير متاح في هذه الصفحة."
+  },
+  "turnOff": {
+    "message": "إيقاف"
+  },
+  "approxAmount": {
+    "message": "حوالي $AMOUNT$",
+    "placeholders": {
+      "amount": {
+        "content": "$1"
+      }
+    }
+  },
+  "pageConvertPaused": {
+    "message": "متوقف مؤقتًا لأن هذه الصفحة تتغير باستمرار."
   }
 }
