@@ -210,6 +210,109 @@
     return null;
   }
 
+  /*
+   * Adjacent-currency detection for a selection that holds only the
+   * number: given the page text immediately before and after the
+   * selection, find a currency marker that touches it, allowing only
+   * whitespace (including non-breaking spaces) in between. Returns
+   * { code, side, length }, where length is how many characters of
+   * that side's text the marker plus its whitespace occupy, so the
+   * caller can grow the visible highlight to include the marker.
+   *
+   * Truly adjacent only. A currency mentioned elsewhere in the
+   * paragraph, a neighboring price, or a date must not override the
+   * default, and a bare "$" stays ambiguous as everywhere else.
+   * A marker that belongs to a neighboring price is rejected: a
+   * prefix marker followed by another number ("20000 ¥22,750") and a
+   * suffix marker preceded by another number ("100 EUR 200") are the
+   * neighbor's, not this selection's.
+   */
+  var ADJACENT_SPACE = "[ \\u00a0\\u202f\\u2009\\t]";
+  var MARKERS = [
+    ["CA\\$|C\\$|Can\\$", "CAD"],
+    ["US\\$", "USD"],
+    ["AU\\$|A\\$", "AUD"],
+    ["NZ\\$", "NZD"],
+    ["HK\\$", "HKD"],
+    ["S\\$", "SGD"],
+    ["R\\$", "BRL"],
+    ["CN[\\u00a5\\uFFE5]|RMB", "CNY"],
+    ["JP[\\u00a5\\uFFE5]|[\\u00a5\\uFFE5]", "JPY"],
+    ["\\u20ac", "EUR"],
+    ["\\u00a3", "GBP"],
+    ["\\u20b9", "INR"],
+    ["\\u20a9", "KRW"],
+    ["\\u20ba", "TRY"],
+    ["\\u20aa", "ILS"],
+    ["\\u0e3f", "THB"],
+    ["z\\u0142", "PLN"],
+    ["K\\u010d", "CZK"],
+    ["Ft", "HUF"],
+    ["canadian dollars?", "CAD"],
+    ["u\\.?s\\.? dollars?|american dollars?", "USD"],
+    ["australian dollars?", "AUD"],
+    ["new zealand dollars?", "NZD"],
+    ["hong kong dollars?", "HKD"],
+    ["singapore dollars?", "SGD"],
+    ["euros?", "EUR"],
+    ["pounds?(?: sterling)?", "GBP"],
+    ["yen", "JPY"],
+    ["yuan|renminbi", "CNY"],
+    ["swiss francs?", "CHF"],
+    ["mexican pesos?", "MXN"],
+    ["(" + CODES.join("|") + ")", null] // code is the match itself
+  ];
+
+  function detectAdjacentCurrency(beforeText, afterText) {
+    var before = typeof beforeText === "string" ? beforeText : "";
+    var after = typeof afterText === "string" ? afterText : "";
+    var i, match;
+
+    // Marker before the number: "¥40,950", "JPY 20000", "C$ 450".
+    for (i = 0; i < MARKERS.length; i++) {
+      var beforePattern = new RegExp(
+        "(?:^|[^A-Za-z0-9])(" + MARKERS[i][0] + ")" +
+        ADJACENT_SPACE + "*$", "i");
+      match = before.match(beforePattern);
+      if (!match) continue;
+      // Codes are case-sensitive, as in detectCurrency: "450 cad"
+      // next to a number is prose, not a currency code.
+      if (!MARKERS[i][1] && match[1] !== match[1].toUpperCase()) continue;
+      // A digit just before the marker means the marker is the suffix
+      // of the previous price: "100 EUR 200" is not EUR for the 200.
+      var trailingSpace = before.match(
+        new RegExp(ADJACENT_SPACE + "*$"))[0].length;
+      var markerStart = before.length - trailingSpace - match[1].length;
+      if (/\d\s*$/.test(before.slice(0, markerStart))) continue;
+      return {
+        code: MARKERS[i][1] || match[1],
+        side: "before",
+        length: match[1].length + trailingSpace
+      };
+    }
+
+    // Marker after the number: "20000 JPY", "20000 ¥", "525 EUR".
+    for (i = 0; i < MARKERS.length; i++) {
+      var afterPattern = new RegExp(
+        "^" + ADJACENT_SPACE + "*(" + MARKERS[i][0] + ")" +
+        "(?![A-Za-z0-9])", "i");
+      match = after.match(afterPattern);
+      if (!match) continue;
+      if (!MARKERS[i][1] && match[1] !== match[1].toUpperCase()) continue;
+      // A number right after the marker means it prefixes the next
+      // price: "20000 ¥22,750" is not yen for the 20000. Allow the
+      // marker to be followed by punctuation or a word boundary.
+      var rest = after.slice(match[0].length);
+      if (/^\d/.test(rest)) continue;
+      return {
+        code: MARKERS[i][1] || match[1],
+        side: "after",
+        length: match[0].length
+      };
+    }
+    return null;
+  }
+
   // Intl's narrow symbol for CAD, AUD, and friends is a bare "$", which is
   // exactly the ambiguity this extension exists to remove. Spell those out.
   var DISPLAY_SYMBOLS = {
@@ -269,6 +372,7 @@
     parseAmounts: parseAmounts,
     parseAmount: parseAmount,
     detectCurrency: detectCurrency,
+    detectAdjacentCurrency: detectAdjacentCurrency,
     formatMoney: formatMoney,
     formatRate: formatRate,
     formatRateLine: formatRateLine
