@@ -57,6 +57,19 @@ test("formats money with the currency made clear", () => {
   assert.equal(lib.formatMoney(15000, "JPY").includes("."), false);
 });
 
+test("very long amounts use power notation, copy keeps full value", () => {
+  // Normal amounts are unchanged.
+  assert.equal(lib.formatMoney(99999999999, "USD"), "$99,999,999,999.00");
+  // At and above 10^11 the display switches to three significant
+  // digits in power notation so it can never overflow the card.
+  assert.equal(lib.formatMoney(123456789012, "USD"), "$1.23×10^11");
+  assert.equal(lib.formatMoney(-9876543210987, "EUR"), "-€9.88×10^12");
+  assert.ok(lib.formatMoney(1.5e15, "JPY").length <= 14);
+  // Copy asks for the full precise value.
+  assert.equal(
+    lib.formatMoney(123456789012, "USD", true), "$123,456,789,012.00");
+});
+
 test("ordinary words do not become currency codes", () => {
   assert.equal(lib.detectCurrency("try 450"), null);
   assert.equal(lib.detectCurrency("450 TRY"), "TRY");
