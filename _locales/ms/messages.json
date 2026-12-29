@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "ms"
+  },
+  "rateServerUnreachable": {
+    "message": "Pelayan kadar disimpan, tetapi tidak menjawab. Menggunakan sumber kadar lalai buat masa ini."
   }
 }

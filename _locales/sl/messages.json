@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "sl"
+  },
+  "rateServerUnreachable": {
+    "message": "Strežnik tečajev je shranjen, vendar se ni odzval. Za zdaj se uporablja privzeti vir tečajev."
   }
 }

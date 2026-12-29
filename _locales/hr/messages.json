@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "hr"
+  },
+  "rateServerUnreachable": {
+    "message": "Poslužitelj tečajeva spremljen, ali nije odgovorio. Za sada se koristi zadani izvor tečajeva."
   }
 }

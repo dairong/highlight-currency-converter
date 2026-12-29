@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "tr"
+  },
+  "rateServerUnreachable": {
+    "message": "Kur sunucusu kaydedildi ancak yanıt vermedi. Şimdilik varsayılan kur kaynağı kullanılıyor."
   }
 }

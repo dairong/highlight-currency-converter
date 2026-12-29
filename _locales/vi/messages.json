@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "vi"
+  },
+  "rateServerUnreachable": {
+    "message": "Đã lưu máy chủ tỷ giá nhưng không phản hồi. Tạm thời dùng nguồn tỷ giá mặc định."
   }
 }

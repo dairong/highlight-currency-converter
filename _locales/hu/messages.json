@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "hu"
+  },
+  "rateServerUnreachable": {
+    "message": "Az árfolyamszerver mentve, de nem válaszolt. Egyelőre az alapértelmezett forrás használatos."
   }
 }

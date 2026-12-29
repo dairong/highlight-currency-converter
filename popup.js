@@ -74,6 +74,7 @@
     refreshDefaultUi();
 
     if (amount === null) {
+      setStatus("");
       convertedEl.textContent = t("enterAmount", [], "Enter an amount");
       rateLineEl.textContent = "";
       copyButton.disabled = true;
@@ -118,6 +119,10 @@
 
   amountInput.addEventListener("input", function () {
     userInteracted = true;
+    // Typing a marked amount ("\u20ac100") sets the from currency,
+    // matching what highlighted text does.
+    var detected = CurrencyLib.detectCurrency(amountInput.value);
+    if (detected) fromSelect.value = detected;
     scheduleConvert();
   });
   fromSelect.addEventListener("change", function () {
@@ -129,6 +134,7 @@
     convert();
   });
   swapButton.addEventListener("click", function () {
+    userInteracted = true;
     var from = fromSelect.value;
     fromSelect.value = toSelect.value;
     toSelect.value = from;
@@ -175,10 +181,27 @@
           return;
         }
         customRateServer = Boolean(response.settings.rateUrl);
-        setStatus(response.settings.rateUrl
-          ? t("rateServerSaved", [], "Rate server saved.")
-          : t("usingDefaultRateSource", [], "Using the default rate source."));
-        convert();
+        if (!response.settings.rateUrl) {
+          setStatus(t("usingDefaultRateSource", [],
+            "Using the default rate source."));
+          convert();
+          return;
+        }
+        // Verify the server actually answers before claiming success;
+        // fallback would otherwise mask a broken custom server.
+        chrome.runtime.sendMessage(
+          { type: "getRate", from: fromSelect.value, to: toSelect.value },
+          function (rateResponse) {
+            var source = rateResponse && rateResponse.ok &&
+              rateResponse.result.source;
+            setStatus(source === "custom"
+              ? t("rateServerSaved", [], "Rate server saved.")
+              : t("rateServerUnreachable", [],
+                  "Rate server saved, but it did not answer. " +
+                  "Using the default rate source for now."),
+              source !== "custom");
+            convert();
+          });
       }
     );
   });
@@ -188,20 +211,21 @@
     chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
       if (chrome.runtime.lastError || !tabs || !tabs[0]) return;
       chrome.scripting.executeScript({
-        target: { tabId: tabs[0].id },
+        target: { tabId: tabs[0].id, allFrames: true },
         func: function () { return String(window.getSelection() || ""); }
       }, function (results) {
-        if (chrome.runtime.lastError || !results || !results[0]) return;
+        if (chrome.runtime.lastError || !results) return;
         // Never overwrite what the user has already typed or chosen.
         if (userInteracted) return;
-        var text = results[0].result || "";
+        var hit = results.filter(function (entry) {
+          return entry && entry.result;
+        })[0];
+        var text = hit ? hit.result : "";
         var amount = CurrencyLib.parseAmount(text);
         if (amount === null) return;
         amountInput.value = String(amount);
         var detected = CurrencyLib.detectCurrency(text);
-        if (detected && detected !== toSelect.value) {
-          fromSelect.value = detected;
-        }
+        if (detected) fromSelect.value = detected;
         convert();
       });
     });
@@ -220,6 +244,15 @@
 
     if (params.get("error")) setStatus(params.get("error"), true);
     if (params.get("settings")) advancedEl.open = true;
+    if (chrome.storage && chrome.storage.session) {
+      chrome.storage.session.get("openSettingsAt", function (stored) {
+        if (stored && stored.openSettingsAt &&
+            Date.now() - stored.openSettingsAt < 10000) {
+          advancedEl.open = true;
+          chrome.storage.session.remove("openSettingsAt");
+        }
+      });
+    }
     if (params.get("amount")) {
       amountInput.value = params.get("amount");
       convert();

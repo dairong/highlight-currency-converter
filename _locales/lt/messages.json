@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "lt"
+  },
+  "rateServerUnreachable": {
+    "message": "Kursų serveris išsaugotas, bet neatsakė. Kol kas naudojamas numatytasis kursų šaltinis."
   }
 }

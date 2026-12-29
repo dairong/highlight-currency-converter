@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "ca"
+  },
+  "rateServerUnreachable": {
+    "message": "Servidor de tipus desat, però no ha respost. De moment s'utilitza la font predeterminada."
   }
 }

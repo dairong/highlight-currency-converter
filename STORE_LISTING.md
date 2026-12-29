@@ -4,8 +4,9 @@ Listing copy and reviewer answers for Highlight Currency Converter.
 Version 1.3.2 was submitted on December 28, 2026 and is pending review,
 so the extension is not on the Chrome Web Store yet. Localized summaries
 and descriptions for 54 locales are prepared in `store/locales/`, ready to
-paste into the dashboard after the first release is published. Version
-1.4.0 with the localized extension has not been submitted.
+paste into the dashboard after the first release is published. The latest tagged build, 1.4.8, has not been submitted. The localized
+store copy in `store/locales/` predates the current menu label and
+adjacent-currency detection and should be refreshed before it is applied.
 
 ## Name
 
@@ -28,8 +29,9 @@ number again.
 
 How it works:
 
-- Highlight any price and right-click. The first menu item converts with
-  your default currencies, for example CAD to USD, in one click.
+- Highlight any price and right-click. The first menu item converts to
+  your default target currency in one click, detecting the price's
+  currency when it names one.
 - Submenus offer other currencies in either direction, and the card itself
   has dropdowns for the full list, so changing currencies never needs a
   second right-click.
@@ -37,8 +39,10 @@ How it works:
   toolbar popup or from the card. They drive the menu and the
   Ctrl+Shift+Y keyboard shortcut.
 - If the price names its currency, like C$450 or €525, that is used
-  automatically. A bare $450 uses your default, because on a Canadian site
-  it means Canadian dollars.
+  automatically. Highlighting only the number works too: a currency
+  marker touching the selection, spaces allowed, is picked up and the
+  highlight grows to include it. A bare $450 uses your default, because
+  on a Canadian site it means Canadian dollars.
 - Highlight a whole price block, like "$120 per night, $840 total", and
   every figure is converted.
 - Copy the result, or swap the pair, without leaving the page.
@@ -60,7 +64,7 @@ an improvement.
 
 ## Category
 
-Productivity (alternatively Shopping).
+Tools, under the Productivity group, as selected in the dashboard.
 
 ## Permission justifications for review
 
@@ -105,9 +109,12 @@ Productivity (alternatively Shopping).
   3. `03-popup.png`: toolbar popup, which is also the settings screen.
 - [x] Small promo tile, 440x280, in `store/promo-440x280.png`.
 - [x] Privacy policy URL and support URL (GitHub, above).
-- [ ] Support email for the developer dashboard. Use a dedicated alias,
-  not a personal address.
-- [ ] Developer account registration and one-time fee, if not already done.
+- [x] Support email for the developer dashboard: a dedicated alias on
+  the publisher account, not a personal address.
+- [x] Developer account set up and version 1.3.2 submitted.
+- [ ] Refresh screenshots against the current menu label and popup
+  before the 1.4.x submission.
+- [ ] Refresh `store/locales/` copy before applying localized listings.
 
 ## Package
 

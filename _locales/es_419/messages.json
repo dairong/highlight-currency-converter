@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "es-419"
+  },
+  "rateServerUnreachable": {
+    "message": "Servidor de tasas guardado, pero no respondió. Se usa la fuente predeterminada por ahora."
   }
 }

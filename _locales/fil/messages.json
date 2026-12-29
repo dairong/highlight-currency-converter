@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "fil"
+  },
+  "rateServerUnreachable": {
+    "message": "Na-save ang rate server, ngunit hindi ito tumugon. Ginagamit muna ang default na rate source."
   }
 }

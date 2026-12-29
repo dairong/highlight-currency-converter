@@ -392,32 +392,84 @@ test("a table missing one currency still converts other pairs", async () => {
   assert.equal(missing.ok, false);
 });
 
-test("a table missing most currencies is rejected", async () => {
-  const rows = frankfurterRows().slice(0, 5);
-  const { state } = loadBackground({
+test("top menu item names only the target and defaults are forceable", async () => {
+  const menus = await buildMenusFor("CAD", "USD");
+  const top = menus.find((menu) => menu.id === "convert-default");
+  assert.match(top.title, /USD/);
+  assert.doesNotMatch(top.title, /CAD/);
+  const ids = menus.map((menu) => menu.id);
+  assert.ok(ids.includes("from-CAD-USD"), "explicit default from item");
+  assert.ok(ids.includes("to-CAD-USD"), "explicit default to item");
+});
+
+test("implausible rates and impossible dates are rejected", async () => {
+  const badRate = frankfurterRows().map((row) =>
+    row.quote === "USD" ? { ...row, rate: 999999 } : row);
+  let loaded = loadBackground({
     fetch: () => Promise.resolve({
       ok: true, status: 200,
-      text: () => Promise.resolve(JSON.stringify(rows))
+      text: () => Promise.resolve(JSON.stringify(badRate))
     })
+  });
+  let response = await sendMessage(loaded.state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, false);
+
+  const badDate = frankfurterRows().map((row) =>
+    ({ ...row, date: "9999-99-99" }));
+  loaded = loadBackground({
+    fetch: () => Promise.resolve({
+      ok: true, status: 200,
+      text: () => Promise.resolve(JSON.stringify(badDate))
+    })
+  });
+  response = await sendMessage(loaded.state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, true);
+  assert.equal(response.result.date, null);
+});
+
+test("corrupt cache shape falls back to a fresh fetch", async () => {
+  const { state } = loadBackground({
+    local: { rateTableV2: { eurRates: { EUR: 1, ...RATES },
+      date: "2026-12-28", fetchedAt: Date.now(), rateUrl: "" } }
   });
   const response = await sendMessage(state,
     { type: "getRate", from: "CAD", to: "USD" });
-  assert.equal(response.ok, false);
+  assert.equal(response.ok, true);
+  assert.equal(response.result.stale, false);
 });
 
-test("onShown retitles the menu to the detected currency", async () => {
-  const { state } = loadBackground();
-  assert.equal(typeof state.shownListener, "function");
-  state.shownListener({ selectionText: "¥40,950" });
-  await new Promise((resolve) => setTimeout(resolve, 10));
-  const update = state.menuUpdates.find(([id]) => id === "convert-default");
-  assert.ok(update, "convert-default title updated");
-  assert.match(update[1].title, /JPY/);
-  assert.match(update[1].title, /USD/);
-  assert.ok(state.menuRefreshes >= 1);
-  state.menuUpdates = [];
-  state.shownListener({ selectionText: "$450" });
-  await new Promise((resolve) => setTimeout(resolve, 10));
-  const bare = state.menuUpdates.find(([id]) => id === "convert-default");
-  assert.match(bare[1].title, /CAD/);
+test("custom table missing the pair falls back to Frankfurter", async () => {
+  const customRates = { ...RATES };
+  delete customRates.CAD;
+  const { state } = loadBackground({
+    sync: { rateUrl: "https://example.com/rates?base=CAD" },
+    fetch: (url) => {
+      state.fetchCalls.push(url);
+      const body = url.includes("example.com")
+        ? JSON.stringify({ base: "EUR", date: "2026-12-28",
+            rates: customRates })
+        : JSON.stringify(frankfurterRows());
+      return Promise.resolve({
+        ok: true, status: 200, text: () => Promise.resolve(body)
+      });
+    }
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, true);
+  assert.equal(response.result.source, "frankfurter");
+  assert.ok(state.fetchCalls[0].includes("base=EUR"),
+    "custom URL base is forced to EUR");
+});
+
+test("content script senders do not receive the rate server URL", async () => {
+  const { state } = loadBackground({
+    sync: { rateUrl: "https://example.com/rates?token=secret" }
+  });
+  const response = await sendMessage(state, { type: "getSettings" },
+    { id: "test-extension-id", url: "https://example.com/",
+      tab: { id: 1 } });
+  assert.equal(response.settings.rateUrl, "");
 });

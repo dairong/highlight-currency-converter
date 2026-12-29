@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "fi"
+  },
+  "rateServerUnreachable": {
+    "message": "Kurssipalvelin tallennettu, mutta se ei vastannut. Käytetään toistaiseksi oletuslähdettä."
   }
 }

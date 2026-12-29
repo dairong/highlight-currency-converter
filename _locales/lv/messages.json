@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "lv"
+  },
+  "rateServerUnreachable": {
+    "message": "Kursu serveris saglabāts, bet neatbildēja. Pagaidām tiek izmantots noklusējuma kursu avots."
   }
 }

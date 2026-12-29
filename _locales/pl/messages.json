@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "pl"
+  },
+  "rateServerUnreachable": {
+    "message": "Serwer kursów zapisany, ale nie odpowiedział. Na razie używane jest domyślne źródło kursów."
   }
 }

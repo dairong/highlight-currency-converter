@@ -99,3 +99,20 @@ test("no em dashes in localized strings or store copy", () => {
     assert.ok(!store.includes("—"), locale);
   }
 });
+
+test("localeTag, description length, and placeholder contents are sane", () => {
+  for (const locale of LOCALES) {
+    const messages = readMessages(locale);
+    assert.equal(messages.localeTag.message,
+      locale.replace(/_/g, "-"), locale);
+    assert.ok(messages.appDesc.message.length <= 132, locale);
+    for (const key of englishKeys) {
+      const declared = messages[key].placeholders || {};
+      const expected = english[key].placeholders || {};
+      for (const [name, entry] of Object.entries(expected)) {
+        assert.equal(declared[name] && declared[name].content,
+          entry.content, `${locale}/${key}/${name}`);
+      }
+    }
+  }
+});

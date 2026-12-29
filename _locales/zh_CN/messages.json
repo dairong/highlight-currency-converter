@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "zh-CN"
+  },
+  "rateServerUnreachable": {
+    "message": "汇率服务器已保存，但没有响应。暂时使用默认汇率来源。"
   }
 }

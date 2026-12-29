@@ -135,7 +135,7 @@ export default {
       .slice(0, 64);
 
     const record = await getRates(env);
-    if (!record.eurRates[base]) {
+    if (!record || !record.eurRates || !record.eurRates[base]) {
       return jsonResponse({ error: "Unsupported base currency: " + base }, 422);
     }
 
@@ -144,10 +144,13 @@ export default {
       : Object.keys(record.eurRates).filter((code) => code !== base);
     const rates = {};
     for (const code of wanted) {
-      if (!record.eurRates[code]) {
-        return jsonResponse({ error: "Unsupported currency: " + code }, 422);
-      }
+      // Skip a retired or unknown symbol instead of failing the
+      // whole table; the extension tolerates a missing currency.
+      if (!record.eurRates[code]) continue;
       rates[code] = record.eurRates[code] / record.eurRates[base];
+    }
+    if (!Object.keys(rates).length) {
+      return jsonResponse({ error: "No supported symbols" }, 422);
     }
 
     return jsonResponse({

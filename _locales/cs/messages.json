@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "cs"
+  },
+  "rateServerUnreachable": {
+    "message": "Server kurzů uložen, ale neodpověděl. Zatím se používá výchozí zdroj kurzů."
   }
 }

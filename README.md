@@ -18,11 +18,14 @@ and is pending review, so the extension is not on the Chrome Web Store
 yet. Once published it will be at
 https://chromewebstore.google.com/detail/omifbadoogdlibdiloadpbphfpnhjncd
 
-Version 1.4.0 in this repo localizes the extension into 54 Chrome locales,
-including right-to-left layout for Arabic, Persian, and Hebrew. It has not
-been submitted to the store. Localized store summaries and descriptions
-are prepared in `store/locales/` and will be pasted into the dashboard
-after the first release is published.
+The version in this repo is 1.4.8. Since 1.4.0 it localizes the extension
+into 54 Chrome locales, including right-to-left layout for Arabic,
+Persian, and Hebrew, and it adds adjacent-currency detection and several
+positioning and layout fixes. Version 1.4.8 is tagged in this repo and
+has not been submitted to the store; the next submission, once 1.3.2
+clears review, should be the latest 1.4.x build. Localized store
+summaries and descriptions are prepared in `store/locales/` and will be
+pasted into the dashboard after the first release is published.
 
 ## Install for development (about a minute)
 
@@ -47,10 +50,15 @@ the Web Store.
 ## Use
 
 - **Right-click:** highlight a price, right-click, and open
-  **Highlight Currency Converter**. The first item converts with your
-  default pair, for example **Convert CAD → USD**, in one click. Below it,
+  **Highlight Currency Converter**. The first item, **Convert … → USD**
+  with the default settings, converts in one click: if the price names
+  its currency, or a currency marker touches a highlighted number, that
+  currency is used, otherwise your default convert-from currency. Chrome
+  does not tell extensions what is highlighted before the menu opens, so
+  the label names only the target currency. Below it,
   **From another currency → USD** and **CAD → another currency** submenus
-  cover the common currencies in either direction. A card appears under the highlight with
+  cover the common currencies in either direction, including explicit
+  items for the default pair when you want to force it. A card appears under the highlight with
   the converted amount, the rate, and the rate's date. Click anywhere else
   or press `Esc` to dismiss it.
 - **Change currencies in the card:** the card header has from/to dropdowns
@@ -144,11 +152,13 @@ Worker for you.
   automatic publishing after approval, and is pending review. It is not
   on the Chrome Web Store yet. Rate data costs nothing under the design
   above.
-- Version 1.4.0 adds localization for 54 Chrome locales. It is prepared
-  and tagged in this repo but not submitted; localized store listings in
-  `store/locales/` can only be applied after the first release publishes.
-- Releases are marked with annotated git tags (v1.3.2, v1.4.0) on the
-  single main development line, not release branches.
+- Version 1.4.8 is the latest tagged build in this repo. It is not
+  submitted; localized store listings in `store/locales/` can only be
+  applied after the first release publishes, and their copy should be
+  refreshed against the current listing before applying.
+- Releases are marked with annotated git tags (v1.3.2, then v1.4.0
+  through v1.4.8) on the single main development line, not release
+  branches.
 
 ## Files
 
@@ -164,27 +174,48 @@ Worker for you.
 - `_locales/`: UI strings for 54 Chrome locales. Currency names and
   number formats come from the browser's own locale data.
 - `server/`: optional self-hosted daily rate server (Cloudflare Worker).
-- `tests/`: parser tests. Run them with `node --test tests/parser.test.js`.
+- `tests/`: unit tests for parsing and detection, the background
+  worker, locale files, and popup layout guards.
 - `PRIVACY.md`, `STORE_LISTING.md`: public-release documents.
 
 ## Testing
 
-Beyond the parser tests, the extension was driven end to end in a real
-Chrome (Chrome for Testing) on December 28, 2026: loading unpacked, the
-native right-click menu and submenu, converting from the menu, changing
-currencies in the card, saving a new default from the card, resetting
-defaults in the popup settings, the keyboard shortcut on a price block and
-on an explicit euro price, Escape dismissal, and the toolbar popup. All
-eleven checks passed. That run used a local rate stub with the same JSON
-shape, because the test sandbox cannot reach the public internet; the live
-Frankfurter endpoint shape was verified separately.
+Run the unit tests with:
+
+    node --test tests/parser.test.js tests/background.test.js \
+      tests/locales.test.js tests/popup-layout.test.js
+
+That is 60 tests, and GitHub Actions runs the same command on every push
+and pull request. Beyond the unit tests, the extension is driven end to
+end in a real Chrome (Chrome for Testing): loading unpacked, the native
+right-click menu and submenu, converting from the menu, changing
+currencies in the card, saving a new default, the keyboard shortcut,
+Escape dismissal, the toolbar popup at several widths and zoom levels,
+card positioning at the left, center, and right of a wide page, and
+adjacent-currency expansion. Those runs use a local rate stub with the
+same JSON shape, because the test sandbox cannot reach the public
+internet; the live Frankfurter endpoint shape is verified separately,
+and rate validation is checked against the live table, not only
+fixtures.
+
+## Localization
+
+The interface ships in 54 Chrome locales under `_locales/`, with
+right-to-left layout for Arabic, Persian, and Hebrew. Currency names and
+number formats follow the resolved locale through the browser's own
+locale data. Thirty currencies are supported. To try a locale, launch
+Chrome with a separate profile and a language flag, load the extension
+unpacked there, and convert a price:
+
+    google-chrome --user-data-dir=/tmp/hcc-de --lang=de
+
+Use `ar` to check right-to-left mirroring.
 
 ## Support
 
 Problems and feature requests go to [GitHub Issues](https://github.com/dairong/highlight-currency-converter/issues).
 
-If something goes wrong, open the toolbar popup and use **Copy
-diagnostics for a report**. The copied block contains the extension and
+If something goes wrong, open the toolbar popup and use **Copy diagnostics**. The copied block contains the extension and
 Chrome versions, your currency pair, and the last rate line. It contains
 no highlighted text and no amounts. Paste it into a problem report so the
 issue can be reproduced.

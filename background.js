@@ -59,10 +59,14 @@ function t(key, substitutions, fallback) {
   return CurrencyLib.t(key, substitutions, fallback);
 }
 
+var lastMenuPair = null;
 function createMenus(settings) {
-  menuBuildChain = menuBuildChain.then(function () {
-    return buildMenus(settings);
-  });
+  var pair = settings.from + ">" + settings.to;
+  if (pair === lastMenuPair) return menuBuildChain;
+  lastMenuPair = pair;
+  menuBuildChain = menuBuildChain
+    .then(function () { return buildMenus(settings); })
+    .catch(function () { lastMenuPair = null; });
   return menuBuildChain;
 }
 
@@ -74,7 +78,7 @@ function buildMenus(settings) {
       // selection yet. It must not name the default from-currency: a
       // yen price converts from JPY on click, and "Convert CAD" would
       // be a lie. Name only the target, which is always true.
-      title: t("convertTo", [], "Convert to") + " " + settings.to,
+      title: t("menuConvert", ["\u2026", settings.to], "Convert $1 \u2192 $2"),
       contexts: ["selection"]
     });
     createMenuItem({
@@ -90,7 +94,7 @@ function buildMenus(settings) {
       contexts: ["selection"]
     });
     COMMON_CURRENCIES.forEach(function (code) {
-      if (code === settings.from || code === settings.to) return;
+      if (code === settings.to) return;
       createMenuItem({
         id: "from-" + code + "-" + settings.to,
         parentId: "convert-from-menu",
@@ -105,7 +109,7 @@ function buildMenus(settings) {
       contexts: ["selection"]
     });
     COMMON_CURRENCIES.forEach(function (code) {
-      if (code === settings.to || code === settings.from) return;
+      if (code === settings.from) return;
       createMenuItem({
         id: "to-" + settings.from + "-" + code,
         parentId: "convert-to-menu",
@@ -139,32 +143,6 @@ chrome.storage.onChanged.addListener(function (changes, area) {
   getSettings().then(createMenus);
 });
 
-/*
- * The menu label must reflect what a click will actually do. The
- * convert-default click detects an explicit currency in the selection
- * (a yen price converts from JPY even when the default pair is
- * CAD to USD), so onShown retitles the item to match before the user
- * reads it. Without this the label says CAD and looks broken.
- */
-if (chrome.contextMenus.onShown) {
-  chrome.contextMenus.onShown.addListener(function (info) {
-    if (!info || !info.selectionText) return;
-    getSettings().then(function (settings) {
-      var detected = CurrencyLib.detectCurrency(info.selectionText);
-      var from = detected || settings.from;
-      chrome.contextMenus.update("convert-default", {
-        title: t("menuConvert", [from, settings.to], "Convert $1 \u2192 $2")
-      }, function () {
-        void chrome.runtime.lastError;
-        if (chrome.contextMenus.refresh) chrome.contextMenus.refresh();
-      });
-      chrome.contextMenus.update("convert-to-menu", {
-        title: t("menuToAnother", [from], "$1 \u2192 another currency")
-      }, function () { void chrome.runtime.lastError; });
-    });
-  });
-}
-
 /* ---------------- Rate table fetching ---------------- */
 
 function fetchJson(url) {
@@ -177,18 +155,64 @@ function fetchJson(url) {
   })
     .then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.text();
+      // Cap the download while it streams rather than buffering an
+      // unbounded body from a custom server.
+      if (!response.body || !response.body.getReader) return response.text();
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder();
+      var text = "";
+      var read = function () {
+        return reader.read().then(function (chunk) {
+          if (chunk.done) return text + decoder.decode();
+          text += decoder.decode(chunk.value, { stream: true });
+          if (text.length > 1000000) {
+            reader.cancel();
+            throw new Error("Rate response too large");
+          }
+          return read();
+        });
+      };
+      return read();
     })
     .then(function (text) {
-      // A rate table is a few kilobytes. Refuse anything absurd rather
-      // than parsing an unbounded response from a custom server.
       if (text.length > 1000000) throw new Error("Rate response too large");
       return JSON.parse(text);
     })
     .finally(function () { clearTimeout(timer); });
 }
 
-function validateTable(table) {
+// Broad plausibility bands per EUR, wide enough for years of drift,
+// narrow enough to reject a broken or hostile custom server returning
+// USD at 999999. Checked against the 2026 reference rates.
+var RATE_BANDS = {
+  USD: [0.3, 3], CAD: [0.5, 5], EUR: [1, 1], GBP: [0.3, 3],
+  AUD: [0.5, 5], NZD: [0.5, 6], JPY: [50, 500], CHF: [0.3, 3],
+  CNY: [2, 25], HKD: [3, 25], SGD: [0.5, 5], MXN: [5, 80],
+  BRL: [2, 25], INR: [25, 300], KRW: [400, 5000], ZAR: [5, 60],
+  SEK: [4, 35], NOK: [4, 35], DKK: [2, 20], PLN: [1.5, 15],
+  CZK: [8, 80], HUF: [120, 1200], ILS: [1, 12], TRY: [8, 200],
+  THB: [10, 120], MYR: [1.5, 15], IDR: [5000, 60000],
+  PHP: [20, 200], ISK: [40, 450], RON: [1.5, 15]
+};
+
+function isRealDate(text) {
+  var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || "");
+  if (!match) return false;
+  var date = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+  return date.getUTCFullYear() === +match[1] &&
+    date.getUTCMonth() === +match[2] - 1 &&
+    date.getUTCDate() === +match[3];
+}
+
+function validateTable(table, allowOldDate) {
+  if (!table || typeof table !== "object" ||
+      !table.eurRates || typeof table.eurRates !== "object" ||
+      !table.dates || typeof table.dates !== "object") {
+    throw new Error("Rate table had an unexpected shape");
+  }
+  Object.keys(table.dates).forEach(function (code) {
+    if (!isRealDate(table.dates[code])) delete table.dates[code];
+  });
   // Most supported currencies must be present with sane rates, so a
   // broken or truncated table fails here and the other source or the
   // stale cache can take over. Requiring every currency is too strict:
@@ -200,13 +224,17 @@ function validateTable(table) {
     var rate = table.eurRates[code];
     if (rate === undefined) return true;
     present += 1;
+    var band = RATE_BANDS[code];
     return typeof rate === "number" && isFinite(rate) &&
-      rate > 0 && rate < 10000000;
+      rate >= band[0] && rate <= band[1];
   });
   var ok = sane && table.eurRates.EUR === 1 &&
     present >= CurrencyLib.CODES.length - 3;
-  if (table.date !== null &&
-      !/^\d{4}-\d{2}-\d{2}$/.test(table.date || "")) ok = false;
+  if (table.date !== null && !isRealDate(table.date)) ok = false;
+  if (ok && table.date && !allowOldDate) {
+    var age = Date.now() - Date.parse(table.date + "T00:00:00Z");
+    if (age < -2 * 86400000 || age > 30 * 86400000) ok = false;
+  }
   if (!ok) throw new Error("Rate table did not contain the expected currencies");
   return table;
 }
@@ -222,7 +250,7 @@ function tableFromFrankfurterV2(rows) {
         CurrencyLib.CODES.indexOf(row.quote) !== -1 &&
         typeof row.rate === "number" && row.rate > 0) {
       eurRates[row.quote] = row.rate;
-      if (/^\d{4}-\d{2}-\d{2}$/.test(row.date || "")) {
+      if (isRealDate(row.date)) {
         dates[row.quote] = row.date;
         if (!latest || row.date > latest) latest = row.date;
       }
@@ -251,7 +279,7 @@ function tableFromRatesObject(data) {
   return validateTable({
     eurRates: eurRates,
     dates: {},
-    date: /^\d{4}-\d{2}-\d{2}$/.test(data.date || "") ? data.date : null
+    date: isRealDate(data.date) ? data.date : null
   });
 }
 
@@ -262,15 +290,14 @@ function fetchRateTable(settings) {
   var attempts = [];
 
   if (settings.rateUrl) {
-    var custom = new URL(settings.rateUrl);
-    if (!custom.searchParams.has("base")) {
+    attempts.push(function () {
+      var custom = new URL(settings.rateUrl);
       custom.searchParams.set("base", "EUR");
       custom.searchParams.set("symbols", symbols.join(","));
-    }
-    var customUrl = custom.toString();
-    attempts.push(function () {
-      return fetchJson(customUrl).then(function (data) {
-        return tableFromRatesObject(data);
+      return fetchJson(custom.toString()).then(function (data) {
+        var table = tableFromRatesObject(data);
+        table.source = "custom";
+        return table;
       });
     });
   }
@@ -278,7 +305,11 @@ function fetchRateTable(settings) {
   attempts.push(function () {
     var url = "https://api.frankfurter.dev/v2/rates?base=eur&quotes=" +
       symbols.map(function (code) { return code.toLowerCase(); }).join(",");
-    return fetchJson(url).then(tableFromFrankfurterV2);
+    return fetchJson(url).then(function (rows) {
+      var table = tableFromFrankfurterV2(rows);
+      table.source = "frankfurter";
+      return table;
+    });
   });
 
   return attempts.reduce(function (chain, attempt) {
@@ -297,12 +328,13 @@ function getRateTable() {
     var settings = results[0];
     var cached = results[1][TABLE_CACHE_KEY];
     try {
-      if (cached) validateTable(cached);
+      if (cached) validateTable(cached, true);
     } catch (error) {
       cached = null;
     }
-    var cacheIsFresh = cached &&
-      Date.now() - cached.fetchedAt < CACHE_TTL_MS &&
+    var cacheAge = cached ? Date.now() - cached.fetchedAt : Infinity;
+    var cacheIsFresh = cached && cacheAge >= -300000 &&
+      cacheAge < CACHE_TTL_MS &&
       cached.rateUrl === settings.rateUrl;
 
     if (cacheIsFresh) return { table: cached, stale: false };
@@ -319,7 +351,9 @@ function getRateTable() {
           .then(function () { return { table: fresh, stale: false }; });
       })
       .catch(function (error) {
-        if (cached) return { table: cached, stale: true };
+        if (cached && cached.rateUrl === settings.rateUrl) {
+          return { table: cached, stale: true };
+        }
         throw error;
       });
   }).finally(function () {
@@ -338,6 +372,17 @@ function getRate(from, to) {
   }
   return getRateTable().then(function (result) {
     var table = result.table;
+    if ((!table.eurRates[from] || !table.eurRates[to]) &&
+        table.source === "custom") {
+      // A custom table missing this pair must not block conversion
+      // for the cache lifetime; ask Frankfurter for this pair.
+      return fetchRateTable({ rateUrl: "" }).then(function (fresh) {
+        return { table: fresh, stale: false };
+      }).catch(function () { return result; });
+    }
+    return result;
+  }).then(function (result) {
+    var table = result.table;
     var fromRate = table.eurRates[from];
     var toRate = table.eurRates[to];
     if (!fromRate || !toRate) {
@@ -349,7 +394,8 @@ function getRate(from, to) {
     return {
       rate: toRate / fromRate,
       date: dates.length ? dates[0] : table.date,
-      stale: result.stale
+      stale: result.stale,
+      source: table.source || "cache"
     };
   });
 }
@@ -367,7 +413,7 @@ function openPopupWindow(amounts, from, to, error, showSettings) {
   return chrome.windows.create({
     url: chrome.runtime.getURL("popup.html?" + params.toString()),
     type: "popup",
-    width: 380,
+    width: 420,
     height: 580
   });
 }
@@ -378,14 +424,19 @@ function openPopupWindow(amounts, from, to, error, showSettings) {
  * standing access to websites at all, which matters for store review and
  * for users reading the permission prompt.
  */
-function showInTab(tabId, message, amounts, from, to) {
+function showInTab(tabId, message, amounts, from, to, frameId) {
   if (!tabId) return openPopupWindow(amounts, from, to);
-  return chrome.tabs.sendMessage(tabId, message).catch(function () {
+  var target = { tabId: tabId };
+  if (typeof frameId === "number") target.frameIds = [frameId];
+  var sendOptions = typeof frameId === "number"
+    ? { frameId: frameId } : undefined;
+  return chrome.tabs.sendMessage(tabId, message, sendOptions)
+    .catch(function () {
     return chrome.scripting.executeScript({
-      target: { tabId: tabId },
+      target: target,
       files: ["lib.js", "content.js"]
     }).then(function () {
-      return chrome.tabs.sendMessage(tabId, message);
+      return chrome.tabs.sendMessage(tabId, message, sendOptions);
     });
   }).catch(function () {
     // A page extensions cannot draw on: Chrome settings, the Web Store,
@@ -394,7 +445,7 @@ function showInTab(tabId, message, amounts, from, to) {
   });
 }
 
-function convertSelectionText(text, tab, from, to, useDetected, settings) {
+function convertSelectionText(text, tab, from, to, useDetected, settings, frameId) {
   var amounts = CurrencyLib.parseAmounts(text);
   var detected = useDetected ? CurrencyLib.detectCurrency(text) : null;
   var effectiveFrom = detected || from;
@@ -406,7 +457,7 @@ function convertSelectionText(text, tab, from, to, useDetected, settings) {
         type: "showError",
         error: t("noNumber", [],
           "No number found in that selection. Highlight just the price and try again.")
-      }, amounts, effectiveFrom, to);
+      }, amounts, effectiveFrom, to, frameId);
     }
     return showInTab(tab && tab.id, {
       type: "showConversion",
@@ -418,10 +469,11 @@ function convertSelectionText(text, tab, from, to, useDetected, settings) {
       // number; an explicit submenu pair must not be overridden.
       // On restricted pages the popup fallback has no page context
       // and simply keeps the default pair.
-      detectContext: Boolean(useDetected && !detected),
+      detectContext: Boolean(useDetected && !detected &&
+        amounts.length === 1 && text.indexOf("$") === -1),
       defaultFrom: settings.from,
       defaultTo: settings.to
-    }, amounts, effectiveFrom, to);
+    }, amounts, effectiveFrom, to, frameId);
   });
 }
 
@@ -429,6 +481,9 @@ chrome.contextMenus.onClicked.addListener(function (info, tab) {
   var text = info.selectionText || "";
   if (info.menuItemId === "open-settings") {
     // The same popup as the toolbar icon, so settings live in one place.
+    if (chrome.storage.session) {
+      chrome.storage.session.set({ openSettingsAt: Date.now() });
+    }
     var opened = chrome.action.openPopup
       ? chrome.action.openPopup()
       : Promise.reject(new Error("openPopup unavailable"));
@@ -441,13 +496,13 @@ chrome.contextMenus.onClicked.addListener(function (info, tab) {
   }
   if (info.menuItemId === "convert-default") {
     getSettings().then(function (settings) {
-      convertSelectionText(text, tab, settings.from, settings.to, true, settings);
+      convertSelectionText(text, tab, settings.from, settings.to, true, settings, info.frameId);
     });
     return;
   }
   var match = /^(?:from|to)-([A-Z]{3})-([A-Z]{3})$/.exec(info.menuItemId);
   if (match) {
-    convertSelectionText(text, tab, match[1], match[2], false);
+    convertSelectionText(text, tab, match[1], match[2], false, null, info.frameId);
   }
 });
 
@@ -460,13 +515,27 @@ chrome.commands.onCommand.addListener(function (command) {
     var settings = results[0];
     var tab = results[1][0];
     if (!tab) return;
-    showInTab(tab.id, {
+    var message = {
       type: "convertCurrentSelection",
       from: settings.from,
       to: settings.to,
       defaultFrom: settings.from,
       defaultTo: settings.to
-    }, [], settings.from, settings.to);
+    };
+    // The selection may live in an iframe. Ask every frame, then
+    // draw the card in the frame that holds the selection.
+    chrome.scripting.executeScript({
+      target: { tabId: tab.id, allFrames: true },
+      func: function () { return String(window.getSelection() || ""); }
+    }).then(function (results) {
+      var hit = (results || []).filter(function (entry) {
+        return entry && entry.result;
+      })[0];
+      showInTab(tab.id, message, [], settings.from, settings.to,
+        hit ? hit.frameId : undefined);
+    }).catch(function () {
+      showInTab(tab.id, message, [], settings.from, settings.to);
+    });
   });
 });
 
@@ -494,6 +563,11 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
 
   if (message.type === "getSettings") {
     getSettings().then(function (settings) {
+      // Content scripts never need the rate server URL, which may
+      // carry a token. Only extension pages receive it.
+      if (sender.tab) settings = {
+        from: settings.from, to: settings.to, rateUrl: ""
+      };
       sendResponse({ ok: true, settings: settings });
     });
     return true;
@@ -513,7 +587,7 @@ function applySettings(message, sender, sendResponse) {
     // Partial updates are allowed: the card and popup send only the pair,
     // the popup settings also send the rate source. Anything omitted keeps
     // its current value.
-    getSettings().then(function (current) {
+    return getSettings().then(function (current) {
       // A custom rate server must be a plain http(s) URL. Anything else
       // (file:, data:, credentials in the URL) is refused outright.
       // Only the popup may change the rate server, never a content

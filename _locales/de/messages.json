@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "de"
+  },
+  "rateServerUnreachable": {
+    "message": "Ratenserver gespeichert, aber er hat nicht geantwortet. Vorerst wird die Standardquelle verwendet."
   }
 }

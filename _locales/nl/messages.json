@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "nl"
+  },
+  "rateServerUnreachable": {
+    "message": "Koersserver opgeslagen, maar deze reageerde niet. Voorlopig wordt de standaardbron gebruikt."
   }
 }

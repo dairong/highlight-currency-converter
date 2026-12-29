@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "ko"
+  },
+  "rateServerUnreachable": {
+    "message": "환율 서버를 저장했지만 응답이 없습니다. 당분간 기본 환율 소스를 사용합니다."
   }
 }

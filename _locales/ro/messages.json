@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "ro"
+  },
+  "rateServerUnreachable": {
+    "message": "Serverul de cursuri a fost salvat, dar nu a răspuns. Deocamdată se folosește sursa implicită."
   }
 }

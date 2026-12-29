@@ -1,6 +1,6 @@
 # Privacy policy for Highlight Currency Converter
 
-Last updated: December 28, 2026.
+Last updated: December 29, 2026.
 
 Highlight Currency Converter does not collect, store, sell, or share any
 personal data. There is no account, no analytics, no advertising, and no
@@ -34,7 +34,11 @@ tracking of any kind.
   conversion card on the current page only after you use its right-click
   menu item or keyboard shortcut on that page. Opening the toolbar popup
   also reads your current text selection on the active tab, locally, to
-  prefill the amount. It does not read, record, or transmit page content,
+  prefill the amount. When you highlight only a number, the extension
+  also looks at the page text immediately touching the selection, a few
+  dozen characters on each side, locally, to see whether a currency
+  marker sits next to the number, and it may expand your highlight to
+  include that marker. It does not record or transmit page content,
   browsing history, or form data.
 
 ## Changes

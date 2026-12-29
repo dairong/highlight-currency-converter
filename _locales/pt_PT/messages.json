@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "pt-PT"
+  },
+  "rateServerUnreachable": {
+    "message": "Servidor de taxas guardado, mas não respondeu. A usar a fonte predefinida por agora."
   }
 }

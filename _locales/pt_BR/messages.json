@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "pt-BR"
+  },
+  "rateServerUnreachable": {
+    "message": "Servidor de taxas salvo, mas não respondeu. Usando a fonte padrão por enquanto."
   }
 }

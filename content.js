@@ -16,6 +16,7 @@
   var HOST_ID = "highlight-currency-converter-host-" +
     Math.random().toString(36).slice(2, 10);
   var state = null;
+  var originalRange = null;
   var els = null;
   var loadSeq = 0;
 
@@ -27,6 +28,7 @@
   border: 1px solid rgba(23, 32, 42, 0.14); border-radius: 14px;
   box-shadow: 0 14px 44px rgba(10, 20, 35, 0.28), 0 2px 8px rgba(10, 20, 35, 0.16);
   padding: 14px 16px 12px; width: min(300px, calc(100vw - 20px)); box-sizing: border-box;
+  max-height: calc(100vh - 20px); overflow-y: auto;
   animation: pop 140ms ease-out;
 }
 @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -165,6 +167,17 @@ button.action:hover { background: #e8eff3; }
         continue;
       }
       if (!node.length) continue;
+      // Hidden, script, or style text touching the selection must not
+      // supply a currency marker the user never saw.
+      var parent = node.parentElement;
+      if (!parent || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(parent.tagName)) {
+        continue;
+      }
+      if (parent.checkVisibility &&
+          !parent.checkVisibility({ checkOpacity: false,
+            checkVisibilityCSS: true })) {
+        continue;
+      }
       // Skip text inside the selection itself. This matters when the
       // range boundaries sit on an element (selectNodeContents and
       // some real selections do this): the walker then steps into
@@ -245,6 +258,7 @@ button.action:hover { background: #e8eff3; }
         }
       }
     }
+    originalRange = selection.getRangeAt(0).cloneRange();
     selection.removeAllRanges();
     selection.addRange(range);
     return found.code;
@@ -252,6 +266,15 @@ button.action:hover { background: #e8eff3; }
 
   function removeCard() {
     if (els && els.host) els.host.remove();
+    // Undo the highlight expansion, restoring the user's selection.
+    if (originalRange) {
+      var selection = window.getSelection();
+      if (selection) {
+        selection.removeAllRanges();
+        selection.addRange(originalRange);
+      }
+      originalRange = null;
+    }
     document.removeEventListener("mousedown", onOutsideClick, true);
     document.removeEventListener("keydown", onKeydown, true);
     window.removeEventListener("scroll", onScrollOrResize, true);
@@ -272,11 +295,17 @@ button.action:hover { background: #e8eff3; }
   // follow the highlighted text. Re-read the live selection when it is
   // still there; otherwise keep the last anchor and let the card stay
   // where it was on screen.
+  var positionQueued = false;
   function onScrollOrResize() {
-    if (!state || !els) return;
-    var liveRect = selectionRect();
-    if (liveRect) state.rect = liveRect;
-    position(state.rect);
+    if (!state || !els || positionQueued) return;
+    positionQueued = true;
+    requestAnimationFrame(function () {
+      positionQueued = false;
+      if (!state || !els) return;
+      var liveRect = selectionRect();
+      if (liveRect) state.rect = liveRect;
+      position(state.rect);
+    });
   }
 
   function buildCard() {
@@ -470,12 +499,12 @@ button.action:hover { background: #e8eff3; }
           ? t("lastSavedRate", [], "last saved rate, could not refresh")
           : null));
       if (state.detected && state.detected === state.from && state.from !== state.to) {
-        meta += "<br>" + t("currencyFromSelection", [],
-          "Currency taken from your selection.");
+        meta += "<br>" + escapeHtml(t("currencyFromSelection", [],
+          "Currency taken from your selection."));
       }
       if (state.from === state.to) {
-        meta += "<br>" + t("alreadyIn", [state.to],
-          "That price is already in $1. Swap to see it the other way.");
+        meta += "<br>" + escapeHtml(t("alreadyIn", [state.to],
+          "That price is already in $1. Swap to see it the other way."));
       }
     }
     els.meta.innerHTML = meta;
@@ -485,7 +514,8 @@ button.action:hover { background: #e8eff3; }
     els.copyButton.textContent = state.copied || t("copy", [], "Copy");
     var isDefault = state.from === state.defaultFrom &&
       state.to === state.defaultTo;
-    els.makeDefaultButton.style.display = isDefault ? "none" : "";
+    els.makeDefaultButton.style.display =
+      isDefault && !state.defaultSaved ? "none" : "";
     els.makeDefaultButton.textContent = state.defaultSaved ||
       t("makeDefault", [], "Make default");
 
@@ -657,7 +687,8 @@ button.action:hover { background: #e8eff3; }
           "Highlight a price first, then press the shortcut again."));
       } else {
         var detected = CurrencyLib.detectCurrency(text) ||
-          expandToAdjacentCurrency();
+          (amounts.length === 1 && text.indexOf("$") === -1
+            ? expandToAdjacentCurrency() : null);
         showConversion(amounts, detected || message.from, message.to, detected,
           message.defaultFrom, message.defaultTo);
       }

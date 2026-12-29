@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "et"
+  },
+  "rateServerUnreachable": {
+    "message": "Kursiserver salvestatud, kuid see ei vastanud. Praegu kasutatakse vaikimisi kursiallikat."
   }
 }

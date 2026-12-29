@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "id"
+  },
+  "rateServerUnreachable": {
+    "message": "Server kurs disimpan, tetapi tidak merespons. Untuk saat ini menggunakan sumber kurs default."
   }
 }

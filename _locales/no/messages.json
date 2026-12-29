@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "no"
+  },
+  "rateServerUnreachable": {
+    "message": "Kursserver lagret, men den svarte ikke. Standardkilden brukes inntil videre."
   }
 }

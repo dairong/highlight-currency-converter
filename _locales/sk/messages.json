@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "sk"
+  },
+  "rateServerUnreachable": {
+    "message": "Server kurzov uložený, ale neodpovedal. Zatiaľ sa používa predvolený zdroj kurzov."
   }
 }

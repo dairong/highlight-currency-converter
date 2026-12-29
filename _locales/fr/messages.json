@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "fr"
+  },
+  "rateServerUnreachable": {
+    "message": "Serveur de taux enregistré, mais il n'a pas répondu. Source par défaut utilisée pour le moment."
   }
 }

@@ -73,9 +73,9 @@ test("empty and malformed selections yield nothing", () => {
   assert.equal(lib.detectCurrency(null), null);
 });
 
-test("zero and absurd amounts are skipped", () => {
-  assert.deepEqual(lib.parseAmounts("$0"), []);
-  assert.deepEqual(lib.parseAmounts("0.00 total"), []);
+test("zero converts and absurd amounts are skipped", () => {
+  assert.deepEqual(lib.parseAmounts("$0"), [0]);
+  assert.deepEqual(lib.parseAmounts("0.00 total"), [0]);
   assert.deepEqual(lib.parseAmounts("9999999999999"), []);
   assert.deepEqual(lib.parseAmounts("$5 and 9999999999999"), [5]);
 });
@@ -186,4 +186,32 @@ test("localized string helper falls back to English", () => {
   assert.equal(lib.t("menuConvert", ["CAD", "USD"], "Convert $1 → $2"),
     "Convert CAD → USD");
   assert.ok(["ltr", "rtl"].includes(lib.bidiDir()));
+});
+
+test("indian grouping, long decimals, and signed prefixes parse", () => {
+  assert.equal(lib.parseAmount("\u20b91,00,000"), 100000);
+  assert.equal(lib.parseAmount("1,23,456"), 123456);
+  assert.equal(lib.parseAmount("0.12345"), 0.12345);
+  assert.equal(lib.parseAmount("-C$25"), -25);
+  assert.equal(lib.parseAmount("-\u20ac25.50"), -25.5);
+});
+
+test("earliest explicit marker wins and glued codes detect", () => {
+  assert.equal(lib.detectCurrency("\u20ac100 or 120 USD"), "EUR");
+  assert.equal(lib.detectCurrency("\u00a3100 or \u20ac120"), "GBP");
+  assert.equal(lib.detectCurrency("450CAD"), "CAD");
+  assert.equal(lib.detectCurrency("CAD450"), "CAD");
+  assert.equal(lib.detectCurrency("MX$100"), "MXN");
+  assert.equal(lib.detectCurrency("xCAD 450"), null);
+});
+
+test("adjacent detection rejects feet and spaced neighbor prices", () => {
+  const adj = lib.detectAdjacentCurrency;
+  assert.equal(adj("", " ft tall"), null);
+  assert.equal(adj("", " Ft").code, "HUF");
+  assert.equal(adj("", " \u00a5 22,750"), null);
+  assert.equal(adj("", " JPY 22750"), null);
+  assert.equal(adj("100, EUR ", ""), null);
+  assert.equal(adj("\u00e9EUR ", ""), null);
+  assert.equal(adj("", " EUR\u00e9"), null);
 });

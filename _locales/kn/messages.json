@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "kn"
+  },
+  "rateServerUnreachable": {
+    "message": "Rate server saved, but it did not answer. Using the default rate source for now."
   }
 }

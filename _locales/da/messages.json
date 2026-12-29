@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "da"
+  },
+  "rateServerUnreachable": {
+    "message": "Kursserver gemt, men den svarede ikke. Standardkilden bruges indtil videre."
   }
 }

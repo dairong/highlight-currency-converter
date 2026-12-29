@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "it"
+  },
+  "rateServerUnreachable": {
+    "message": "Server dei tassi salvato, ma non ha risposto. Per ora viene usata la fonte predefinita."
   }
 }

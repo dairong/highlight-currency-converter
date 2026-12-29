@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "ja"
+  },
+  "rateServerUnreachable": {
+    "message": "レートサーバーを保存しましたが、応答がありませんでした。当面は既定のレート元を使用します。"
   }
 }

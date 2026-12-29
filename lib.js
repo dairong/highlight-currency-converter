@@ -96,6 +96,7 @@
     [/NZ\$/, "NZD"],
     [/HK\$/, "HKD"],
     [/S\$/, "SGD"],
+    [/MX\$/, "MXN"],
     [/R\$/, "BRL"],
     [/€/, "EUR"],
     [/£/, "GBP"],
@@ -127,7 +128,7 @@
   ];
 
   function normalizeToken(token) {
-    var text = token.replace(/[\s'$\u20ac\u00a3\u00a5\u20b9\u20a9\u20ba\u20aa\u0e3f]/g, "");
+    var text = token.replace(/[\s'$\u20ac\u00a3\u00a5\u20b9\u20a9\u20ba\u20aa\u0e3fA-Za-z]/g, "");
     var negative = text.charAt(0) === "-";
     if (negative) text = text.slice(1);
 
@@ -143,7 +144,9 @@
         text = text.replace(/,/g, "");
       }
     } else if (hasComma) {
-      if (/^\d{1,3}(,\d{3})+$/.test(text)) {
+      if (/^\d{1,2}(,\d{2})+,\d{3}(\.\d+)?$/.test(text)) {
+        text = text.replace(/,/g, ""); // Indian grouping: 1,00,000
+      } else if (/^\d{1,3}(,\d{3})+$/.test(text)) {
         text = text.replace(/,/g, ""); // 1,234 means one thousand...
       } else {
         text = text.replace(/,/g, "."); // ...while 12,34 is a decimal comma.
@@ -171,14 +174,17 @@
     // A leading minus counts only when it does not follow a digit, so a
     // range like "$120-$840" stays two positive amounts while "-$25.50"
     // is a refund.
-    var amount = "\\d{1,3}(?:[ ,.']\\d{3})+(?:[.,]\\d{1,4})?|\\d+[.,]\\d{1,4}|\\d+";
+    var amount = "\\d{1,2}(?:,\\d{2})+,\\d{3}(?:\\.\\d+)?" +
+      "|\\d{1,3}(?:[ ,.']\\d{3})+(?:[.,]\\d+)?(?!\\d)" +
+      "|\\d+[.,]\\d+|\\d+";
     var pattern = new RegExp(
-      "(?<!\\d)-[$\\u20ac\\u00a3\\u00a5]?(?:" + amount + ")|" + amount, "g");
+      "(?<!\\d)-(?:CA\\$|C\\$|US\\$|AU\\$|A\\$|NZ\\$|HK\\$|MX\\$|R\\$|S\\$|[$\\u20ac\\u00a3\\u00a5])?(?:" +
+      amount + ")|" + amount, "g");
     var amounts = [];
     var match;
     while ((match = pattern.exec(cleaned)) !== null && amounts.length < 8) {
       var value = normalizeToken(match[0]);
-      if (value === null || value === 0 || Math.abs(value) >= 1e12) continue;
+      if (value === null || Math.abs(value) >= 1e12) continue;
       if (amounts.indexOf(value) === -1) amounts.push(value);
     }
     return amounts;
@@ -193,21 +199,28 @@
    * Detect an explicit currency in the selection, or return null.
    * Returning null for a bare "$" is intentional (see SYMBOLS above).
    */
-  var CODE_PATTERN = new RegExp("\\b(" + CODES.join("|") + ")\\b");
+  var CODE_PATTERN = new RegExp("(?<![A-Za-z])(" + CODES.join("|") + ")(?![A-Za-z])");
 
   function detectCurrency(text) {
     if (!text || typeof text !== "string") return null;
 
+    // The earliest explicit marker in the text wins, so a highlighted
+    // block naming two currencies resolves to the first one shown.
+    var best = null;
+    var consider = function (match, code) {
+      if (match && (!best || match.index < best.index)) {
+        best = { index: match.index, code: code };
+      }
+    };
     var codeMatch = text.match(CODE_PATTERN);
-    if (codeMatch) return codeMatch[1];
-
-    for (var i = 0; i < SYMBOLS.length; i++) {
-      if (SYMBOLS[i][0].test(text)) return SYMBOLS[i][1];
-    }
-    for (var j = 0; j < WORDS.length; j++) {
-      if (WORDS[j][0].test(text)) return WORDS[j][1];
-    }
-    return null;
+    consider(codeMatch, codeMatch && codeMatch[1]);
+    SYMBOLS.forEach(function (entry) {
+      consider(text.match(entry[0]), entry[1]);
+    });
+    WORDS.forEach(function (entry) {
+      consider(text.match(entry[0]), entry[1]);
+    });
+    return best ? best.code : null;
   }
 
   /*
@@ -235,6 +248,7 @@
     ["NZ\\$", "NZD"],
     ["HK\\$", "HKD"],
     ["S\\$", "SGD"],
+    ["MX\\$", "MXN"],
     ["R\\$", "BRL"],
     ["CN[\\u00a5\\uFFE5]|RMB", "CNY"],
     ["JP[\\u00a5\\uFFE5]|[\\u00a5\\uFFE5]", "JPY"],
@@ -271,19 +285,22 @@
     // Marker before the number: "¥40,950", "JPY 20000", "C$ 450".
     for (i = 0; i < MARKERS.length; i++) {
       var beforePattern = new RegExp(
-        "(?:^|[^A-Za-z0-9])(" + MARKERS[i][0] + ")" +
-        ADJACENT_SPACE + "*$", "i");
+        "(?:^|[^\\p{L}\\p{N}])(" + MARKERS[i][0] + ")" +
+        ADJACENT_SPACE + "*$", "iu");
       match = before.match(beforePattern);
       if (!match) continue;
       // Codes are case-sensitive, as in detectCurrency: "450 cad"
       // next to a number is prose, not a currency code.
       if (!MARKERS[i][1] && match[1] !== match[1].toUpperCase()) continue;
+      // "Ft" is Hungarian forint only with that casing; "6 ft tall"
+      // is feet, not a currency.
+      if (MARKERS[i][0] === "Ft" && match[1] !== "Ft") continue;
       // A digit just before the marker means the marker is the suffix
       // of the previous price: "100 EUR 200" is not EUR for the 200.
       var trailingSpace = before.match(
         new RegExp(ADJACENT_SPACE + "*$"))[0].length;
       var markerStart = before.length - trailingSpace - match[1].length;
-      if (/\d\s*$/.test(before.slice(0, markerStart))) continue;
+      if (/\d[\s,;:]*$/.test(before.slice(0, markerStart))) continue;
       return {
         code: MARKERS[i][1] || match[1],
         side: "before",
@@ -295,15 +312,16 @@
     for (i = 0; i < MARKERS.length; i++) {
       var afterPattern = new RegExp(
         "^" + ADJACENT_SPACE + "*(" + MARKERS[i][0] + ")" +
-        "(?![A-Za-z0-9])", "i");
+        "(?![\\p{L}\\p{N}])", "iu");
       match = after.match(afterPattern);
       if (!match) continue;
       if (!MARKERS[i][1] && match[1] !== match[1].toUpperCase()) continue;
+      if (MARKERS[i][0] === "Ft" && match[1] !== "Ft") continue;
       // A number right after the marker means it prefixes the next
       // price: "20000 ¥22,750" is not yen for the 20000. Allow the
       // marker to be followed by punctuation or a word boundary.
       var rest = after.slice(match[0].length);
-      if (/^\d/.test(rest)) continue;
+      if (/^[ \u00a0\u202f\u2009\t]*\d/.test(rest)) continue;
       return {
         code: MARKERS[i][1] || match[1],
         side: "after",

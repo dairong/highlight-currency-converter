@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "fa"
+  },
+  "rateServerUnreachable": {
+    "message": "سرور نرخ ذخیره شد، اما پاسخ نداد. فعلاً از منبع نرخ پیش‌فرض استفاده می‌شود."
   }
 }

@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "zh-TW"
+  },
+  "rateServerUnreachable": {
+    "message": "匯率伺服器已儲存，但沒有回應。暫時使用預設匯率來源。"
   }
 }

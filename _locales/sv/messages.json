@@ -189,5 +189,8 @@
   },
   "localeTag": {
     "message": "sv"
+  },
+  "rateServerUnreachable": {
+    "message": "Kursservern sparades men svarade inte. Standardkällan används tills vidare."
   }
 }
