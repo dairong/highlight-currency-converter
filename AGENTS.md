@@ -8,10 +8,11 @@ This repo follows the Superpowers workflow (obra/superpowers, MIT), adapted. Dav
 
 - Size the work first. Small fixes take the lightweight path: pinpoint, fix, test, verify. Medium changes get a short spec in the issue and a brief plan. Large or risky changes get options and a recorded decision before code.
 - Check existing libraries and Chrome platform APIs before hand-building. This extension deliberately has zero dependencies; adding one needs a recorded reason.
-- Test-driven where practical. Parser, detection, rate validation, and message handling changes start with a failing test. Every bug fix adds a regression test that would have caught it.
+- Test-driven where practical, regression proof always. Every bug fix requires a regression test or harness assertion that fails before the fix and passes after, where mechanically possible. Parser, detection, rate validation, and message handling changes start with a failing test. No delete-and-rewrite rule: if code was written before its test, show the test catches the bug by reverting or mutating the fix where feasible and watching it fail, then restore and watch it pass.
+- UI changes require Chrome harness assertions covering the failure classes already seen: layout at the user's zoom and font conditions, text fit with no clipping and no mid-word breaks, card placement horizontally and vertically, scroll and resize behavior, dark and light mode, RTL where localized, and iframe or restricted-page contexts where relevant. Inspect the screenshot visually, not only the assertions. A small UI change still gets a harness run.
 - Debug systematically: reproduce in the smallest case, one hypothesis at a time, explain why existing tests missed it.
-- Larger work gets an independent review pass before tagging, with findings verified against the code.
-- Verification before completion: unit tests pass, CI green on the pushed commit, and Chrome harness checks for anything touching UI, layout, or positioning. State what was not verified.
+- Independent review is triggered by blast radius, not diff size. A small diff touching permissions, storage or settings, rate validation, privacy claims or public docs, positioning or layout, many locales, or all users gets a fresh-eyes review pass before tagging, with findings verified against the code. Routine small fixes outside those areas go direct with tests.
+- Verification before completion: before push or submission run unit tests, the harness for any UI change, and codified repo checks where configured. CI green on the pushed commit. State what was not verified.
 
 ## Repo gates
 
