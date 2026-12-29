@@ -41,7 +41,10 @@ function loadBackground(options = {}) {
     menus: [],
     messageListener: null,
     installedListener: null,
-    fetchCalls: []
+    fetchCalls: [],
+    menuUpdates: [],
+    menuRefreshes: 0,
+    shownListener: null
   };
   const chrome = {
     storage: {
@@ -68,7 +71,13 @@ function loadBackground(options = {}) {
         state.menus.push(properties);
         if (callback) callback();
       },
-      onClicked: { addListener: () => {} }
+      onClicked: { addListener: () => {} },
+      onShown: { addListener: (fn) => { state.shownListener = fn; } },
+      update: (id, properties, callback) => {
+        state.menuUpdates.push([id, properties]);
+        if (callback) callback();
+      },
+      refresh: () => { state.menuRefreshes += 1; }
     },
     runtime: {
       id: "test-extension-id",
@@ -394,4 +403,21 @@ test("a table missing most currencies is rejected", async () => {
   const response = await sendMessage(state,
     { type: "getRate", from: "CAD", to: "USD" });
   assert.equal(response.ok, false);
+});
+
+test("onShown retitles the menu to the detected currency", async () => {
+  const { state } = loadBackground();
+  assert.equal(typeof state.shownListener, "function");
+  state.shownListener({ selectionText: "¥40,950" });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  const update = state.menuUpdates.find(([id]) => id === "convert-default");
+  assert.ok(update, "convert-default title updated");
+  assert.match(update[1].title, /JPY/);
+  assert.match(update[1].title, /USD/);
+  assert.ok(state.menuRefreshes >= 1);
+  state.menuUpdates = [];
+  state.shownListener({ selectionText: "$450" });
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  const bare = state.menuUpdates.find(([id]) => id === "convert-default");
+  assert.match(bare[1].title, /CAD/);
 });
