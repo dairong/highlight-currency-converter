@@ -17,7 +17,7 @@ This repo follows the Superpowers workflow (obra/superpowers, MIT), adapted. Dav
 ## Repo gates
 
 - README.md describes the most current version only, concise and straightforward. No version numbers, no submission or process narrative. The Chrome Web Store link carries "(pending Chrome Web Store approval)" as the only status mention until the listing is live, then the parenthetical comes out.
-- CHANGELOG.md holds per-version changes, newest first, and which version is at the Web Store versus latest tagged. Update it with every version bump. README links to it.
+- CHANGELOG.md holds per-version changes, newest first, and which version is at the Web Store versus latest tagged. Update it with every version bump. README links to it. Every issue closure checks and updates the CHANGELOG, README, and other docs as needed, removing stale awaiting-test or status wording before the issue is called done.
 - Releases are annotated git tags on the single main development line, not release branches. Branch from a tag only for a rejection or hotfix.
 - Release issues list only completed work. A release issue's submission checklist and pre-release changelog include only items that are completely done. Work still in progress stays in its own separate issue and is not mentioned in the release issue. Once that work is implemented, tested locally, verified, and its issue is closed, then add it to the release issue checklist.
 - GitHub Releases are created only for versions submitted to the Chrome Web Store, with notes from the CHANGELOG entry plus the submission status, and the exact submitted store zip attached (dispatch the Release asset workflow with the submitted tag to attach it). Tagged but unsubmitted builds get no GitHub Release and no prerelease.
