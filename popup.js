@@ -49,8 +49,8 @@
   }
   renderShortcutNote();
 
-  CurrencyLib.fillCurrencySelect(fromSelect, false);
-  CurrencyLib.fillCurrencySelect(toSelect, false);
+  CurrencyLib.fillCurrencySelect(fromSelect, true);
+  CurrencyLib.fillCurrencySelect(toSelect, true);
 
   function setStatus(text, isError) {
     statusEl.textContent = text || "";
