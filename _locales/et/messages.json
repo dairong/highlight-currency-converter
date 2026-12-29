@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "See hind on juba valuutas $CODE$. Vaheta suunda, et näha seda teistpidi.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Summa"
+  },
+  "appDesc": {
+    "message": "Tõsta hind esile, tee paremklõps ja näe teisendust väikesel kaardil. Vali vaikevaluutad korra, muuda neid igal ajal."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valuutade teisendamine"
+  },
+  "close": {
+    "message": "Sulge"
+  },
+  "commandDesc": {
+    "message": "Teisenda esiletõstetud summa vaikevaluutadega"
+  },
+  "convertFrom": {
+    "message": "Teisenda valuutast"
+  },
+  "convertTo": {
+    "message": "Teisenda valuutasse"
+  },
+  "converting": {
+    "message": "Teisendamine..."
+  },
+  "copied": {
+    "message": "Kopeeritud"
+  },
+  "copy": {
+    "message": "Kopeeri"
+  },
+  "copyDiagnostics": {
+    "message": "Kopeeri diagnostika"
+  },
+  "copyFailed": {
+    "message": "Kopeerimine ebaõnnestus"
+  },
+  "copyFailedResult": {
+    "message": "Kopeerimine ebaõnnestus. Tulemus on $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Salvestamine ebaõnnestus"
+  },
+  "couldNotSaveDefault": {
+    "message": "Vaikepaari ei saanud salvestada."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Kursiserverit ei saanud salvestada."
+  },
+  "currencyFromSelection": {
+    "message": "Valuuta võetud sinu valikust."
+  },
+  "customRateServer": {
+    "message": "Kohandatud kursiserver (valikuline)"
+  },
+  "defaultPair": {
+    "message": "Vaikepaar"
+  },
+  "defaultPairSaved": {
+    "message": "Vaikepaar salvestatud: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Vaikevalik salvestatud"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostika kopeeritud."
+  },
+  "enterAmount": {
+    "message": "Sisesta summa"
+  },
+  "fetchingRate": {
+    "message": "Päevakursi toomine..."
+  },
+  "fromLabel": {
+    "message": "Valuutast"
+  },
+  "highlightFirst": {
+    "message": "Tõsta kõigepealt hind esile ja vajuta siis kiirklahvi uuesti."
+  },
+  "lastSavedRate": {
+    "message": "viimane salvestatud kurss, värskendamine ebaõnnestus"
+  },
+  "lastSavedRateShort": {
+    "message": "viimane salvestatud kurss"
+  },
+  "loading": {
+    "message": "Laadimine"
+  },
+  "makeDefault": {
+    "message": "Määra vaikevalikuks"
+  },
+  "menuConvert": {
+    "message": "Teisenda $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Teisest valuutast → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Seaded..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → teise valuutasse",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Valikust ei leitud ühtegi arvu. Tõsta esile ainult hind ja proovi uuesti."
+  },
+  "noRate": {
+    "message": "Kurss pole saadaval"
+  },
+  "rateError": {
+    "message": "Valuutakurssi ei saanud tuua. Kontrolli ühendust ja proovi uuesti."
+  },
+  "rateServerSaved": {
+    "message": "Kursiserver salvestatud."
+  },
+  "reportProblem": {
+    "message": "Teata probleemist"
+  },
+  "saveRateServer": {
+    "message": "Salvesta kursiserver"
+  },
+  "settings": {
+    "message": "Seaded"
+  },
+  "shortcutNotAssigned": {
+    "message": "pole veel määratud, vali üks aadressil chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Tõsta hind esile, tee teisendamiseks paremklõps või vajuta $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Vaheta suunda"
+  },
+  "swapCurrencies": {
+    "message": "Vaheta valuutad"
+  },
+  "toLabel": {
+    "message": "Valuutasse"
+  },
+  "usingDefaultRateSource": {
+    "message": "Kasutatakse vaikimisi kursiallikat."
+  },
+  "localeTag": {
+    "message": "et"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Tato cena už je v měně $CODE$. Prohoďte směr, abyste ji viděli opačně.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Částka"
+  },
+  "appDesc": {
+    "message": "Zvýrazněte cenu, klikněte pravým tlačítkem a uvidíte přepočet na malé kartě. Výchozí měny nastavte jednou, měňte je kdykoli."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Přepočet měny"
+  },
+  "close": {
+    "message": "Zavřít"
+  },
+  "commandDesc": {
+    "message": "Přepočítat zvýrazněnou částku pomocí výchozích měn"
+  },
+  "convertFrom": {
+    "message": "Přepočítat z"
+  },
+  "convertTo": {
+    "message": "Přepočítat na"
+  },
+  "converting": {
+    "message": "Přepočítává se..."
+  },
+  "copied": {
+    "message": "Zkopírováno"
+  },
+  "copy": {
+    "message": "Kopírovat"
+  },
+  "copyDiagnostics": {
+    "message": "Kopírovat diagnostiku"
+  },
+  "copyFailed": {
+    "message": "Kopírování se nezdařilo"
+  },
+  "copyFailedResult": {
+    "message": "Kopírování se nezdařilo. Výsledek je $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Nepodařilo se uložit"
+  },
+  "couldNotSaveDefault": {
+    "message": "Nepodařilo se uložit výchozí pár."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Nepodařilo se uložit server kurzů."
+  },
+  "currencyFromSelection": {
+    "message": "Měna převzata z vašeho výběru."
+  },
+  "customRateServer": {
+    "message": "Vlastní server kurzů (volitelné)"
+  },
+  "defaultPair": {
+    "message": "Výchozí pár"
+  },
+  "defaultPairSaved": {
+    "message": "Výchozí pár uložen: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Výchozí nastavení uloženo"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostika zkopírována."
+  },
+  "enterAmount": {
+    "message": "Zadejte částku"
+  },
+  "fetchingRate": {
+    "message": "Načítá se denní kurz..."
+  },
+  "fromLabel": {
+    "message": "Z"
+  },
+  "highlightFirst": {
+    "message": "Nejprve zvýrazněte cenu a pak znovu stiskněte zkratku."
+  },
+  "lastSavedRate": {
+    "message": "poslední uložený kurz, nepodařilo se obnovit"
+  },
+  "lastSavedRateShort": {
+    "message": "poslední uložený kurz"
+  },
+  "loading": {
+    "message": "Načítání"
+  },
+  "makeDefault": {
+    "message": "Nastavit jako výchozí"
+  },
+  "menuConvert": {
+    "message": "Přepočítat $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Z jiné měny → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Nastavení..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → na jinou měnu",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Ve výběru nebylo nalezeno žádné číslo. Zvýrazněte jen cenu a zkuste to znovu."
+  },
+  "noRate": {
+    "message": "Kurz není k dispozici"
+  },
+  "rateError": {
+    "message": "Nepodařilo se načíst směnný kurz. Zkontrolujte připojení a zkuste to znovu."
+  },
+  "rateServerSaved": {
+    "message": "Server kurzů uložen."
+  },
+  "reportProblem": {
+    "message": "Nahlásit problém"
+  },
+  "saveRateServer": {
+    "message": "Uložit server kurzů"
+  },
+  "settings": {
+    "message": "Nastavení"
+  },
+  "shortcutNotAssigned": {
+    "message": "zatím není přiřazena, zvolte ji na adrese chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Zvýrazněte cenu, klikněte pravým tlačítkem pro přepočet, nebo stiskněte $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Prohodit směr"
+  },
+  "swapCurrencies": {
+    "message": "Prohodit měny"
+  },
+  "toLabel": {
+    "message": "Na"
+  },
+  "usingDefaultRateSource": {
+    "message": "Používá se výchozí zdroj kurzů."
+  },
+  "localeTag": {
+    "message": "cs"
+  }
+}

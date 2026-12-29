@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "该价格已经是 $CODE$。交换可查看反向换算。",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "金额"
+  },
+  "appDesc": {
+    "message": "高亮任意价格，右键点击，即可在小卡片中查看换算结果。默认货币只需设置一次，随时可更改。"
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "货币换算"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "commandDesc": {
+    "message": "使用默认货币换算高亮的金额"
+  },
+  "convertFrom": {
+    "message": "换算自"
+  },
+  "convertTo": {
+    "message": "换算为"
+  },
+  "converting": {
+    "message": "正在换算..."
+  },
+  "copied": {
+    "message": "已复制"
+  },
+  "copy": {
+    "message": "复制"
+  },
+  "copyDiagnostics": {
+    "message": "复制诊断信息"
+  },
+  "copyFailed": {
+    "message": "复制失败"
+  },
+  "copyFailedResult": {
+    "message": "复制失败。结果是 $RESULT$。",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "无法保存"
+  },
+  "couldNotSaveDefault": {
+    "message": "无法保存您的默认货币对。"
+  },
+  "couldNotSaveRateServer": {
+    "message": "无法保存汇率服务器。"
+  },
+  "currencyFromSelection": {
+    "message": "货币取自您的选择。"
+  },
+  "customRateServer": {
+    "message": "自定义汇率服务器（可选）"
+  },
+  "defaultPair": {
+    "message": "默认货币对"
+  },
+  "defaultPairSaved": {
+    "message": "默认货币对已保存：$FROM$ → $TO$。",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "默认已保存"
+  },
+  "diagnosticsCopied": {
+    "message": "诊断信息已复制。"
+  },
+  "enterAmount": {
+    "message": "输入金额"
+  },
+  "fetchingRate": {
+    "message": "正在获取每日汇率..."
+  },
+  "fromLabel": {
+    "message": "自"
+  },
+  "highlightFirst": {
+    "message": "请先高亮价格，然后再次按下快捷键。"
+  },
+  "lastSavedRate": {
+    "message": "上次保存的汇率，无法刷新"
+  },
+  "lastSavedRateShort": {
+    "message": "上次保存的汇率"
+  },
+  "loading": {
+    "message": "加载中"
+  },
+  "makeDefault": {
+    "message": "设为默认"
+  },
+  "menuConvert": {
+    "message": "换算 $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "从其他货币 → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "设置..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → 其他货币",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "所选内容中没有数字。请只高亮价格后重试。"
+  },
+  "noRate": {
+    "message": "无可用汇率"
+  },
+  "rateError": {
+    "message": "无法获取汇率。请检查连接后重试。"
+  },
+  "rateServerSaved": {
+    "message": "汇率服务器已保存。"
+  },
+  "reportProblem": {
+    "message": "报告问题"
+  },
+  "saveRateServer": {
+    "message": "保存汇率服务器"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "shortcutNotAssigned": {
+    "message": "尚未分配，请在 chrome://extensions/shortcuts 设置"
+  },
+  "shortcutNote": {
+    "message": "高亮价格，右键点击换算，或按 $SHORTCUT$。",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "交换"
+  },
+  "swapCurrencies": {
+    "message": "交换货币"
+  },
+  "toLabel": {
+    "message": "至"
+  },
+  "usingDefaultRateSource": {
+    "message": "正在使用默认汇率来源。"
+  },
+  "localeTag": {
+    "message": "zh-CN"
+  }
+}

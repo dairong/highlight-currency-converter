@@ -5,7 +5,7 @@
  * commercial use, has no quotas, and encourages caching. One daily table
  * is cached locally for 20 hours and every pair is derived from it, so
  * each user causes roughly one small request per day. A self-hosted
- * server (see server/) can replace it via the options page; it must
+ * server (see server/) can replace it via the popup settings; it must
  * return { "base": "EUR", "date": "...", "rates": { "USD": 1.068 } }.
  */
 importScripts("lib.js");
@@ -55,6 +55,10 @@ function createMenuItem(properties) {
   });
 }
 
+function t(key, substitutions, fallback) {
+  return CurrencyLib.t(key, substitutions, fallback);
+}
+
 function createMenus(settings) {
   menuBuildChain = menuBuildChain.then(function () {
     return buildMenus(settings);
@@ -66,7 +70,8 @@ function buildMenus(settings) {
   return chrome.contextMenus.removeAll().then(function () {
     createMenuItem({
       id: "convert-default",
-      title: "Convert " + settings.from + " \u2192 " + settings.to,
+      title: t("menuConvert", [settings.from, settings.to],
+        "Convert $1 \u2192 $2"),
       contexts: ["selection"]
     });
     createMenuItem({
@@ -77,7 +82,8 @@ function buildMenus(settings) {
 
     createMenuItem({
       id: "convert-from-menu",
-      title: "From another currency \u2192 " + settings.to,
+      title: t("menuFromAnother", [settings.to],
+        "From another currency \u2192 $1"),
       contexts: ["selection"]
     });
     COMMON_CURRENCIES.forEach(function (code) {
@@ -92,7 +98,7 @@ function buildMenus(settings) {
 
     createMenuItem({
       id: "convert-to-menu",
-      title: settings.from + " \u2192 another currency",
+      title: t("menuToAnother", [settings.from], "$1 \u2192 another currency"),
       contexts: ["selection"]
     });
     COMMON_CURRENCIES.forEach(function (code) {
@@ -112,7 +118,7 @@ function buildMenus(settings) {
     });
     createMenuItem({
       id: "open-settings",
-      title: "Settings...",
+      title: t("menuSettings", [], "Settings..."),
       contexts: ["selection", "action"]
     });
   });
@@ -122,26 +128,48 @@ chrome.runtime.onInstalled.addListener(function () {
   getSettings().then(createMenus);
 });
 
+// A pair changed on another synced device must not leave stale menu
+// labels behind.
+chrome.storage.onChanged.addListener(function (changes, area) {
+  if (area !== "sync") return;
+  if (!changes.from && !changes.to) return;
+  getSettings().then(createMenus);
+});
+
 /* ---------------- Rate table fetching ---------------- */
 
 function fetchJson(url) {
   var controller = new AbortController();
   var timer = setTimeout(function () { controller.abort(); }, 6000);
-  return fetch(url, { signal: controller.signal })
+  return fetch(url, {
+    signal: controller.signal,
+    credentials: "omit",
+    referrerPolicy: "no-referrer"
+  })
     .then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
+      return response.text();
+    })
+    .then(function (text) {
+      // A rate table is a few kilobytes. Refuse anything absurd rather
+      // than parsing an unbounded response from a custom server.
+      if (text.length > 1000000) throw new Error("Rate response too large");
+      return JSON.parse(text);
     })
     .finally(function () { clearTimeout(timer); });
 }
 
 function validateTable(table) {
-  var required = ["USD", "CAD", "GBP", "JPY"];
-  var count = Object.keys(table.eurRates).length;
-  var ok = count >= 20 && required.every(function (code) {
+  // Every supported currency must be present with a sane rate, so a
+  // partial table fails here and the other source or the stale cache
+  // can take over instead of one pair failing for 20 hours.
+  var ok = CurrencyLib.CODES.every(function (code) {
     var rate = table.eurRates[code];
-    return typeof rate === "number" && isFinite(rate) && rate > 0;
+    return typeof rate === "number" && isFinite(rate) &&
+      rate > 0 && rate < 10000000;
   });
+  if (table.date !== null &&
+      !/^\d{4}-\d{2}-\d{2}$/.test(table.date || "")) ok = false;
   if (!ok) throw new Error("Rate table did not contain the expected currencies");
   return table;
 }
@@ -153,9 +181,11 @@ function tableFromFrankfurterV2(rows) {
   var dates = {};
   var latest = null;
   rows.forEach(function (row) {
-    if (row && row.quote && typeof row.rate === "number" && row.rate > 0) {
+    if (row && row.base === "EUR" &&
+        CurrencyLib.CODES.indexOf(row.quote) !== -1 &&
+        typeof row.rate === "number" && row.rate > 0) {
       eurRates[row.quote] = row.rate;
-      if (row.date) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(row.date || "")) {
         dates[row.quote] = row.date;
         if (!latest || row.date > latest) latest = row.date;
       }
@@ -164,18 +194,18 @@ function tableFromFrankfurterV2(rows) {
   return validateTable({
     eurRates: eurRates,
     dates: dates,
-    date: latest,
-    source: "Frankfurter daily reference rates"
+    date: latest
   });
 }
 
 // A self-hosted server returns { base: "EUR", date, rates: { CODE: rate } }.
-function tableFromRatesObject(data, source) {
+function tableFromRatesObject(data) {
   if (!data || data.base !== "EUR" || !data.rates) {
     throw new Error("Unexpected rate response");
   }
   var eurRates = { EUR: 1 };
   Object.keys(data.rates).forEach(function (code) {
+    if (CurrencyLib.CODES.indexOf(code) === -1) return;
     var rate = data.rates[code];
     if (typeof rate === "number" && isFinite(rate) && rate > 0) {
       eurRates[code] = rate;
@@ -184,8 +214,7 @@ function tableFromRatesObject(data, source) {
   return validateTable({
     eurRates: eurRates,
     dates: {},
-    date: data.date || null,
-    source: source
+    date: /^\d{4}-\d{2}-\d{2}$/.test(data.date || "") ? data.date : null
   });
 }
 
@@ -196,14 +225,15 @@ function fetchRateTable(settings) {
   var attempts = [];
 
   if (settings.rateUrl) {
-    var customUrl = settings.rateUrl;
-    if (customUrl.indexOf("base=") === -1) {
-      customUrl += (customUrl.indexOf("?") === -1 ? "?" : "&") +
-        "base=EUR&symbols=" + encodeURIComponent(symbols.join(","));
+    var custom = new URL(settings.rateUrl);
+    if (!custom.searchParams.has("base")) {
+      custom.searchParams.set("base", "EUR");
+      custom.searchParams.set("symbols", symbols.join(","));
     }
+    var customUrl = custom.toString();
     attempts.push(function () {
       return fetchJson(customUrl).then(function (data) {
-        return tableFromRatesObject(data, "your rate server");
+        return tableFromRatesObject(data);
       });
     });
   }
@@ -246,9 +276,10 @@ function getRateTable() {
         fresh.rateUrl = settings.rateUrl;
         var toStore = {};
         toStore[TABLE_CACHE_KEY] = fresh;
-        return chrome.storage.local.set(toStore).then(function () {
-          return { table: fresh, stale: false };
-        });
+        // A failed cache write must not fail the conversion.
+        return chrome.storage.local.set(toStore)
+          .catch(function () { /* fresh table still returned */ })
+          .then(function () { return { table: fresh, stale: false }; });
       })
       .catch(function (error) {
         if (cached) return { table: cached, stale: true };
@@ -266,9 +297,7 @@ function getRate(from, to) {
     return Promise.reject(new Error("Unknown currency"));
   }
   if (from === to) {
-    return Promise.resolve({
-      rate: 1, date: null, source: "same currency", stale: false
-    });
+    return Promise.resolve({ rate: 1, date: null, stale: false });
   }
   return getRateTable().then(function (result) {
     var table = result.table;
@@ -283,7 +312,6 @@ function getRate(from, to) {
     return {
       rate: toRate / fromRate,
       date: dates.length ? dates[0] : table.date,
-      source: table.source,
       stale: result.stale
     };
   });
@@ -339,7 +367,8 @@ function convertSelectionText(text, tab, from, to, useDetected, settings) {
     if (!amounts.length) {
       return showInTab(tab && tab.id, {
         type: "showError",
-        error: "No number found in that selection. Highlight just the price and try again."
+        error: t("noNumber", [],
+          "No number found in that selection. Highlight just the price and try again.")
       }, amounts, effectiveFrom, to);
     }
     return showInTab(tab && tab.id, {
@@ -399,10 +428,14 @@ chrome.commands.onCommand.addListener(function (command) {
   });
 });
 
-/* ---------------- Messages from the card, popup, and options ---------------- */
+/* ---------------- Messages from the card and popup ---------------- */
+
+var settingsChain = Promise.resolve();
 
 chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   if (!message || !message.type) return false;
+  // Only this extension's own pages and content scripts may ask.
+  if (!sender || sender.id !== chrome.runtime.id) return false;
 
   if (message.type === "getRate") {
     getRate(message.from, message.to)
@@ -410,7 +443,8 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
       .catch(function () {
         sendResponse({
           ok: false,
-          error: "Could not fetch an exchange rate. Check your connection and try again."
+          error: t("rateError", [],
+            "Could not fetch an exchange rate. Check your connection and try again.")
         });
       });
     return true;
@@ -424,10 +458,46 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
   }
 
   if (message.type === "setSettings") {
+    settingsChain = settingsChain.then(function () {
+      return applySettings(message, sender, sendResponse);
+    });
+    return true;
+  }
+
+  return false;
+});
+
+function applySettings(message, sender, sendResponse) {
     // Partial updates are allowed: the card and popup send only the pair,
-    // the options page also sends the rate source. Anything omitted keeps
+    // the popup settings also send the rate source. Anything omitted keeps
     // its current value.
     getSettings().then(function (current) {
+      // A custom rate server must be a plain http(s) URL. Anything else
+      // (file:, data:, credentials in the URL) is refused outright.
+      // Only the popup may change the rate server, never a content
+      // script running in a web page.
+      if (typeof message.rateUrl === "string" &&
+          message.rateUrl !== current.rateUrl &&
+          (sender.tab || !sender.url ||
+           sender.url.indexOf(chrome.runtime.getURL("popup.html")) !== 0)) {
+        sendResponse({ ok: false });
+        return;
+      }
+      if (typeof message.rateUrl === "string" &&
+          message.rateUrl.trim().length > 2048) {
+        sendResponse({ ok: false });
+        return;
+      }
+      if (typeof message.rateUrl === "string" && message.rateUrl.trim()) {
+        var parsed = null;
+        try { parsed = new URL(message.rateUrl.trim()); } catch (e) { /* invalid */ }
+        if (!parsed || (parsed.protocol !== "https:" &&
+            parsed.protocol !== "http:") || parsed.username ||
+            parsed.password) {
+          sendResponse({ ok: false });
+          return;
+        }
+      }
       var next = {
         from: CurrencyLib.CODES.indexOf(message.from) !== -1
           ? message.from : current.from,
@@ -443,8 +513,4 @@ chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
         })
         .then(function () { sendResponse({ ok: true, settings: next }); });
     }).catch(function () { sendResponse({ ok: false }); });
-    return true;
-  }
-
-  return false;
-});
+}

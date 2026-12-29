@@ -13,13 +13,41 @@
   var rateUrlInput = document.getElementById("rate-url");
   var saveRateUrlButton = document.getElementById("save-rate-url");
   var advancedEl = document.getElementById("advanced");
-  var shortcutEl = document.getElementById("shortcut");
+  var shortcutNoteEl = document.getElementById("shortcut-note");
   var diagnosticsButton = document.getElementById("copy-diagnostics");
 
   var defaults = { from: "CAD", to: "USD" };
   var lastConvertedText = "";
   var debounceTimer = null;
   var requestSeq = 0;
+  var userInteracted = false;
+  var customRateServer = false;
+
+  function t(key, substitutions, fallback) {
+    return CurrencyLib.t(key, substitutions, fallback);
+  }
+
+  // Localize the static popup text and set language and direction, so
+  // RTL locales mirror the layout instead of fighting it.
+  document.documentElement.lang = CurrencyLib.uiLocale();
+  document.documentElement.dir = CurrencyLib.bidiDir();
+  document.title = t("appName", [], "Highlight Currency Converter");
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    el.textContent = t(el.getAttribute("data-i18n"), [], el.textContent);
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+    el.title = t(el.getAttribute("data-i18n-title"), [], el.title);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+    el.setAttribute("aria-label",
+      t(el.getAttribute("data-i18n-aria"), [], el.getAttribute("aria-label")));
+  });
+  var shortcutText = "Ctrl+Shift+Y";
+  function renderShortcutNote() {
+    shortcutNoteEl.textContent = t("shortcutNote", [shortcutText],
+      "Highlight a price, right-click to convert it, or press $1.");
+  }
+  renderShortcutNote();
 
   CurrencyLib.fillCurrencySelect(fromSelect, false);
   CurrencyLib.fillCurrencySelect(toSelect, false);
@@ -33,7 +61,9 @@
     var isDefault = fromSelect.value === defaults.from &&
       toSelect.value === defaults.to;
     makeDefaultButton.disabled = isDefault;
-    makeDefaultButton.textContent = isDefault ? "Default pair" : "Make default";
+    makeDefaultButton.textContent = isDefault
+      ? t("defaultPair", [], "Default pair")
+      : t("makeDefault", [], "Make default");
   }
 
   function convert() {
@@ -44,25 +74,26 @@
     refreshDefaultUi();
 
     if (amount === null) {
-      convertedEl.textContent = "Enter an amount";
+      convertedEl.textContent = t("enterAmount", [], "Enter an amount");
       rateLineEl.textContent = "";
       copyButton.disabled = true;
       lastConvertedText = "";
       return;
     }
 
-    convertedEl.textContent = "Converting...";
+    convertedEl.textContent = t("converting", [], "Converting...");
     chrome.runtime.sendMessage(
       { type: "getRate", from: from, to: to },
       function (response) {
         if (seq !== requestSeq) return;
         if (chrome.runtime.lastError || !response || !response.ok) {
-          convertedEl.textContent = "No rate available";
+          convertedEl.textContent = t("noRate", [], "No rate available");
           rateLineEl.textContent = "";
           copyButton.disabled = true;
           setStatus(
             (response && response.error) ||
-              "Could not fetch an exchange rate. Check your connection.",
+              t("rateError", [],
+                "Could not fetch an exchange rate. Check your connection and try again."),
             true
           );
           return;
@@ -71,11 +102,10 @@
         var result = response.result;
         lastConvertedText = CurrencyLib.formatMoney(amount * result.rate, to);
         convertedEl.textContent = lastConvertedText;
-        var line = "1 " + from + " = " +
-          CurrencyLib.formatRate(result.rate) + " " + to;
-        if (result.date) line += " \u00b7 " + result.date;
-        if (result.stale) line += " \u00b7 last saved rate";
-        rateLineEl.textContent = line;
+        rateLineEl.textContent = CurrencyLib.formatRateLine(
+          from, to, result.rate, result.date,
+          result.stale
+            ? t("lastSavedRateShort", [], "last saved rate") : null);
         copyButton.disabled = false;
       }
     );
@@ -86,9 +116,18 @@
     debounceTimer = setTimeout(convert, 180);
   }
 
-  amountInput.addEventListener("input", scheduleConvert);
-  fromSelect.addEventListener("change", convert);
-  toSelect.addEventListener("change", convert);
+  amountInput.addEventListener("input", function () {
+    userInteracted = true;
+    scheduleConvert();
+  });
+  fromSelect.addEventListener("change", function () {
+    userInteracted = true;
+    convert();
+  });
+  toSelect.addEventListener("change", function () {
+    userInteracted = true;
+    convert();
+  });
   swapButton.addEventListener("click", function () {
     var from = fromSelect.value;
     fromSelect.value = toSelect.value;
@@ -101,13 +140,14 @@
       { type: "setSettings", from: fromSelect.value, to: toSelect.value },
       function (response) {
         if (chrome.runtime.lastError || !response || !response.ok) {
-          setStatus("Could not save your default pair.", true);
+          setStatus(t("couldNotSaveDefault", [],
+          "Could not save your default pair."), true);
           return;
         }
         defaults = { from: response.settings.from, to: response.settings.to };
         refreshDefaultUi();
-        setStatus("Default pair saved: " + defaults.from +
-          " \u2192 " + defaults.to + ".");
+        setStatus(t("defaultPairSaved", [defaults.from, defaults.to],
+          "Default pair saved: $1 \u2192 $2."));
       }
     );
   });
@@ -115,10 +155,13 @@
   copyButton.addEventListener("click", function () {
     if (!lastConvertedText) return;
     navigator.clipboard.writeText(lastConvertedText).then(function () {
-      copyButton.textContent = "Copied";
-      setTimeout(function () { copyButton.textContent = "Copy"; }, 1500);
+      copyButton.textContent = t("copied", [], "Copied");
+      setTimeout(function () {
+        copyButton.textContent = t("copy", [], "Copy");
+      }, 1500);
     }).catch(function () {
-      setStatus("Copy failed. The result is " + lastConvertedText + ".", true);
+      setStatus(t("copyFailedResult", [lastConvertedText],
+        "Copy failed. The result is $1."), true);
     });
   });
 
@@ -127,12 +170,14 @@
       { type: "setSettings", rateUrl: rateUrlInput.value.trim() },
       function (response) {
         if (chrome.runtime.lastError || !response || !response.ok) {
-          setStatus("Could not save the rate server.", true);
+          setStatus(t("couldNotSaveRateServer", [],
+          "Could not save the rate server."), true);
           return;
         }
+        customRateServer = Boolean(response.settings.rateUrl);
         setStatus(response.settings.rateUrl
-          ? "Rate server saved."
-          : "Using the default rate source.");
+          ? t("rateServerSaved", [], "Rate server saved.")
+          : t("usingDefaultRateSource", [], "Using the default rate source."));
         convert();
       }
     );
@@ -147,6 +192,8 @@
         func: function () { return String(window.getSelection() || ""); }
       }, function (results) {
         if (chrome.runtime.lastError || !results || !results[0]) return;
+        // Never overwrite what the user has already typed or chosen.
+        if (userInteracted) return;
         var text = results[0].result || "";
         var amount = CurrencyLib.parseAmount(text);
         if (amount === null) return;
@@ -163,6 +210,7 @@
   function init(settings) {
     defaults = { from: settings.from || "CAD", to: settings.to || "USD" };
     rateUrlInput.value = settings.rateUrl || "";
+    customRateServer = Boolean(settings.rateUrl);
     var params = new URLSearchParams(window.location.search);
     fromSelect.value = CurrencyLib.CODES.indexOf(params.get("from")) !== -1
       ? params.get("from") : defaults.from;
@@ -190,10 +238,12 @@
         return entry.name === "convert-selection";
       })[0];
       if (command && command.shortcut) {
-        shortcutEl.textContent = command.shortcut;
+        shortcutText = command.shortcut;
+        renderShortcutNote();
       } else if (command) {
-        shortcutEl.textContent =
-          "not assigned yet, set one at chrome://extensions/shortcuts";
+        shortcutText = t("shortcutNotAssigned", [],
+          "not assigned yet, set one at chrome://extensions/shortcuts");
+        renderShortcutNote();
       }
     });
   }
@@ -205,16 +255,20 @@
     var lines = [
       "Highlight Currency Converter " +
         chrome.runtime.getManifest().version,
-      chromeVersion || navigator.userAgent,
+      chromeVersion || "Chrome version unknown",
+      "Custom rate server: " + (customRateServer ? "yes" : "no"),
       "Default pair: " + defaults.from + " to " + defaults.to,
       "Current pair: " + fromSelect.value + " to " + toSelect.value,
       "Rate line: " + (rateLineEl.textContent || "none yet"),
-      "Status: " + (statusEl.textContent || "none")
+      // Never the status text itself: after a failed copy it contains
+      // the converted amount, which diagnostics must not carry.
+      "Status: " + (statusEl.className.indexOf("error") !== -1
+        ? "error shown" : "none")
     ];
     navigator.clipboard.writeText(lines.join("\n")).then(function () {
-      setStatus("Diagnostics copied.");
+      setStatus(t("diagnosticsCopied", [], "Diagnostics copied."));
     }).catch(function () {
-      setStatus("Copy failed.", true);
+      setStatus(t("copyFailed", [], "Copy failed"), true);
     });
   });
 

@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Det priset är redan i $CODE$. Byt håll för att se det åt andra hållet.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Belopp"
+  },
+  "appDesc": {
+    "message": "Markera ett pris, högerklicka och se det omräknat i ett litet kort. Välj standardvalutor en gång, ändra dem när som helst."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valutaomräkning"
+  },
+  "close": {
+    "message": "Stäng"
+  },
+  "commandDesc": {
+    "message": "Räkna om det markerade beloppet med dina standardvalutor"
+  },
+  "convertFrom": {
+    "message": "Räkna om från"
+  },
+  "convertTo": {
+    "message": "Räkna om till"
+  },
+  "converting": {
+    "message": "Räknar om..."
+  },
+  "copied": {
+    "message": "Kopierat"
+  },
+  "copy": {
+    "message": "Kopiera"
+  },
+  "copyDiagnostics": {
+    "message": "Kopiera diagnostik"
+  },
+  "copyFailed": {
+    "message": "Kopieringen misslyckades"
+  },
+  "copyFailedResult": {
+    "message": "Kopieringen misslyckades. Resultatet är $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Kunde inte spara"
+  },
+  "couldNotSaveDefault": {
+    "message": "Kunde inte spara ditt standardpar."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Kunde inte spara kursservern."
+  },
+  "currencyFromSelection": {
+    "message": "Valuta hämtad från din markering."
+  },
+  "customRateServer": {
+    "message": "Egen kursserver (valfritt)"
+  },
+  "defaultPair": {
+    "message": "Standardpar"
+  },
+  "defaultPairSaved": {
+    "message": "Standardpar sparat: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Standard sparat"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostik kopierad."
+  },
+  "enterAmount": {
+    "message": "Ange ett belopp"
+  },
+  "fetchingRate": {
+    "message": "Hämtar dagskursen..."
+  },
+  "fromLabel": {
+    "message": "Från"
+  },
+  "highlightFirst": {
+    "message": "Markera först ett pris och tryck sedan på genvägen igen."
+  },
+  "lastSavedRate": {
+    "message": "senast sparade kurs, kunde inte uppdateras"
+  },
+  "lastSavedRateShort": {
+    "message": "senast sparade kurs"
+  },
+  "loading": {
+    "message": "Laddar"
+  },
+  "makeDefault": {
+    "message": "Gör till standard"
+  },
+  "menuConvert": {
+    "message": "Räkna om $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Från en annan valuta → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Inställningar..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → en annan valuta",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Inget tal hittades i markeringen. Markera bara priset och försök igen."
+  },
+  "noRate": {
+    "message": "Ingen kurs tillgänglig"
+  },
+  "rateError": {
+    "message": "Kunde inte hämta en växelkurs. Kontrollera anslutningen och försök igen."
+  },
+  "rateServerSaved": {
+    "message": "Kursserver sparad."
+  },
+  "reportProblem": {
+    "message": "Rapportera ett problem"
+  },
+  "saveRateServer": {
+    "message": "Spara kursserver"
+  },
+  "settings": {
+    "message": "Inställningar"
+  },
+  "shortcutNotAssigned": {
+    "message": "inte tilldelad än, välj en på chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Markera ett pris, högerklicka för att räkna om det, eller tryck på $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Byt håll"
+  },
+  "swapCurrencies": {
+    "message": "Byt valutor"
+  },
+  "toLabel": {
+    "message": "Till"
+  },
+  "usingDefaultRateSource": {
+    "message": "Använder standardkällan för kurser."
+  },
+  "localeTag": {
+    "message": "sv"
+  }
+}

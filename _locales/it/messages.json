@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Questo prezzo è già in $CODE$. Scambia per vederlo al contrario.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Importo"
+  },
+  "appDesc": {
+    "message": "Evidenzia un prezzo, fai clic destro e vedi la conversione in una piccola scheda. Imposta le valute predefinite una volta."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Conversione valuta"
+  },
+  "close": {
+    "message": "Chiudi"
+  },
+  "commandDesc": {
+    "message": "Converti l'importo evidenziato con le tue valute predefinite"
+  },
+  "convertFrom": {
+    "message": "Converti da"
+  },
+  "convertTo": {
+    "message": "Converti in"
+  },
+  "converting": {
+    "message": "Conversione..."
+  },
+  "copied": {
+    "message": "Copiato"
+  },
+  "copy": {
+    "message": "Copia"
+  },
+  "copyDiagnostics": {
+    "message": "Copia diagnostica"
+  },
+  "copyFailed": {
+    "message": "Copia non riuscita"
+  },
+  "copyFailedResult": {
+    "message": "Copia non riuscita. Il risultato è $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Salvataggio non riuscito"
+  },
+  "couldNotSaveDefault": {
+    "message": "Impossibile salvare la coppia predefinita."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Impossibile salvare il server dei tassi."
+  },
+  "currencyFromSelection": {
+    "message": "Valuta ricavata dalla selezione."
+  },
+  "customRateServer": {
+    "message": "Server dei tassi personalizzato (facoltativo)"
+  },
+  "defaultPair": {
+    "message": "Coppia predefinita"
+  },
+  "defaultPairSaved": {
+    "message": "Coppia predefinita salvata: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Predefinita salvata"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostica copiata."
+  },
+  "enterAmount": {
+    "message": "Inserisci un importo"
+  },
+  "fetchingRate": {
+    "message": "Recupero del tasso giornaliero..."
+  },
+  "fromLabel": {
+    "message": "Da"
+  },
+  "highlightFirst": {
+    "message": "Evidenzia prima un prezzo, poi premi di nuovo la scorciatoia."
+  },
+  "lastSavedRate": {
+    "message": "ultimo tasso salvato, aggiornamento non riuscito"
+  },
+  "lastSavedRateShort": {
+    "message": "ultimo tasso salvato"
+  },
+  "loading": {
+    "message": "Caricamento"
+  },
+  "makeDefault": {
+    "message": "Imposta come predefinita"
+  },
+  "menuConvert": {
+    "message": "Converti $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Da un'altra valuta → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Impostazioni..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → altra valuta",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Nessun numero trovato nella selezione. Evidenzia solo il prezzo e riprova."
+  },
+  "noRate": {
+    "message": "Nessun tasso disponibile"
+  },
+  "rateError": {
+    "message": "Impossibile recuperare un tasso di cambio. Controlla la connessione e riprova."
+  },
+  "rateServerSaved": {
+    "message": "Server dei tassi salvato."
+  },
+  "reportProblem": {
+    "message": "Segnala un problema"
+  },
+  "saveRateServer": {
+    "message": "Salva server dei tassi"
+  },
+  "settings": {
+    "message": "Impostazioni"
+  },
+  "shortcutNotAssigned": {
+    "message": "non ancora assegnata, impostane una su chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Evidenzia un prezzo, fai clic destro per convertirlo o premi $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Scambia"
+  },
+  "swapCurrencies": {
+    "message": "Scambia valute"
+  },
+  "toLabel": {
+    "message": "A"
+  },
+  "usingDefaultRateSource": {
+    "message": "Uso della fonte dei tassi predefinita."
+  },
+  "localeTag": {
+    "message": "it"
+  }
+}

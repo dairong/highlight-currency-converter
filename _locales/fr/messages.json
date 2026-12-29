@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ce prix est déjà en $CODE$. Inversez pour le voir dans l'autre sens.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Montant"
+  },
+  "appDesc": {
+    "message": "Surlignez un prix, clic droit, et voyez la conversion dans une petite carte. Devises par défaut à définir une fois."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Conversion de devise"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "commandDesc": {
+    "message": "Convertir le montant surligné avec vos devises par défaut"
+  },
+  "convertFrom": {
+    "message": "Convertir de"
+  },
+  "convertTo": {
+    "message": "Convertir en"
+  },
+  "converting": {
+    "message": "Conversion..."
+  },
+  "copied": {
+    "message": "Copié"
+  },
+  "copy": {
+    "message": "Copier"
+  },
+  "copyDiagnostics": {
+    "message": "Copier le diagnostic"
+  },
+  "copyFailed": {
+    "message": "Échec de la copie"
+  },
+  "copyFailedResult": {
+    "message": "Échec de la copie. Le résultat est $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Enregistrement impossible"
+  },
+  "couldNotSaveDefault": {
+    "message": "Impossible d'enregistrer votre paire par défaut."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Impossible d'enregistrer le serveur de taux."
+  },
+  "currencyFromSelection": {
+    "message": "Devise tirée de votre sélection."
+  },
+  "customRateServer": {
+    "message": "Serveur de taux personnalisé (facultatif)"
+  },
+  "defaultPair": {
+    "message": "Paire par défaut"
+  },
+  "defaultPairSaved": {
+    "message": "Paire par défaut enregistrée : $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Par défaut enregistré"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostic copié."
+  },
+  "enterAmount": {
+    "message": "Saisissez un montant"
+  },
+  "fetchingRate": {
+    "message": "Récupération du taux du jour..."
+  },
+  "fromLabel": {
+    "message": "De"
+  },
+  "highlightFirst": {
+    "message": "Surlignez d'abord un prix, puis appuyez à nouveau sur le raccourci."
+  },
+  "lastSavedRate": {
+    "message": "dernier taux enregistré, actualisation impossible"
+  },
+  "lastSavedRateShort": {
+    "message": "dernier taux enregistré"
+  },
+  "loading": {
+    "message": "Chargement"
+  },
+  "makeDefault": {
+    "message": "Définir par défaut"
+  },
+  "menuConvert": {
+    "message": "Convertir $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "D'une autre devise → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Paramètres..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → autre devise",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Aucun nombre dans cette sélection. Surlignez seulement le prix et réessayez."
+  },
+  "noRate": {
+    "message": "Aucun taux disponible"
+  },
+  "rateError": {
+    "message": "Impossible de récupérer un taux de change. Vérifiez votre connexion et réessayez."
+  },
+  "rateServerSaved": {
+    "message": "Serveur de taux enregistré."
+  },
+  "reportProblem": {
+    "message": "Signaler un problème"
+  },
+  "saveRateServer": {
+    "message": "Enregistrer le serveur de taux"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "shortcutNotAssigned": {
+    "message": "pas encore attribué, définissez-en un sur chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Surlignez un prix, faites un clic droit pour le convertir, ou appuyez sur $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Inverser"
+  },
+  "swapCurrencies": {
+    "message": "Inverser les devises"
+  },
+  "toLabel": {
+    "message": "Vers"
+  },
+  "usingDefaultRateSource": {
+    "message": "Source de taux par défaut utilisée."
+  },
+  "localeTag": {
+    "message": "fr"
+  }
+}

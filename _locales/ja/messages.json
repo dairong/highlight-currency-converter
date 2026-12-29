@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "その価格はすでに $CODE$ です。逆向きに見るには入れ替えてください。",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "金額"
+  },
+  "appDesc": {
+    "message": "価格をハイライトして右クリックすると、小さなカードで換算結果が表示されます。既定の通貨を一度設定すれば、いつでも変更できます。"
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "通貨換算"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "commandDesc": {
+    "message": "既定の通貨でハイライトした金額を換算"
+  },
+  "convertFrom": {
+    "message": "換算元"
+  },
+  "convertTo": {
+    "message": "換算先"
+  },
+  "converting": {
+    "message": "換算中..."
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "copy": {
+    "message": "コピー"
+  },
+  "copyDiagnostics": {
+    "message": "診断情報をコピー"
+  },
+  "copyFailed": {
+    "message": "コピーに失敗しました"
+  },
+  "copyFailedResult": {
+    "message": "コピーに失敗しました。結果は $RESULT$ です。",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "保存できませんでした"
+  },
+  "couldNotSaveDefault": {
+    "message": "既定のペアを保存できませんでした。"
+  },
+  "couldNotSaveRateServer": {
+    "message": "レートサーバーを保存できませんでした。"
+  },
+  "currencyFromSelection": {
+    "message": "通貨は選択範囲から取得しました。"
+  },
+  "customRateServer": {
+    "message": "カスタムレートサーバー（任意）"
+  },
+  "defaultPair": {
+    "message": "既定のペア"
+  },
+  "defaultPairSaved": {
+    "message": "既定のペアを保存しました: $FROM$ → $TO$。",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "既定値を保存しました"
+  },
+  "diagnosticsCopied": {
+    "message": "診断情報をコピーしました。"
+  },
+  "enterAmount": {
+    "message": "金額を入力"
+  },
+  "fetchingRate": {
+    "message": "日次レートを取得中..."
+  },
+  "fromLabel": {
+    "message": "換算元"
+  },
+  "highlightFirst": {
+    "message": "まず価格をハイライトして、ショートカットをもう一度押してください。"
+  },
+  "lastSavedRate": {
+    "message": "最後に保存したレート、更新できませんでした"
+  },
+  "lastSavedRateShort": {
+    "message": "最後に保存したレート"
+  },
+  "loading": {
+    "message": "読み込み中"
+  },
+  "makeDefault": {
+    "message": "既定にする"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ に換算",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "別の通貨から → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "設定..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → 別の通貨",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "選択範囲に数字がありません。価格だけをハイライトして再試行してください。"
+  },
+  "noRate": {
+    "message": "レートがありません"
+  },
+  "rateError": {
+    "message": "為替レートを取得できませんでした。接続を確認して再試行してください。"
+  },
+  "rateServerSaved": {
+    "message": "レートサーバーを保存しました。"
+  },
+  "reportProblem": {
+    "message": "問題を報告"
+  },
+  "saveRateServer": {
+    "message": "レートサーバーを保存"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "shortcutNotAssigned": {
+    "message": "未割り当てです。chrome://extensions/shortcuts で設定してください"
+  },
+  "shortcutNote": {
+    "message": "価格をハイライトして右クリックで換算するか、$SHORTCUT$ を押してください。",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "入れ替え"
+  },
+  "swapCurrencies": {
+    "message": "通貨を入れ替え"
+  },
+  "toLabel": {
+    "message": "換算先"
+  },
+  "usingDefaultRateSource": {
+    "message": "既定のレートソースを使用中です。"
+  },
+  "localeTag": {
+    "message": "ja"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Bei hiyo tayari iko kwa $CODE$. Badilisha kuiona upande wa pili.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Kiasi"
+  },
+  "appDesc": {
+    "message": "Angazia bei, bofya kulia, uione imebadilishwa. Weka sarafu chaguo-msingi mara moja."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Ubadilishaji wa sarafu"
+  },
+  "close": {
+    "message": "Funga"
+  },
+  "commandDesc": {
+    "message": "Badilisha kiasi kilichoangaziwa kwa sarafu zako chaguo-msingi"
+  },
+  "convertFrom": {
+    "message": "Badilisha kutoka"
+  },
+  "convertTo": {
+    "message": "Badilisha kwenda"
+  },
+  "converting": {
+    "message": "Inabadilisha..."
+  },
+  "copied": {
+    "message": "Imenakiliwa"
+  },
+  "copy": {
+    "message": "Nakili"
+  },
+  "copyDiagnostics": {
+    "message": "Nakili taarifa za uchunguzi"
+  },
+  "copyFailed": {
+    "message": "Kunakili kumeshindwa"
+  },
+  "copyFailedResult": {
+    "message": "Kunakili kumeshindwa. Matokeo ni $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Haikuweza kuhifadhi"
+  },
+  "couldNotSaveDefault": {
+    "message": "Haikuweza kuhifadhi jozi yako chaguo-msingi."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Haikuweza kuhifadhi seva ya viwango."
+  },
+  "currencyFromSelection": {
+    "message": "Sarafu imechukuliwa kutoka kwenye uteuzi wako."
+  },
+  "customRateServer": {
+    "message": "Seva maalum ya viwango (si lazima)"
+  },
+  "defaultPair": {
+    "message": "Jozi chaguo-msingi"
+  },
+  "defaultPairSaved": {
+    "message": "Jozi chaguo-msingi imehifadhiwa: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Chaguo-msingi kimehifadhiwa"
+  },
+  "diagnosticsCopied": {
+    "message": "Taarifa za uchunguzi zimenakiliwa."
+  },
+  "enterAmount": {
+    "message": "Weka kiasi"
+  },
+  "fetchingRate": {
+    "message": "Inaleta kiwango cha kila siku..."
+  },
+  "fromLabel": {
+    "message": "Kutoka"
+  },
+  "highlightFirst": {
+    "message": "Angazia bei kwanza, kisha bonyeza njia ya mkato tena."
+  },
+  "lastSavedRate": {
+    "message": "kiwango cha mwisho kilichohifadhiwa, haikuweza kuonyesha upya"
+  },
+  "lastSavedRateShort": {
+    "message": "kiwango cha mwisho kilichohifadhiwa"
+  },
+  "loading": {
+    "message": "Inapakia"
+  },
+  "makeDefault": {
+    "message": "Fanya chaguo-msingi"
+  },
+  "menuConvert": {
+    "message": "Badilisha $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Kutoka sarafu nyingine → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Mipangilio..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → sarafu nyingine",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Hakuna nambari iliyopatikana katika uteuzi huo. Angazia bei tu na ujaribu tena."
+  },
+  "noRate": {
+    "message": "Hakuna kiwango kinachopatikana"
+  },
+  "rateError": {
+    "message": "Haikuweza kupata kiwango cha ubadilishaji. Angalia muunganisho wako na ujaribu tena."
+  },
+  "rateServerSaved": {
+    "message": "Seva ya viwango imehifadhiwa."
+  },
+  "reportProblem": {
+    "message": "Ripoti tatizo"
+  },
+  "saveRateServer": {
+    "message": "Hifadhi seva ya viwango"
+  },
+  "settings": {
+    "message": "Mipangilio"
+  },
+  "shortcutNotAssigned": {
+    "message": "bado haijapewa, weka moja katika chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Angazia bei, bofya kulia kuibadilisha, au bonyeza $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Badilisha pande"
+  },
+  "swapCurrencies": {
+    "message": "Badilisha sarafu"
+  },
+  "toLabel": {
+    "message": "Kwenda"
+  },
+  "usingDefaultRateSource": {
+    "message": "Inatumia chanzo chaguo-msingi cha viwango."
+  },
+  "localeTag": {
+    "message": "sw"
+  }
+}

@@ -27,6 +27,7 @@
 body {
   margin: 0;
   width: 340px;
+  max-width: 100vw;
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -90,7 +91,7 @@ input:focus, select:focus {
 .converted { font-size: 26px; font-weight: 750; letter-spacing: -0.02em; }
 .rate-line { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
-.copy, .secondary {
+.copy {
   margin-top: 12px;
   border: 0;
   border-radius: 9px;
@@ -102,7 +103,6 @@ input:focus, select:focus {
   cursor: pointer;
 }
 .copy:disabled { opacity: 0.45; cursor: default; }
-.secondary { width: 100%; }
 
 .status { min-height: 18px; margin: 10px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 .status.error { color: #c2410c; }
@@ -124,17 +124,6 @@ footer {
   font-size: 12.5px;
   line-height: 1.55;
 }
-footer p { margin: 0; }
-kbd {
-  border: 1px solid var(--border);
-  border-bottom-width: 2px;
-  border-radius: 5px;
-  padding: 0 5px;
-  font-family: inherit;
-  font-size: 11.5px;
-  background: var(--field);
-}
-code { font-size: 12px; }
 
 .result-actions {
   display: flex;
@@ -160,3 +149,8 @@ a { color: var(--accent); }
   border: 0; background: none; padding: 0; cursor: pointer;
   color: inherit; font: inherit; text-decoration: underline;
 }
+
+/* Long localized labels wrap instead of overflowing the fixed popup. */
+.converted, .rate-line, .status, .note { overflow-wrap: break-word; }
+.field span { overflow-wrap: break-word; }
+footer { row-gap: 2px; }

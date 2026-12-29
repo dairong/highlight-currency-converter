@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "هذا السعر بالفعل بعملة $CODE$. بدّل لعرضه بالاتجاه الآخر.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "المبلغ"
+  },
+  "appDesc": {
+    "message": "ظلّل أي سعر، وانقر بزر الماوس الأيمن، وشاهد تحويله في بطاقة صغيرة. عيّن عملتيك الافتراضيتين مرة واحدة، وغيّرهما في أي وقت."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "تحويل العملة"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "commandDesc": {
+    "message": "حوّل المبلغ المظلّل باستخدام عملتيك الافتراضيتين"
+  },
+  "convertFrom": {
+    "message": "التحويل من"
+  },
+  "convertTo": {
+    "message": "التحويل إلى"
+  },
+  "converting": {
+    "message": "جارٍ التحويل..."
+  },
+  "copied": {
+    "message": "تم النسخ"
+  },
+  "copy": {
+    "message": "نسخ"
+  },
+  "copyDiagnostics": {
+    "message": "نسخ معلومات التشخيص"
+  },
+  "copyFailed": {
+    "message": "فشل النسخ"
+  },
+  "copyFailedResult": {
+    "message": "فشل النسخ. النتيجة هي $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "تعذّر الحفظ"
+  },
+  "couldNotSaveDefault": {
+    "message": "تعذّر حفظ زوجك الافتراضي."
+  },
+  "couldNotSaveRateServer": {
+    "message": "تعذّر حفظ خادم أسعار الصرف."
+  },
+  "currencyFromSelection": {
+    "message": "أُخذت العملة من تحديدك."
+  },
+  "customRateServer": {
+    "message": "خادم أسعار مخصص (اختياري)"
+  },
+  "defaultPair": {
+    "message": "الزوج الافتراضي"
+  },
+  "defaultPairSaved": {
+    "message": "تم حفظ الزوج الافتراضي: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "تم حفظ الإعداد الافتراضي"
+  },
+  "diagnosticsCopied": {
+    "message": "تم نسخ معلومات التشخيص."
+  },
+  "enterAmount": {
+    "message": "أدخل مبلغًا"
+  },
+  "fetchingRate": {
+    "message": "جارٍ جلب السعر اليومي..."
+  },
+  "fromLabel": {
+    "message": "من"
+  },
+  "highlightFirst": {
+    "message": "ظلّل سعرًا أولًا، ثم اضغط الاختصار مرة أخرى."
+  },
+  "lastSavedRate": {
+    "message": "آخر سعر محفوظ، تعذّر التحديث"
+  },
+  "lastSavedRateShort": {
+    "message": "آخر سعر محفوظ"
+  },
+  "loading": {
+    "message": "جارٍ التحميل"
+  },
+  "makeDefault": {
+    "message": "اجعله افتراضيًا"
+  },
+  "menuConvert": {
+    "message": "حوّل $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "من عملة أخرى → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "الإعدادات..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → عملة أخرى",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "لم يتم العثور على رقم في هذا التحديد. ظلّل السعر فقط وحاول مرة أخرى."
+  },
+  "noRate": {
+    "message": "لا يتوفر سعر"
+  },
+  "rateError": {
+    "message": "تعذّر جلب سعر الصرف. تحقق من اتصالك وحاول مرة أخرى."
+  },
+  "rateServerSaved": {
+    "message": "تم حفظ خادم الأسعار."
+  },
+  "reportProblem": {
+    "message": "الإبلاغ عن مشكلة"
+  },
+  "saveRateServer": {
+    "message": "حفظ خادم الأسعار"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "shortcutNotAssigned": {
+    "message": "لم يُعيّن بعد، عيّن واحدًا في chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "ظلّل سعرًا، وانقر بزر الماوس الأيمن لتحويله، أو اضغط $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "تبديل"
+  },
+  "swapCurrencies": {
+    "message": "تبديل العملتين"
+  },
+  "toLabel": {
+    "message": "إلى"
+  },
+  "usingDefaultRateSource": {
+    "message": "استخدام مصدر الأسعار الافتراضي."
+  },
+  "localeTag": {
+    "message": "ar"
+  }
+}

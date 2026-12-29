@@ -1,0 +1,28 @@
+# fi
+
+Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+
+## Summary
+
+Korosta hinta, napsauta oikealla ja näe muunnos pienessä kortissa. Valitse oletusvaluutat kerran, vaihda milloin tahansa.
+
+## Description
+
+Varaatko hotellia, jonka hinnat ovat Kanadan dollareina, junalippua euroina tai lentolippua jeneinä? Korosta hinta, napsauta hiiren kakkospainikkeella ja näe se omassa valuutassasi pienessä kortissa aivan valintasi vieressä.
+
+Sivua ei tarvitse ladata uudelleen. Sivun valuutta-asetusta ei tarvitse vaihtaa ja menettää paikkaasi varausvaiheissa. Muunninvälilehteä ei tarvitse avata ja kirjoittaa lukua uudelleen.
+
+Näin se toimii:
+
+- Korosta mikä tahansa hinta ja napsauta hiiren kakkospainikkeella. Ensimmäinen valikkokohta muuntaa oletusvaluutoillasi, esimerkiksi CAD valuuttaan USD, yhdellä napsautuksella.
+- Alivalikot tarjoavat muita valuuttoja molempiin suuntiin, ja itse kortissa on pudotusvalikot koko luettelolle, joten valuutan vaihtaminen ei koskaan vaadi toista kakkospainikkeen napsautusta.
+- Valitse kerran oletusvaluuttasi muunnokselle mistä ja mihin, työkalupalkin ponnahdusikkunassa tai kortista. Ne ohjaavat valikkoa ja näppäimistön pikanäppäintä Ctrl+Shift+Y.
+- Jos hinta ilmoittaa valuuttansa, kuten C$450 tai €525, sitä käytetään automaattisesti. Pelkkä $450 käyttää oletustasi, koska kanadalaisella sivustolla se tarkoittaa Kanadan dollareita.
+- Korosta kokonainen hintalohko, kuten "$120 per yö, $840 yhteensä", niin jokainen luku muunnetaan.
+- Kopioi tulos tai vaihda pari keskenään poistumatta sivulta.
+
+Kurssit ovat keskuspankkien päivittäisiä viitekursseja Frankfurter-palvelun (frankfurter.dev) kautta, ja ne näytetään päivämäärineen jokaisessa kortissa. Ne sopivat erinomaisesti hintojen vertailuun varausta tehdessäsi. Kortinmyöntäjäsi kurssi poikkeaa niistä hieman.
+
+Yksityisyys ensin: korostamasi summa muunnetaan omalla tietokoneellasi eikä sitä lähetetä minnekään. Ei tiliä, ei analytiikkaa eikä tiedonkeruuta. Laajennus ei pyydä pysyvää pääsyä verkkosivustoille; se voi piirtää korttinsa sivulle vain, kun kutsut sen siellä.
+
+Ilmainen ja avoimen lähdekoodin MIT-lisenssillä. Koko lähdekoodi on GitHub-palvelussa osoitteessa https://github.com/dairong/highlight-currency-converter, jossa voit lukea tarkasti, mitä laajennus tekee, ilmoittaa ongelmasta tai ehdottaa parannusta.

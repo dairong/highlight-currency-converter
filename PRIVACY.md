@@ -19,17 +19,23 @@ tracking of any kind.
 - **Cached exchange rates stay in your browser.** A table of daily public
   exchange rates is cached locally so the extension does not need to ask
   for it repeatedly.
-- **One anonymous network request.** To get current rates, the extension
+- **One small network request.** To get current rates, the extension
   periodically downloads a public table of daily exchange rates from
   Frankfurter (api.frankfurter.dev). The request
-  contains no personal information, no highlighted text, and no identifier.
+  contains no amount, no currency pair, and no highlighted text; it asks
+  for the same public table every user asks for. Like any web request it
+  necessarily carries your IP address and browser user agent.
   Frankfurter states that its API keeps no request logs. If you configure
-  your own rate server in settings, that server is contacted instead, and
-  its operator's practices apply to that request.
+  your own rate server in settings, that server is contacted first, and
+  its operator's practices apply to that request. If it cannot be
+  reached, the extension falls back to Frankfurter so conversions keep
+  working.
 - **Page access is temporary and user-invoked.** The extension can draw its
   conversion card on the current page only after you use its right-click
-  menu item or keyboard shortcut on that page. It does not read, record, or
-  transmit page content, browsing history, or form data.
+  menu item or keyboard shortcut on that page. Opening the toolbar popup
+  also reads your current text selection on the active tab, locally, to
+  prefill the amount. It does not read, record, or transmit page content,
+  browsing history, or form data.
 
 ## Changes
 

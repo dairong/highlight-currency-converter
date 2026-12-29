@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ta cena je već u $CODE$. Zamenite da je vidite obrnuto.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Iznos"
+  },
+  "appDesc": {
+    "message": "Označite cenu, kliknite desnim tasterom i vidite pretvorbu. Podrazumevane valute postavite jednom."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Pretvaranje valute"
+  },
+  "close": {
+    "message": "Zatvori"
+  },
+  "commandDesc": {
+    "message": "Pretvori označeni iznos sa vašim podrazumevanim valutama"
+  },
+  "convertFrom": {
+    "message": "Pretvori iz"
+  },
+  "convertTo": {
+    "message": "Pretvori u"
+  },
+  "converting": {
+    "message": "Pretvaram..."
+  },
+  "copied": {
+    "message": "Kopirano"
+  },
+  "copy": {
+    "message": "Kopiraj"
+  },
+  "copyDiagnostics": {
+    "message": "Kopiraj dijagnostiku"
+  },
+  "copyFailed": {
+    "message": "Kopiranje nije uspelo"
+  },
+  "copyFailedResult": {
+    "message": "Kopiranje nije uspelo. Rezultat je $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Nije moguće sačuvati"
+  },
+  "couldNotSaveDefault": {
+    "message": "Podrazumevani par nije moguće sačuvati."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Server kursa nije moguće sačuvati."
+  },
+  "currencyFromSelection": {
+    "message": "Valuta je preuzeta iz vašeg izbora."
+  },
+  "customRateServer": {
+    "message": "Prilagođeni server kursa (opciono)"
+  },
+  "defaultPair": {
+    "message": "Podrazumevani par"
+  },
+  "defaultPairSaved": {
+    "message": "Podrazumevani par sačuvan: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Podrazumevano sačuvano"
+  },
+  "diagnosticsCopied": {
+    "message": "Dijagnostika kopirana."
+  },
+  "enterAmount": {
+    "message": "Unesite iznos"
+  },
+  "fetchingRate": {
+    "message": "Preuzimam dnevni kurs..."
+  },
+  "fromLabel": {
+    "message": "Iz"
+  },
+  "highlightFirst": {
+    "message": "Prvo označite cenu, zatim ponovo pritisnite prečicu."
+  },
+  "lastSavedRate": {
+    "message": "poslednji sačuvani kurs, osvežavanje nije uspelo"
+  },
+  "lastSavedRateShort": {
+    "message": "poslednji sačuvani kurs"
+  },
+  "loading": {
+    "message": "Učitavanje"
+  },
+  "makeDefault": {
+    "message": "Postavi kao podrazumevano"
+  },
+  "menuConvert": {
+    "message": "Pretvori $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Iz druge valute → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Podešavanja..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → druga valuta",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "U izboru nema broja. Označite samo cenu i pokušajte ponovo."
+  },
+  "noRate": {
+    "message": "Kurs nije dostupan"
+  },
+  "rateError": {
+    "message": "Kurs nije moguće preuzeti. Proverite vezu i pokušajte ponovo."
+  },
+  "rateServerSaved": {
+    "message": "Server kursa sačuvan."
+  },
+  "reportProblem": {
+    "message": "Prijavi problem"
+  },
+  "saveRateServer": {
+    "message": "Sačuvaj server kursa"
+  },
+  "settings": {
+    "message": "Podešavanja"
+  },
+  "shortcutNotAssigned": {
+    "message": "još nije dodeljena, postavite je na chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Označite cenu, kliknite desnim tasterom za pretvaranje ili pritisnite $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Zameni"
+  },
+  "swapCurrencies": {
+    "message": "Zameni valute"
+  },
+  "toLabel": {
+    "message": "U"
+  },
+  "usingDefaultRateSource": {
+    "message": "Koristi se podrazumevani izvor kursa."
+  },
+  "localeTag": {
+    "message": "sr"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Αυτή η τιμή είναι ήδη σε $CODE$. Ανταλλάξτε για να τη δείτε αντίστροφα.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Ποσό"
+  },
+  "appDesc": {
+    "message": "Επισημάνετε μια τιμή, κάντε δεξί κλικ και δείτε τη μετατροπή. Ορίστε τα προεπιλεγμένα νομίσματα μία φορά."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Μετατροπή νομίσματος"
+  },
+  "close": {
+    "message": "Κλείσιμο"
+  },
+  "commandDesc": {
+    "message": "Μετατροπή του επισημασμένου ποσού με τα προεπιλεγμένα νομίσματα"
+  },
+  "convertFrom": {
+    "message": "Μετατροπή από"
+  },
+  "convertTo": {
+    "message": "Μετατροπή σε"
+  },
+  "converting": {
+    "message": "Μετατροπή..."
+  },
+  "copied": {
+    "message": "Αντιγράφηκε"
+  },
+  "copy": {
+    "message": "Αντιγραφή"
+  },
+  "copyDiagnostics": {
+    "message": "Αντιγραφή διαγνωστικών"
+  },
+  "copyFailed": {
+    "message": "Η αντιγραφή απέτυχε"
+  },
+  "copyFailedResult": {
+    "message": "Η αντιγραφή απέτυχε. Το αποτέλεσμα είναι $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση"
+  },
+  "couldNotSaveDefault": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση του προεπιλεγμένου ζεύγους."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση του διακομιστή ισοτιμιών."
+  },
+  "currencyFromSelection": {
+    "message": "Το νόμισμα λήφθηκε από την επιλογή σας."
+  },
+  "customRateServer": {
+    "message": "Προσαρμοσμένος διακομιστής ισοτιμιών (προαιρετικό)"
+  },
+  "defaultPair": {
+    "message": "Προεπιλεγμένο ζεύγος"
+  },
+  "defaultPairSaved": {
+    "message": "Το προεπιλεγμένο ζεύγος αποθηκεύτηκε: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Η προεπιλογή αποθηκεύτηκε"
+  },
+  "diagnosticsCopied": {
+    "message": "Τα διαγνωστικά αντιγράφηκαν."
+  },
+  "enterAmount": {
+    "message": "Εισαγάγετε ένα ποσό"
+  },
+  "fetchingRate": {
+    "message": "Λήψη της ημερήσιας ισοτιμίας..."
+  },
+  "fromLabel": {
+    "message": "Από"
+  },
+  "highlightFirst": {
+    "message": "Επισημάνετε πρώτα μια τιμή και μετά πατήστε ξανά τη συντόμευση."
+  },
+  "lastSavedRate": {
+    "message": "τελευταία αποθηκευμένη ισοτιμία, η ανανέωση απέτυχε"
+  },
+  "lastSavedRateShort": {
+    "message": "τελευταία αποθηκευμένη ισοτιμία"
+  },
+  "loading": {
+    "message": "Φόρτωση"
+  },
+  "makeDefault": {
+    "message": "Ορισμός ως προεπιλογή"
+  },
+  "menuConvert": {
+    "message": "Μετατροπή $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Από άλλο νόμισμα → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Ρυθμίσεις..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → άλλο νόμισμα",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Δεν βρέθηκε αριθμός στην επιλογή. Επισημάνετε μόνο την τιμή και δοκιμάστε ξανά."
+  },
+  "noRate": {
+    "message": "Δεν υπάρχει διαθέσιμη ισοτιμία"
+  },
+  "rateError": {
+    "message": "Δεν ήταν δυνατή η λήψη ισοτιμίας. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά."
+  },
+  "rateServerSaved": {
+    "message": "Ο διακομιστής ισοτιμιών αποθηκεύτηκε."
+  },
+  "reportProblem": {
+    "message": "Αναφορά προβλήματος"
+  },
+  "saveRateServer": {
+    "message": "Αποθήκευση διακομιστή ισοτιμιών"
+  },
+  "settings": {
+    "message": "Ρυθμίσεις"
+  },
+  "shortcutNotAssigned": {
+    "message": "δεν έχει οριστεί ακόμη, ορίστε μία στο chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Επισημάνετε μια τιμή, κάντε δεξί κλικ για μετατροπή ή πατήστε $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Ανταλλαγή"
+  },
+  "swapCurrencies": {
+    "message": "Ανταλλαγή νομισμάτων"
+  },
+  "toLabel": {
+    "message": "Σε"
+  },
+  "usingDefaultRateSource": {
+    "message": "Χρήση της προεπιλεγμένης πηγής ισοτιμιών."
+  },
+  "localeTag": {
+    "message": "el"
+  }
+}

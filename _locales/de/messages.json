@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Dieser Preis ist bereits in $CODE$. Zum Umkehren tauschen.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Betrag"
+  },
+  "appDesc": {
+    "message": "Preis markieren, rechtsklicken, Umrechnung in kleiner Karte sehen. Standardwährungen einmal festlegen, jederzeit ändern."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Währungsumrechnung"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "commandDesc": {
+    "message": "Markierten Betrag mit Ihren Standardwährungen umrechnen"
+  },
+  "convertFrom": {
+    "message": "Umrechnen von"
+  },
+  "convertTo": {
+    "message": "Umrechnen in"
+  },
+  "converting": {
+    "message": "Wird umgerechnet..."
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copyDiagnostics": {
+    "message": "Diagnose kopieren"
+  },
+  "copyFailed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "copyFailedResult": {
+    "message": "Kopieren fehlgeschlagen. Das Ergebnis ist $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Speichern fehlgeschlagen"
+  },
+  "couldNotSaveDefault": {
+    "message": "Ihr Standardpaar konnte nicht gespeichert werden."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Der Kursserver konnte nicht gespeichert werden."
+  },
+  "currencyFromSelection": {
+    "message": "Währung aus Ihrer Auswahl übernommen."
+  },
+  "customRateServer": {
+    "message": "Eigener Kursserver (optional)"
+  },
+  "defaultPair": {
+    "message": "Standardpaar"
+  },
+  "defaultPairSaved": {
+    "message": "Standardpaar gespeichert: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Standard gespeichert"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnose kopiert."
+  },
+  "enterAmount": {
+    "message": "Betrag eingeben"
+  },
+  "fetchingRate": {
+    "message": "Tageskurs wird geladen..."
+  },
+  "fromLabel": {
+    "message": "Von"
+  },
+  "highlightFirst": {
+    "message": "Markieren Sie zuerst einen Preis und drücken Sie dann erneut die Tastenkombination."
+  },
+  "lastSavedRate": {
+    "message": "zuletzt gespeicherter Kurs, Aktualisierung fehlgeschlagen"
+  },
+  "lastSavedRateShort": {
+    "message": "zuletzt gespeicherter Kurs"
+  },
+  "loading": {
+    "message": "Wird geladen"
+  },
+  "makeDefault": {
+    "message": "Als Standard festlegen"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ umrechnen",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Von einer anderen Währung → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Einstellungen..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → andere Währung",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Keine Zahl in der Auswahl gefunden. Markieren Sie nur den Preis und versuchen Sie es erneut."
+  },
+  "noRate": {
+    "message": "Kein Kurs verfügbar"
+  },
+  "rateError": {
+    "message": "Wechselkurs konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "rateServerSaved": {
+    "message": "Kursserver gespeichert."
+  },
+  "reportProblem": {
+    "message": "Problem melden"
+  },
+  "saveRateServer": {
+    "message": "Kursserver speichern"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "shortcutNotAssigned": {
+    "message": "noch nicht zugewiesen, legen Sie eine fest unter chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Markieren Sie einen Preis, klicken Sie rechts zum Umrechnen oder drücken Sie $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Tauschen"
+  },
+  "swapCurrencies": {
+    "message": "Währungen tauschen"
+  },
+  "toLabel": {
+    "message": "Nach"
+  },
+  "usingDefaultRateSource": {
+    "message": "Standard-Kursquelle wird verwendet."
+  },
+  "localeTag": {
+    "message": "de"
+  }
+}

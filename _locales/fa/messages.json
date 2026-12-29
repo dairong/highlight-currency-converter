@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "این قیمت از قبل به $CODE$ است. برای دیدن آن در جهت دیگر، جابه‌جا کنید.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "مبلغ"
+  },
+  "appDesc": {
+    "message": "هر قیمتی را انتخاب کنید، راست‌کلیک کنید و تبدیل آن را ببینید. ارزهای پیش‌فرض را یک‌بار تنظیم کنید."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "تبدیل ارز"
+  },
+  "close": {
+    "message": "بستن"
+  },
+  "commandDesc": {
+    "message": "مبلغ انتخاب‌شده را با ارزهای پیش‌فرض خود تبدیل کنید"
+  },
+  "convertFrom": {
+    "message": "تبدیل از"
+  },
+  "convertTo": {
+    "message": "تبدیل به"
+  },
+  "converting": {
+    "message": "در حال تبدیل..."
+  },
+  "copied": {
+    "message": "کپی شد"
+  },
+  "copy": {
+    "message": "کپی"
+  },
+  "copyDiagnostics": {
+    "message": "کپی اطلاعات تشخیصی"
+  },
+  "copyFailed": {
+    "message": "کپی ناموفق بود"
+  },
+  "copyFailedResult": {
+    "message": "کپی ناموفق بود. نتیجه $RESULT$ است.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "ذخیره ممکن نبود"
+  },
+  "couldNotSaveDefault": {
+    "message": "ذخیره جفت پیش‌فرض شما ممکن نبود."
+  },
+  "couldNotSaveRateServer": {
+    "message": "ذخیره سرور نرخ ممکن نبود."
+  },
+  "currencyFromSelection": {
+    "message": "ارز از انتخاب شما گرفته شد."
+  },
+  "customRateServer": {
+    "message": "سرور نرخ سفارشی (اختیاری)"
+  },
+  "defaultPair": {
+    "message": "جفت پیش‌فرض"
+  },
+  "defaultPairSaved": {
+    "message": "جفت پیش‌فرض ذخیره شد: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "پیش‌فرض ذخیره شد"
+  },
+  "diagnosticsCopied": {
+    "message": "اطلاعات تشخیصی کپی شد."
+  },
+  "enterAmount": {
+    "message": "مبلغی وارد کنید"
+  },
+  "fetchingRate": {
+    "message": "در حال دریافت نرخ روزانه..."
+  },
+  "fromLabel": {
+    "message": "از"
+  },
+  "highlightFirst": {
+    "message": "اول قیمتی را انتخاب کنید، سپس میان‌بر را دوباره بزنید."
+  },
+  "lastSavedRate": {
+    "message": "آخرین نرخ ذخیره‌شده، به‌روزرسانی ممکن نبود"
+  },
+  "lastSavedRateShort": {
+    "message": "آخرین نرخ ذخیره‌شده"
+  },
+  "loading": {
+    "message": "در حال بارگذاری"
+  },
+  "makeDefault": {
+    "message": "پیش‌فرض کن"
+  },
+  "menuConvert": {
+    "message": "تبدیل $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "از ارزی دیگر → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "تنظیمات..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → ارزی دیگر",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "عددی در این انتخاب پیدا نشد. فقط قیمت را انتخاب کنید و دوباره تلاش کنید."
+  },
+  "noRate": {
+    "message": "نرخی موجود نیست"
+  },
+  "rateError": {
+    "message": "دریافت نرخ ارز ممکن نبود. اتصال خود را بررسی کنید و دوباره تلاش کنید."
+  },
+  "rateServerSaved": {
+    "message": "سرور نرخ ذخیره شد."
+  },
+  "reportProblem": {
+    "message": "گزارش مشکل"
+  },
+  "saveRateServer": {
+    "message": "ذخیره سرور نرخ"
+  },
+  "settings": {
+    "message": "تنظیمات"
+  },
+  "shortcutNotAssigned": {
+    "message": "هنوز تعیین نشده است، در chrome://extensions/shortcuts یکی تعیین کنید"
+  },
+  "shortcutNote": {
+    "message": "قیمتی را انتخاب کنید، برای تبدیل راست‌کلیک کنید، یا $SHORTCUT$ را بزنید.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "جابه‌جایی"
+  },
+  "swapCurrencies": {
+    "message": "جابه‌جایی ارزها"
+  },
+  "toLabel": {
+    "message": "به"
+  },
+  "usingDefaultRateSource": {
+    "message": "استفاده از منبع نرخ پیش‌فرض."
+  },
+  "localeTag": {
+    "message": "fa"
+  }
+}

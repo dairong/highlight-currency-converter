@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "यह कीमत पहले से $CODE$ में है। उल्टा देखने के लिए बदलें।",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "राशि"
+  },
+  "appDesc": {
+    "message": "कोई भी कीमत चुनें, राइट-क्लिक करें और उसे छोटे कार्ड में बदला हुआ देखें। अपनी डिफ़ॉल्ट मुद्राएँ एक बार तय करें, कभी भी बदलें।"
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "मुद्रा रूपांतरण"
+  },
+  "close": {
+    "message": "बंद करें"
+  },
+  "commandDesc": {
+    "message": "चुनी हुई राशि को अपनी डिफ़ॉल्ट मुद्राओं से बदलें"
+  },
+  "convertFrom": {
+    "message": "इससे बदलें"
+  },
+  "convertTo": {
+    "message": "इसमें बदलें"
+  },
+  "converting": {
+    "message": "बदल रहा है..."
+  },
+  "copied": {
+    "message": "कॉपी हो गया"
+  },
+  "copy": {
+    "message": "कॉपी करें"
+  },
+  "copyDiagnostics": {
+    "message": "डायग्नोस्टिक्स कॉपी करें"
+  },
+  "copyFailed": {
+    "message": "कॉपी विफल"
+  },
+  "copyFailedResult": {
+    "message": "कॉपी विफल। परिणाम $RESULT$ है।",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "सहेज नहीं सका"
+  },
+  "couldNotSaveDefault": {
+    "message": "आपकी डिफ़ॉल्ट जोड़ी सहेज नहीं सका।"
+  },
+  "couldNotSaveRateServer": {
+    "message": "दर सर्वर सहेज नहीं सका।"
+  },
+  "currencyFromSelection": {
+    "message": "मुद्रा आपके चयन से ली गई।"
+  },
+  "customRateServer": {
+    "message": "कस्टम दर सर्वर (वैकल्पिक)"
+  },
+  "defaultPair": {
+    "message": "डिफ़ॉल्ट जोड़ी"
+  },
+  "defaultPairSaved": {
+    "message": "डिफ़ॉल्ट जोड़ी सहेजी गई: $FROM$ → $TO$।",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "डिफ़ॉल्ट सहेजा गया"
+  },
+  "diagnosticsCopied": {
+    "message": "डायग्नोस्टिक्स कॉपी हो गए।"
+  },
+  "enterAmount": {
+    "message": "राशि डालें"
+  },
+  "fetchingRate": {
+    "message": "रोज़ की दर ला रहा है..."
+  },
+  "fromLabel": {
+    "message": "से"
+  },
+  "highlightFirst": {
+    "message": "पहले कीमत चुनें, फिर शॉर्टकट फिर दबाएँ।"
+  },
+  "lastSavedRate": {
+    "message": "आखिरी सहेजी दर, ताज़ा नहीं कर सका"
+  },
+  "lastSavedRateShort": {
+    "message": "आखिरी सहेजी दर"
+  },
+  "loading": {
+    "message": "लोड हो रहा है"
+  },
+  "makeDefault": {
+    "message": "डिफ़ॉल्ट बनाएँ"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ बदलें",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "दूसरी मुद्रा से → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "सेटिंग..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → दूसरी मुद्रा",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "उस चयन में कोई संख्या नहीं मिली। सिर्फ़ कीमत चुनकर फिर कोशिश करें।"
+  },
+  "noRate": {
+    "message": "कोई दर उपलब्ध नहीं"
+  },
+  "rateError": {
+    "message": "विनिमय दर नहीं मिल सकी। अपना कनेक्शन जाँचकर फिर कोशिश करें।"
+  },
+  "rateServerSaved": {
+    "message": "दर सर्वर सहेजा गया।"
+  },
+  "reportProblem": {
+    "message": "समस्या बताएँ"
+  },
+  "saveRateServer": {
+    "message": "दर सर्वर सहेजें"
+  },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "shortcutNotAssigned": {
+    "message": "अभी तय नहीं है, chrome://extensions/shortcuts पर एक तय करें"
+  },
+  "shortcutNote": {
+    "message": "कीमत चुनें, बदलने के लिए राइट-क्लिक करें, या $SHORTCUT$ दबाएँ।",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "बदलें"
+  },
+  "swapCurrencies": {
+    "message": "मुद्राएँ बदलें"
+  },
+  "toLabel": {
+    "message": "तक"
+  },
+  "usingDefaultRateSource": {
+    "message": "डिफ़ॉल्ट दर स्रोत का उपयोग हो रहा है।"
+  },
+  "localeTag": {
+    "message": "hi"
+  }
+}

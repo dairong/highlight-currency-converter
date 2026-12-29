@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Tuo hinta on jo valuutassa $CODE$. Vaihda suunta nähdäksesi sen toisin päin.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Summa"
+  },
+  "appDesc": {
+    "message": "Korosta hinta, napsauta oikealla ja näe muunnos pienessä kortissa. Valitse oletusvaluutat kerran, vaihda milloin tahansa."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valuuttamuunnos"
+  },
+  "close": {
+    "message": "Sulje"
+  },
+  "commandDesc": {
+    "message": "Muunna korostettu summa oletusvaluutoillasi"
+  },
+  "convertFrom": {
+    "message": "Muunna valuutasta"
+  },
+  "convertTo": {
+    "message": "Muunna valuuttaan"
+  },
+  "converting": {
+    "message": "Muunnetaan..."
+  },
+  "copied": {
+    "message": "Kopioitu"
+  },
+  "copy": {
+    "message": "Kopioi"
+  },
+  "copyDiagnostics": {
+    "message": "Kopioi diagnostiikka"
+  },
+  "copyFailed": {
+    "message": "Kopiointi epäonnistui"
+  },
+  "copyFailedResult": {
+    "message": "Kopiointi epäonnistui. Tulos on $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Tallennus epäonnistui"
+  },
+  "couldNotSaveDefault": {
+    "message": "Oletusparia ei voitu tallentaa."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Kurssipalvelinta ei voitu tallentaa."
+  },
+  "currencyFromSelection": {
+    "message": "Valuutta otettu valinnastasi."
+  },
+  "customRateServer": {
+    "message": "Mukautettu kurssipalvelin (valinnainen)"
+  },
+  "defaultPair": {
+    "message": "Oletuspari"
+  },
+  "defaultPairSaved": {
+    "message": "Oletuspari tallennettu: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Oletus tallennettu"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostiikka kopioitu."
+  },
+  "enterAmount": {
+    "message": "Anna summa"
+  },
+  "fetchingRate": {
+    "message": "Haetaan päivän kurssia..."
+  },
+  "fromLabel": {
+    "message": "Mistä"
+  },
+  "highlightFirst": {
+    "message": "Korosta ensin hinta ja paina sitten pikanäppäintä uudelleen."
+  },
+  "lastSavedRate": {
+    "message": "viimeksi tallennettu kurssi, päivitys epäonnistui"
+  },
+  "lastSavedRateShort": {
+    "message": "viimeksi tallennettu kurssi"
+  },
+  "loading": {
+    "message": "Ladataan"
+  },
+  "makeDefault": {
+    "message": "Aseta oletukseksi"
+  },
+  "menuConvert": {
+    "message": "Muunna $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Toisesta valuutasta → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Asetukset..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → toiseen valuuttaan",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Valinnasta ei löytynyt numeroa. Korosta vain hinta ja yritä uudelleen."
+  },
+  "noRate": {
+    "message": "Kurssia ei ole saatavilla"
+  },
+  "rateError": {
+    "message": "Valuuttakurssia ei voitu hakea. Tarkista yhteys ja yritä uudelleen."
+  },
+  "rateServerSaved": {
+    "message": "Kurssipalvelin tallennettu."
+  },
+  "reportProblem": {
+    "message": "Ilmoita ongelmasta"
+  },
+  "saveRateServer": {
+    "message": "Tallenna kurssipalvelin"
+  },
+  "settings": {
+    "message": "Asetukset"
+  },
+  "shortcutNotAssigned": {
+    "message": "ei vielä määritetty, valitse yksi osoitteessa chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Korosta hinta, napsauta oikealla muuntaaksesi sen tai paina $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Vaihda suunta"
+  },
+  "swapCurrencies": {
+    "message": "Vaihda valuutat keskenään"
+  },
+  "toLabel": {
+    "message": "Mihin"
+  },
+  "usingDefaultRateSource": {
+    "message": "Käytetään oletuskurssilähdettä."
+  },
+  "localeTag": {
+    "message": "fi"
+  }
+}

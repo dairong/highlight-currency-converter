@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ši kaina jau yra valiuta $CODE$. Sukeiskite kryptį, kad matytumėte atvirkščiai.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Suma"
+  },
+  "appDesc": {
+    "message": "Pažymėkite kainą, spustelėkite dešiniuoju mygtuku ir matykite ją mažoje kortelėje. Numatytąsias valiutas keiskite bet kada."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valiutos konvertavimas"
+  },
+  "close": {
+    "message": "Uždaryti"
+  },
+  "commandDesc": {
+    "message": "Konvertuoti pažymėtą sumą naudojant numatytąsias valiutas"
+  },
+  "convertFrom": {
+    "message": "Konvertuoti iš"
+  },
+  "convertTo": {
+    "message": "Konvertuoti į"
+  },
+  "converting": {
+    "message": "Konvertuojama..."
+  },
+  "copied": {
+    "message": "Nukopijuota"
+  },
+  "copy": {
+    "message": "Kopijuoti"
+  },
+  "copyDiagnostics": {
+    "message": "Kopijuoti diagnostiką"
+  },
+  "copyFailed": {
+    "message": "Kopijuoti nepavyko"
+  },
+  "copyFailedResult": {
+    "message": "Kopijuoti nepavyko. Rezultatas yra $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Išsaugoti nepavyko"
+  },
+  "couldNotSaveDefault": {
+    "message": "Nepavyko išsaugoti numatytosios poros."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Nepavyko išsaugoti kurso serverio."
+  },
+  "currencyFromSelection": {
+    "message": "Valiuta paimta iš jūsų pažymėjimo."
+  },
+  "customRateServer": {
+    "message": "Pasirinktinis kurso serveris (neprivaloma)"
+  },
+  "defaultPair": {
+    "message": "Numatytoji pora"
+  },
+  "defaultPairSaved": {
+    "message": "Numatytoji pora išsaugota: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Numatytasis išsaugotas"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostika nukopijuota."
+  },
+  "enterAmount": {
+    "message": "Įveskite sumą"
+  },
+  "fetchingRate": {
+    "message": "Gaunamas dienos kursas..."
+  },
+  "fromLabel": {
+    "message": "Iš"
+  },
+  "highlightFirst": {
+    "message": "Pirmiausia pažymėkite kainą, tada dar kartą paspauskite spartųjį klavišą."
+  },
+  "lastSavedRate": {
+    "message": "paskutinis išsaugotas kursas, atnaujinti nepavyko"
+  },
+  "lastSavedRateShort": {
+    "message": "paskutinis išsaugotas kursas"
+  },
+  "loading": {
+    "message": "Įkeliama"
+  },
+  "makeDefault": {
+    "message": "Nustatyti numatytuoju"
+  },
+  "menuConvert": {
+    "message": "Konvertuoti $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Iš kitos valiutos → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Nustatymai..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → į kitą valiutą",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Pažymėjime skaičiaus nerasta. Pažymėkite tik kainą ir bandykite dar kartą."
+  },
+  "noRate": {
+    "message": "Kurso nėra"
+  },
+  "rateError": {
+    "message": "Nepavyko gauti valiutos kurso. Patikrinkite ryšį ir bandykite dar kartą."
+  },
+  "rateServerSaved": {
+    "message": "Kurso serveris išsaugotas."
+  },
+  "reportProblem": {
+    "message": "Pranešti apie problemą"
+  },
+  "saveRateServer": {
+    "message": "Išsaugoti kurso serverį"
+  },
+  "settings": {
+    "message": "Nustatymai"
+  },
+  "shortcutNotAssigned": {
+    "message": "dar nepriskirtas, pasirinkite jį adresu chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Pažymėkite kainą, spustelėkite dešiniuoju mygtuku, kad ją konvertuotumėte, arba paspauskite $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Sukeisti kryptį"
+  },
+  "swapCurrencies": {
+    "message": "Sukeisti valiutas"
+  },
+  "toLabel": {
+    "message": "Į"
+  },
+  "usingDefaultRateSource": {
+    "message": "Naudojamas numatytasis kurso šaltinis."
+  },
+  "localeTag": {
+    "message": "lt"
+  }
+}

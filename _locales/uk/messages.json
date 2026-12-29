@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ця ціна вже в $CODE$. Поміняйте місцями, щоб побачити навпаки.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Сума"
+  },
+  "appDesc": {
+    "message": "Виділіть ціну, клацніть правою кнопкою і побачите перерахунок. Задайте валюти за замовчуванням один раз."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Конвертація валюти"
+  },
+  "close": {
+    "message": "Закрити"
+  },
+  "commandDesc": {
+    "message": "Конвертувати виділену суму з валютами за замовчуванням"
+  },
+  "convertFrom": {
+    "message": "Конвертувати з"
+  },
+  "convertTo": {
+    "message": "Конвертувати в"
+  },
+  "converting": {
+    "message": "Конвертація..."
+  },
+  "copied": {
+    "message": "Скопійовано"
+  },
+  "copy": {
+    "message": "Копіювати"
+  },
+  "copyDiagnostics": {
+    "message": "Копіювати діагностику"
+  },
+  "copyFailed": {
+    "message": "Не вдалося скопіювати"
+  },
+  "copyFailedResult": {
+    "message": "Не вдалося скопіювати. Результат: $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Не вдалося зберегти"
+  },
+  "couldNotSaveDefault": {
+    "message": "Не вдалося зберегти пару за замовчуванням."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Не вдалося зберегти сервер курсів."
+  },
+  "currencyFromSelection": {
+    "message": "Валюту взято з вашого виділення."
+  },
+  "customRateServer": {
+    "message": "Власний сервер курсів (необов'язково)"
+  },
+  "defaultPair": {
+    "message": "Пара за замовчуванням"
+  },
+  "defaultPairSaved": {
+    "message": "Пару за замовчуванням збережено: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "За замовчуванням збережено"
+  },
+  "diagnosticsCopied": {
+    "message": "Діагностику скопійовано."
+  },
+  "enterAmount": {
+    "message": "Введіть суму"
+  },
+  "fetchingRate": {
+    "message": "Отримання денного курсу..."
+  },
+  "fromLabel": {
+    "message": "З"
+  },
+  "highlightFirst": {
+    "message": "Спочатку виділіть ціну, потім знову натисніть сполучення клавіш."
+  },
+  "lastSavedRate": {
+    "message": "останній збережений курс, оновити не вдалося"
+  },
+  "lastSavedRateShort": {
+    "message": "останній збережений курс"
+  },
+  "loading": {
+    "message": "Завантаження"
+  },
+  "makeDefault": {
+    "message": "Зробити за замовчуванням"
+  },
+  "menuConvert": {
+    "message": "Конвертувати $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "З іншої валюти → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Налаштування..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → інша валюта",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "У виділенні немає числа. Виділіть лише ціну і спробуйте знову."
+  },
+  "noRate": {
+    "message": "Курс недоступний"
+  },
+  "rateError": {
+    "message": "Не вдалося отримати курс обміну. Перевірте з'єднання і спробуйте знову."
+  },
+  "rateServerSaved": {
+    "message": "Сервер курсів збережено."
+  },
+  "reportProblem": {
+    "message": "Повідомити про проблему"
+  },
+  "saveRateServer": {
+    "message": "Зберегти сервер курсів"
+  },
+  "settings": {
+    "message": "Налаштування"
+  },
+  "shortcutNotAssigned": {
+    "message": "ще не призначено, задайте на chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Виділіть ціну, клацніть правою кнопкою для конвертації або натисніть $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Поміняти"
+  },
+  "swapCurrencies": {
+    "message": "Поміняти валюти місцями"
+  },
+  "toLabel": {
+    "message": "В"
+  },
+  "usingDefaultRateSource": {
+    "message": "Використовується джерело курсів за замовчуванням."
+  },
+  "localeTag": {
+    "message": "uk"
+  }
+}

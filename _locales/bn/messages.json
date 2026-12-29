@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "এই দামটি ইতিমধ্যে $CODE$-এ আছে। উল্টোভাবে দেখতে অদলবদল করুন।",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "পরিমাণ"
+  },
+  "appDesc": {
+    "message": "যেকোনো দাম নির্বাচন করুন, ডান-ক্লিক করুন এবং ছোট কার্ডে রূপান্তরিত দেখুন। ডিফল্ট মুদ্রা একবার ঠিক করুন, যেকোনো সময় বদলান।"
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "মুদ্রা রূপান্তর"
+  },
+  "close": {
+    "message": "বন্ধ করুন"
+  },
+  "commandDesc": {
+    "message": "নির্বাচিত পরিমাণ আপনার ডিফল্ট মুদ্রা দিয়ে রূপান্তর করুন"
+  },
+  "convertFrom": {
+    "message": "থেকে রূপান্তর"
+  },
+  "convertTo": {
+    "message": "তে রূপান্তর"
+  },
+  "converting": {
+    "message": "রূপান্তর হচ্ছে..."
+  },
+  "copied": {
+    "message": "কপি হয়েছে"
+  },
+  "copy": {
+    "message": "কপি করুন"
+  },
+  "copyDiagnostics": {
+    "message": "ডায়াগনস্টিক কপি করুন"
+  },
+  "copyFailed": {
+    "message": "কপি ব্যর্থ"
+  },
+  "copyFailedResult": {
+    "message": "কপি ব্যর্থ। ফলাফল $RESULT$।",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "সংরক্ষণ করা যায়নি"
+  },
+  "couldNotSaveDefault": {
+    "message": "আপনার ডিফল্ট জোড়া সংরক্ষণ করা যায়নি।"
+  },
+  "couldNotSaveRateServer": {
+    "message": "হারের সার্ভার সংরক্ষণ করা যায়নি।"
+  },
+  "currencyFromSelection": {
+    "message": "মুদ্রাটি আপনার নির্বাচন থেকে নেওয়া হয়েছে।"
+  },
+  "customRateServer": {
+    "message": "কাস্টম হারের সার্ভার (ঐচ্ছিক)"
+  },
+  "defaultPair": {
+    "message": "ডিফল্ট জোড়া"
+  },
+  "defaultPairSaved": {
+    "message": "ডিফল্ট জোড়া সংরক্ষিত: $FROM$ → $TO$।",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "ডিফল্ট সংরক্ষিত"
+  },
+  "diagnosticsCopied": {
+    "message": "ডায়াগনস্টিক কপি হয়েছে।"
+  },
+  "enterAmount": {
+    "message": "পরিমাণ দিন"
+  },
+  "fetchingRate": {
+    "message": "দৈনিক হার আনা হচ্ছে..."
+  },
+  "fromLabel": {
+    "message": "থেকে"
+  },
+  "highlightFirst": {
+    "message": "আগে একটি দাম নির্বাচন করুন, তারপর শর্টকাট আবার চাপুন।"
+  },
+  "lastSavedRate": {
+    "message": "শেষ সংরক্ষিত হার, রিফ্রেশ করা যায়নি"
+  },
+  "lastSavedRateShort": {
+    "message": "শেষ সংরক্ষিত হার"
+  },
+  "loading": {
+    "message": "লোড হচ্ছে"
+  },
+  "makeDefault": {
+    "message": "ডিফল্ট করুন"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ রূপান্তর করুন",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "অন্য মুদ্রা থেকে → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "সেটিংস..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → অন্য মুদ্রা",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "ওই নির্বাচনে কোনো সংখ্যা পাওয়া যায়নি। শুধু দামটি নির্বাচন করে আবার চেষ্টা করুন।"
+  },
+  "noRate": {
+    "message": "কোনো হার পাওয়া যাচ্ছে না"
+  },
+  "rateError": {
+    "message": "বিনিময় হার আনা যায়নি। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+  },
+  "rateServerSaved": {
+    "message": "হারের সার্ভার সংরক্ষিত হয়েছে।"
+  },
+  "reportProblem": {
+    "message": "সমস্যা জানান"
+  },
+  "saveRateServer": {
+    "message": "হারের সার্ভার সংরক্ষণ করুন"
+  },
+  "settings": {
+    "message": "সেটিংস"
+  },
+  "shortcutNotAssigned": {
+    "message": "এখনো নির্ধারিত হয়নি, chrome://extensions/shortcuts-এ একটি ঠিক করুন"
+  },
+  "shortcutNote": {
+    "message": "দাম নির্বাচন করুন, রূপান্তরে ডান-ক্লিক করুন, অথবা $SHORTCUT$ চাপুন।",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "অদলবদল"
+  },
+  "swapCurrencies": {
+    "message": "মুদ্রা অদলবদল করুন"
+  },
+  "toLabel": {
+    "message": "তে"
+  },
+  "usingDefaultRateSource": {
+    "message": "ডিফল্ট হারের উৎস ব্যবহার হচ্ছে।"
+  },
+  "localeTag": {
+    "message": "bn"
+  }
+}

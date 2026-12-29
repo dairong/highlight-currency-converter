@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Die prijs is al in $CODE$. Wissel om hem andersom te zien.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Bedrag"
+  },
+  "appDesc": {
+    "message": "Markeer een prijs, klik rechts en zie de omrekening in een kleine kaart. Stel uw standaardvaluta's een keer in."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valutaomrekening"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "commandDesc": {
+    "message": "Het gemarkeerde bedrag omrekenen met uw standaardvaluta's"
+  },
+  "convertFrom": {
+    "message": "Omrekenen van"
+  },
+  "convertTo": {
+    "message": "Omrekenen naar"
+  },
+  "converting": {
+    "message": "Omrekenen..."
+  },
+  "copied": {
+    "message": "Gekopieerd"
+  },
+  "copy": {
+    "message": "Kopiëren"
+  },
+  "copyDiagnostics": {
+    "message": "Diagnostiek kopiëren"
+  },
+  "copyFailed": {
+    "message": "Kopiëren mislukt"
+  },
+  "copyFailedResult": {
+    "message": "Kopiëren mislukt. Het resultaat is $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Opslaan mislukt"
+  },
+  "couldNotSaveDefault": {
+    "message": "Uw standaardpaar kon niet worden opgeslagen."
+  },
+  "couldNotSaveRateServer": {
+    "message": "De koersserver kon niet worden opgeslagen."
+  },
+  "currencyFromSelection": {
+    "message": "Valuta overgenomen uit uw selectie."
+  },
+  "customRateServer": {
+    "message": "Aangepaste koersserver (optioneel)"
+  },
+  "defaultPair": {
+    "message": "Standaardpaar"
+  },
+  "defaultPairSaved": {
+    "message": "Standaardpaar opgeslagen: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Standaard opgeslagen"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostiek gekopieerd."
+  },
+  "enterAmount": {
+    "message": "Voer een bedrag in"
+  },
+  "fetchingRate": {
+    "message": "Dagkoers ophalen..."
+  },
+  "fromLabel": {
+    "message": "Van"
+  },
+  "highlightFirst": {
+    "message": "Markeer eerst een prijs en druk dan opnieuw op de sneltoets."
+  },
+  "lastSavedRate": {
+    "message": "laatst opgeslagen koers, vernieuwen mislukt"
+  },
+  "lastSavedRateShort": {
+    "message": "laatst opgeslagen koers"
+  },
+  "loading": {
+    "message": "Laden"
+  },
+  "makeDefault": {
+    "message": "Als standaard instellen"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ omrekenen",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Van een andere valuta → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Instellingen..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → andere valuta",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Geen getal gevonden in de selectie. Markeer alleen de prijs en probeer het opnieuw."
+  },
+  "noRate": {
+    "message": "Geen koers beschikbaar"
+  },
+  "rateError": {
+    "message": "Wisselkoers ophalen mislukt. Controleer uw verbinding en probeer het opnieuw."
+  },
+  "rateServerSaved": {
+    "message": "Koersserver opgeslagen."
+  },
+  "reportProblem": {
+    "message": "Probleem melden"
+  },
+  "saveRateServer": {
+    "message": "Koersserver opslaan"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "shortcutNotAssigned": {
+    "message": "nog niet toegewezen, stel er een in op chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Markeer een prijs, klik rechts om om te rekenen, of druk op $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Wisselen"
+  },
+  "swapCurrencies": {
+    "message": "Valuta's wisselen"
+  },
+  "toLabel": {
+    "message": "Naar"
+  },
+  "usingDefaultRateSource": {
+    "message": "Standaard koersbron in gebruik."
+  },
+  "localeTag": {
+    "message": "nl"
+  }
+}

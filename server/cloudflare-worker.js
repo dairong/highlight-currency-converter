@@ -29,6 +29,9 @@ async function refreshRates(env) {
     throw new Error("ECB feed returned HTTP " + response.status);
   }
   const xml = await response.text();
+  if (xml.length > 1000000) {
+    throw new Error("ECB feed was unexpectedly large");
+  }
 
   const dateMatch = xml.match(/<Cube\s+time=['"](\d{4}-\d{2}-\d{2})['"]/);
   const eurRates = { EUR: 1 };
@@ -40,7 +43,9 @@ async function refreshRates(env) {
     if (isFinite(rate) && rate > 0) eurRates[match[1]] = rate;
   }
 
-  if (!dateMatch || Object.keys(eurRates).length < 10) {
+  const required = ["USD", "CAD", "GBP", "JPY"];
+  if (!dateMatch || Object.keys(eurRates).length < 25 ||
+      !required.every((code) => eurRates[code])) {
     throw new Error("ECB feed did not parse into a usable rate table");
   }
 
@@ -53,28 +58,38 @@ async function refreshRates(env) {
   return record;
 }
 
+// One refresh at a time per isolate, so a stale cache cannot turn
+// every public request into an ECB fetch.
+let refreshInFlight = null;
+
 async function getRates(env) {
   const stored = await env.RATES.get(KV_KEY, "json");
   if (stored && Date.now() - Date.parse(stored.fetchedAt) < MAX_AGE_MS) {
     return stored;
   }
   try {
-    return await refreshRates(env);
+    refreshInFlight = refreshInFlight ||
+      refreshRates(env).finally(() => { refreshInFlight = null; });
+    return await refreshInFlight;
   } catch (error) {
     if (stored) return stored; // Yesterday's rate beats no rate.
     throw error;
   }
 }
 
-function jsonResponse(body, status) {
+function jsonResponse(body, status, cacheable) {
   return new Response(JSON.stringify(body), {
     status: status || 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, OPTIONS",
-      // Daily data: let the edge and the browser hold onto it.
-      "Cache-Control": "public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400"
+      // Only successful rate responses are cacheable. Errors and health
+      // must never be edge-cached.
+      "Cache-Control": cacheable
+        ? "public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400"
+        : "no-store"
     }
   });
 }
@@ -88,7 +103,17 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
-      return jsonResponse({}, 204);
+      // 204 is a null-body status; passing a body throws.
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET, OPTIONS"
+        }
+      });
+    }
+    if (request.method !== "GET") {
+      return jsonResponse({ error: "GET only" }, 405);
     }
     if (url.pathname === "/health") {
       const record = await env.RATES.get(KV_KEY, "json");
@@ -106,7 +131,8 @@ export default {
     const symbols = (url.searchParams.get("symbols") || "")
       .split(",")
       .map((symbol) => symbol.trim().toUpperCase())
-      .filter(Boolean);
+      .filter(Boolean)
+      .slice(0, 64);
 
     const record = await getRates(env);
     if (!record.eurRates[base]) {
@@ -129,6 +155,6 @@ export default {
       base: base,
       date: record.date,
       rates: rates
-    });
+    }, 200, true);
   }
 };

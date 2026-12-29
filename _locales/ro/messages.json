@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Prețul este deja în $CODE$. Inversați pentru a-l vedea invers.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Sumă"
+  },
+  "appDesc": {
+    "message": "Selectați un preț, faceți clic dreapta și vedeți conversia. Setați valutele implicite o dată."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Conversie valutară"
+  },
+  "close": {
+    "message": "Închide"
+  },
+  "commandDesc": {
+    "message": "Convertește suma selectată cu valutele implicite"
+  },
+  "convertFrom": {
+    "message": "Convertește din"
+  },
+  "convertTo": {
+    "message": "Convertește în"
+  },
+  "converting": {
+    "message": "Se convertește..."
+  },
+  "copied": {
+    "message": "Copiat"
+  },
+  "copy": {
+    "message": "Copiază"
+  },
+  "copyDiagnostics": {
+    "message": "Copiază diagnosticul"
+  },
+  "copyFailed": {
+    "message": "Copierea a eșuat"
+  },
+  "copyFailedResult": {
+    "message": "Copierea a eșuat. Rezultatul este $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Nu s-a putut salva"
+  },
+  "couldNotSaveDefault": {
+    "message": "Perechea implicită nu s-a putut salva."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Serverul de cursuri nu s-a putut salva."
+  },
+  "currencyFromSelection": {
+    "message": "Valuta este preluată din selecția dvs."
+  },
+  "customRateServer": {
+    "message": "Server de cursuri personalizat (opțional)"
+  },
+  "defaultPair": {
+    "message": "Pereche implicită"
+  },
+  "defaultPairSaved": {
+    "message": "Pereche implicită salvată: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Implicit salvat"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostic copiat."
+  },
+  "enterAmount": {
+    "message": "Introduceți o sumă"
+  },
+  "fetchingRate": {
+    "message": "Se preia cursul zilnic..."
+  },
+  "fromLabel": {
+    "message": "Din"
+  },
+  "highlightFirst": {
+    "message": "Selectați mai întâi un preț, apoi apăsați din nou scurtătura."
+  },
+  "lastSavedRate": {
+    "message": "ultimul curs salvat, reîmprospătarea a eșuat"
+  },
+  "lastSavedRateShort": {
+    "message": "ultimul curs salvat"
+  },
+  "loading": {
+    "message": "Se încarcă"
+  },
+  "makeDefault": {
+    "message": "Setează ca implicit"
+  },
+  "menuConvert": {
+    "message": "Convertește $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Din altă valută → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Setări..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → altă valută",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Nu s-a găsit niciun număr în selecție. Selectați doar prețul și încercați din nou."
+  },
+  "noRate": {
+    "message": "Niciun curs disponibil"
+  },
+  "rateError": {
+    "message": "Cursul de schimb nu a putut fi preluat. Verificați conexiunea și încercați din nou."
+  },
+  "rateServerSaved": {
+    "message": "Server de cursuri salvat."
+  },
+  "reportProblem": {
+    "message": "Raportează o problemă"
+  },
+  "saveRateServer": {
+    "message": "Salvează serverul de cursuri"
+  },
+  "settings": {
+    "message": "Setări"
+  },
+  "shortcutNotAssigned": {
+    "message": "nu este încă atribuită, setați una la chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Selectați un preț, faceți clic dreapta pentru a-l converti sau apăsați $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Inversează"
+  },
+  "swapCurrencies": {
+    "message": "Inversează valutele"
+  },
+  "toLabel": {
+    "message": "În"
+  },
+  "usingDefaultRateSource": {
+    "message": "Se folosește sursa implicită de cursuri."
+  },
+  "localeTag": {
+    "message": "ro"
+  }
+}

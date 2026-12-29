@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Táto cena už je v mene $CODE$. Vymeňte smer, aby ste ju videli opačne.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Suma"
+  },
+  "appDesc": {
+    "message": "Zvýraznite cenu, kliknite pravým tlačidlom a uvidíte prepočet na malej karte. Predvolené meny nastavte raz, meňte ich kedykoľvek."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Prepočet meny"
+  },
+  "close": {
+    "message": "Zavrieť"
+  },
+  "commandDesc": {
+    "message": "Prepočítať zvýraznenú sumu pomocou predvolených mien"
+  },
+  "convertFrom": {
+    "message": "Prepočítať z"
+  },
+  "convertTo": {
+    "message": "Prepočítať na"
+  },
+  "converting": {
+    "message": "Prepočítava sa..."
+  },
+  "copied": {
+    "message": "Skopírované"
+  },
+  "copy": {
+    "message": "Kopírovať"
+  },
+  "copyDiagnostics": {
+    "message": "Kopírovať diagnostiku"
+  },
+  "copyFailed": {
+    "message": "Kopírovanie zlyhalo"
+  },
+  "copyFailedResult": {
+    "message": "Kopírovanie zlyhalo. Výsledok je $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Nepodarilo sa uložiť"
+  },
+  "couldNotSaveDefault": {
+    "message": "Nepodarilo sa uložiť predvolený pár."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Nepodarilo sa uložiť server kurzov."
+  },
+  "currencyFromSelection": {
+    "message": "Mena prevzatá z vášho výberu."
+  },
+  "customRateServer": {
+    "message": "Vlastný server kurzov (voliteľné)"
+  },
+  "defaultPair": {
+    "message": "Predvolený pár"
+  },
+  "defaultPairSaved": {
+    "message": "Predvolený pár uložený: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Predvolené nastavenie uložené"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostika skopírovaná."
+  },
+  "enterAmount": {
+    "message": "Zadajte sumu"
+  },
+  "fetchingRate": {
+    "message": "Načítava sa denný kurz..."
+  },
+  "fromLabel": {
+    "message": "Z"
+  },
+  "highlightFirst": {
+    "message": "Najprv zvýraznite cenu a potom znova stlačte skratku."
+  },
+  "lastSavedRate": {
+    "message": "posledný uložený kurz, nepodarilo sa obnoviť"
+  },
+  "lastSavedRateShort": {
+    "message": "posledný uložený kurz"
+  },
+  "loading": {
+    "message": "Načítavanie"
+  },
+  "makeDefault": {
+    "message": "Nastaviť ako predvolené"
+  },
+  "menuConvert": {
+    "message": "Prepočítať $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Z inej meny → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Nastavenia..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → na inú menu",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Vo výbere sa nenašlo žiadne číslo. Zvýraznite len cenu a skúste to znova."
+  },
+  "noRate": {
+    "message": "Kurz nie je k dispozícii"
+  },
+  "rateError": {
+    "message": "Nepodarilo sa načítať výmenný kurz. Skontrolujte pripojenie a skúste to znova."
+  },
+  "rateServerSaved": {
+    "message": "Server kurzov uložený."
+  },
+  "reportProblem": {
+    "message": "Nahlásiť problém"
+  },
+  "saveRateServer": {
+    "message": "Uložiť server kurzov"
+  },
+  "settings": {
+    "message": "Nastavenia"
+  },
+  "shortcutNotAssigned": {
+    "message": "zatiaľ nie je priradená, vyberte ju na adrese chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Zvýraznite cenu, kliknite pravým tlačidlom na prepočet, alebo stlačte $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Vymeniť smer"
+  },
+  "swapCurrencies": {
+    "message": "Vymeniť meny"
+  },
+  "toLabel": {
+    "message": "Na"
+  },
+  "usingDefaultRateSource": {
+    "message": "Používa sa predvolený zdroj kurzov."
+  },
+  "localeTag": {
+    "message": "sk"
+  }
+}

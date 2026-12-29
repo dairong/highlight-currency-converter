@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "ಆ ಬೆಲೆ ಈಗಾಗಲೇ $CODE$ ನಲ್ಲಿದೆ. ವಿರುದ್ಧವಾಗಿ ನೋಡಲು ಅದಲುಬದಲು ಮಾಡಿ.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "ಮೊತ್ತ"
+  },
+  "appDesc": {
+    "message": "ಯಾವುದೇ ಬೆಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ, ಪರಿವರ್ತಿತವಾಗಿ ನೋಡಿ. ಡೀಫಾಲ್ಟ್ ಕರೆನ್ಸಿಗಳನ್ನು ಒಮ್ಮೆ ಹೊಂದಿಸಿ."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "ಕರೆನ್ಸಿ ಪರಿವರ್ತನೆ"
+  },
+  "close": {
+    "message": "ಮುಚ್ಚಿ"
+  },
+  "commandDesc": {
+    "message": "ಆಯ್ಕೆಮಾಡಿದ ಮೊತ್ತವನ್ನು ನಿಮ್ಮ ಡೀಫಾಲ್ಟ್ ಕರೆನ್ಸಿಗಳಿಂದ ಪರಿವರ್ತಿಸಿ"
+  },
+  "convertFrom": {
+    "message": "ಇದರಿಂದ ಪರಿವರ್ತಿಸಿ"
+  },
+  "convertTo": {
+    "message": "ಇದಕ್ಕೆ ಪರಿವರ್ತಿಸಿ"
+  },
+  "converting": {
+    "message": "ಪರಿವರ್ತಿಸುತ್ತಿದೆ..."
+  },
+  "copied": {
+    "message": "ನಕಲಿಸಲಾಗಿದೆ"
+  },
+  "copy": {
+    "message": "ನಕಲಿಸಿ"
+  },
+  "copyDiagnostics": {
+    "message": "ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ನಕಲಿಸಿ"
+  },
+  "copyFailed": {
+    "message": "ನಕಲು ವಿಫಲ"
+  },
+  "copyFailedResult": {
+    "message": "ನಕಲು ವಿಫಲ. ಫಲಿತಾಂಶ $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "ಉಳಿಸಲಾಗಲಿಲ್ಲ"
+  },
+  "couldNotSaveDefault": {
+    "message": "ನಿಮ್ಮ ಡೀಫಾಲ್ಟ್ ಜೋಡಿಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ."
+  },
+  "couldNotSaveRateServer": {
+    "message": "ದರ ಸರ್ವರ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ."
+  },
+  "currencyFromSelection": {
+    "message": "ಕರೆನ್ಸಿಯನ್ನು ನಿಮ್ಮ ಆಯ್ಕೆಯಿಂದ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ."
+  },
+  "customRateServer": {
+    "message": "ಕಸ್ಟಮ್ ದರ ಸರ್ವರ್ (ಐಚ್ಛಿಕ)"
+  },
+  "defaultPair": {
+    "message": "ಡೀಫಾಲ್ಟ್ ಜೋಡಿ"
+  },
+  "defaultPairSaved": {
+    "message": "ಡೀಫಾಲ್ಟ್ ಜೋಡಿ ಉಳಿಸಲಾಗಿದೆ: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "ಡೀಫಾಲ್ಟ್ ಉಳಿಸಲಾಗಿದೆ"
+  },
+  "diagnosticsCopied": {
+    "message": "ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ನಕಲಿಸಲಾಗಿದೆ."
+  },
+  "enterAmount": {
+    "message": "ಮೊತ್ತ ನಮೂದಿಸಿ"
+  },
+  "fetchingRate": {
+    "message": "ದೈನಂದಿನ ದರ ತರುತ್ತಿದೆ..."
+  },
+  "fromLabel": {
+    "message": "ಇಂದ"
+  },
+  "highlightFirst": {
+    "message": "ಮೊದಲು ಬೆಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಶಾರ್ಟ್‌ಕಟ್ ಮತ್ತೆ ಒತ್ತಿ."
+  },
+  "lastSavedRate": {
+    "message": "ಕೊನೆಯ ಉಳಿಸಿದ ದರ, ರಿಫ್ರೆಶ್ ಮಾಡಲಾಗಲಿಲ್ಲ"
+  },
+  "lastSavedRateShort": {
+    "message": "ಕೊನೆಯ ಉಳಿಸಿದ ದರ"
+  },
+  "loading": {
+    "message": "ಲೋಡ್ ಆಗುತ್ತಿದೆ"
+  },
+  "makeDefault": {
+    "message": "ಡೀಫಾಲ್ಟ್ ಮಾಡಿ"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ ಪರಿವರ್ತಿಸಿ",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "ಬೇರೆ ಕರೆನ್ಸಿಯಿಂದ → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → ಬೇರೆ ಕರೆನ್ಸಿ",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "ಆ ಆಯ್ಕೆಯಲ್ಲಿ ಸಂಖ್ಯೆ ಸಿಗಲಿಲ್ಲ. ಬೆಲೆಯನ್ನು ಮಾತ್ರ ಆಯ್ಕೆಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "noRate": {
+    "message": "ದರ ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "rateError": {
+    "message": "ವಿನಿಮಯ ದರ ತರಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
+  "rateServerSaved": {
+    "message": "ದರ ಸರ್ವರ್ ಉಳಿಸಲಾಗಿದೆ."
+  },
+  "reportProblem": {
+    "message": "ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ"
+  },
+  "saveRateServer": {
+    "message": "ದರ ಸರ್ವರ್ ಉಳಿಸಿ"
+  },
+  "settings": {
+    "message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "shortcutNotAssigned": {
+    "message": "ಇನ್ನೂ ನಿಯೋಜಿಸಿಲ್ಲ, chrome://extensions/shortcuts ನಲ್ಲಿ ಒಂದನ್ನು ಹೊಂದಿಸಿ"
+  },
+  "shortcutNote": {
+    "message": "ಬೆಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಪರಿವರ್ತಿಸಲು ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ, ಅಥವಾ $SHORTCUT$ ಒತ್ತಿ.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "ಅದಲುಬದಲು"
+  },
+  "swapCurrencies": {
+    "message": "ಕರೆನ್ಸಿಗಳನ್ನು ಅದಲುಬದಲು ಮಾಡಿ"
+  },
+  "toLabel": {
+    "message": "ಗೆ"
+  },
+  "usingDefaultRateSource": {
+    "message": "ಡೀಫಾಲ್ಟ್ ದರ ಮೂಲವನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ."
+  },
+  "localeTag": {
+    "message": "kn"
+  }
+}

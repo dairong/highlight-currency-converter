@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "המחיר הזה כבר ב־$CODE$. החליפו כדי לראות אותו בכיוון ההפוך.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "סכום"
+  },
+  "appDesc": {
+    "message": "סמנו מחיר, לחצו לחיצה ימנית וראו אותו מומר בכרטיס קטן. הגדירו מטבעות ברירת מחדל פעם אחת ושנו אותם בכל עת."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "המרת מטבע"
+  },
+  "close": {
+    "message": "סגירה"
+  },
+  "commandDesc": {
+    "message": "המרת הסכום המסומן במטבעות ברירת המחדל שלכם"
+  },
+  "convertFrom": {
+    "message": "המרה מ"
+  },
+  "convertTo": {
+    "message": "המרה ל"
+  },
+  "converting": {
+    "message": "ממיר..."
+  },
+  "copied": {
+    "message": "הועתק"
+  },
+  "copy": {
+    "message": "העתקה"
+  },
+  "copyDiagnostics": {
+    "message": "העתקת אבחון"
+  },
+  "copyFailed": {
+    "message": "ההעתקה נכשלה"
+  },
+  "copyFailedResult": {
+    "message": "ההעתקה נכשלה. התוצאה היא $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "לא ניתן לשמור"
+  },
+  "couldNotSaveDefault": {
+    "message": "לא ניתן לשמור את זוג ברירת המחדל שלכם."
+  },
+  "couldNotSaveRateServer": {
+    "message": "לא ניתן לשמור את שרת השערים."
+  },
+  "currencyFromSelection": {
+    "message": "המטבע נלקח מהבחירה שלכם."
+  },
+  "customRateServer": {
+    "message": "שרת שערים מותאם אישית (אופציונלי)"
+  },
+  "defaultPair": {
+    "message": "זוג ברירת מחדל"
+  },
+  "defaultPairSaved": {
+    "message": "זוג ברירת המחדל נשמר: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "ברירת המחדל נשמרה"
+  },
+  "diagnosticsCopied": {
+    "message": "האבחון הועתק."
+  },
+  "enterAmount": {
+    "message": "הזינו סכום"
+  },
+  "fetchingRate": {
+    "message": "מביא את השער היומי..."
+  },
+  "fromLabel": {
+    "message": "מ"
+  },
+  "highlightFirst": {
+    "message": "סמנו מחיר תחילה, ואז לחצו שוב על קיצור הדרך."
+  },
+  "lastSavedRate": {
+    "message": "השער השמור האחרון, לא ניתן לרענן"
+  },
+  "lastSavedRateShort": {
+    "message": "השער השמור האחרון"
+  },
+  "loading": {
+    "message": "טוען"
+  },
+  "makeDefault": {
+    "message": "הפוך לברירת מחדל"
+  },
+  "menuConvert": {
+    "message": "המרת $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "ממטבע אחר → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "הגדרות..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → מטבע אחר",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "לא נמצא מספר בבחירה הזו. סמנו רק את המחיר ונסו שוב."
+  },
+  "noRate": {
+    "message": "אין שער זמין"
+  },
+  "rateError": {
+    "message": "לא ניתן להביא שער חליפין. בדקו את החיבור ונסו שוב."
+  },
+  "rateServerSaved": {
+    "message": "שרת השערים נשמר."
+  },
+  "reportProblem": {
+    "message": "דיווח על בעיה"
+  },
+  "saveRateServer": {
+    "message": "שמירת שרת שערים"
+  },
+  "settings": {
+    "message": "הגדרות"
+  },
+  "shortcutNotAssigned": {
+    "message": "עדיין לא הוקצה, הגדירו אחד ב־chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "סמנו מחיר, לחצו לחיצה ימנית כדי להמיר אותו, או לחצו $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "החלפה"
+  },
+  "swapCurrencies": {
+    "message": "החלפת מטבעות"
+  },
+  "toLabel": {
+    "message": "ל"
+  },
+  "usingDefaultRateSource": {
+    "message": "משתמש במקור השערים של ברירת המחדל."
+  },
+  "localeTag": {
+    "message": "he"
+  }
+}

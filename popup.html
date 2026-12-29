@@ -9,47 +9,48 @@
 <body>
   <main>
     <label class="field">
-      <span>Amount</span>
+      <span data-i18n="amount">Amount</span>
       <input id="amount" type="text" inputmode="decimal" autocomplete="off"
              placeholder="1,234.56">
     </label>
 
     <div class="pair">
       <label class="field">
-        <span>From</span>
+        <span data-i18n="fromLabel">From</span>
         <select id="from"></select>
       </label>
       <button id="swap" type="button" title="Swap currencies"
-              aria-label="Swap currencies">&#8646;</button>
+              aria-label="Swap currencies" data-i18n-title="swapCurrencies"
+              data-i18n-aria="swapCurrencies">&#8646;</button>
       <label class="field">
-        <span>To</span>
+        <span data-i18n="toLabel">To</span>
         <select id="to"></select>
       </label>
     </div>
 
     <section class="result" aria-live="polite">
-      <div id="converted" class="converted">Enter an amount</div>
+      <div id="converted" class="converted" data-i18n="enterAmount">Enter an amount</div>
       <div id="rate-line" class="rate-line"></div>
       <div class="result-actions">
-        <button id="copy" type="button" class="copy" disabled>Copy</button>
+        <button id="copy" type="button" class="copy" disabled data-i18n="copy">Copy</button>
         <button id="make-default" type="button" class="secondary-inline"
-                disabled>Make default</button>
+                disabled data-i18n="makeDefault">Make default</button>
       </div>
     </section>
 
     <p id="status" class="status" role="status"></p>
 
     <details id="advanced">
-      <summary>Settings</summary>
-      <p class="note">Highlight a price, right-click to convert it, or
-        press <span id="shortcut">Ctrl+Shift+Y</span>.</p>
+      <summary data-i18n="settings">Settings</summary>
+      <p class="note" id="shortcut-note">Highlight a price, right-click to
+        convert it, or press Ctrl+Shift+Y.</p>
       <label class="field">
-        <span>Custom rate server (optional)</span>
+        <span data-i18n="customRateServer">Custom rate server (optional)</span>
         <input id="rate-url" type="url" autocomplete="off"
                placeholder="https://example.com/rates">
       </label>
-      <button id="save-rate-url" type="button" class="secondary-inline">
-        Save rate server</button>
+      <button id="save-rate-url" type="button" class="secondary-inline"
+              data-i18n="saveRateServer">Save rate server</button>
     </details>
 
     <footer>
@@ -57,10 +58,10 @@
          target="_blank" rel="noreferrer">GitHub</a>
       <span aria-hidden="true">·</span>
       <a href="https://github.com/dairong/highlight-currency-converter/issues"
-         target="_blank" rel="noreferrer">Report a problem</a>
+         target="_blank" rel="noreferrer" data-i18n="reportProblem">Report a problem</a>
       <span aria-hidden="true">·</span>
-      <button type="button" id="copy-diagnostics" class="linklike">
-        Copy diagnostics</button>
+      <button type="button" id="copy-diagnostics" class="linklike"
+              data-i18n="copyDiagnostics">Copy diagnostics</button>
     </footer>
   </main>
   <script src="lib.js"></script>

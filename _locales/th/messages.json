@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "ราคานั้นเป็น $CODE$ อยู่แล้ว สลับเพื่อดูในทิศทางตรงข้าม",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "จำนวนเงิน"
+  },
+  "appDesc": {
+    "message": "เลือกไฮไลต์ราคาใดก็ได้ คลิกขวา แล้วดูการแปลงในบัตรเล็ก ๆ ตั้งค่าสกุลเงินเริ่มต้นครั้งเดียว เปลี่ยนได้ทุกเมื่อ"
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "การแปลงสกุลเงิน"
+  },
+  "close": {
+    "message": "ปิด"
+  },
+  "commandDesc": {
+    "message": "แปลงจำนวนที่ไฮไลต์ด้วยสกุลเงินเริ่มต้นของคุณ"
+  },
+  "convertFrom": {
+    "message": "แปลงจาก"
+  },
+  "convertTo": {
+    "message": "แปลงเป็น"
+  },
+  "converting": {
+    "message": "กำลังแปลง..."
+  },
+  "copied": {
+    "message": "คัดลอกแล้ว"
+  },
+  "copy": {
+    "message": "คัดลอก"
+  },
+  "copyDiagnostics": {
+    "message": "คัดลอกข้อมูลวินิจฉัย"
+  },
+  "copyFailed": {
+    "message": "คัดลอกไม่สำเร็จ"
+  },
+  "copyFailedResult": {
+    "message": "คัดลอกไม่สำเร็จ ผลลัพธ์คือ $RESULT$",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "บันทึกไม่ได้"
+  },
+  "couldNotSaveDefault": {
+    "message": "บันทึกคู่เริ่มต้นของคุณไม่ได้"
+  },
+  "couldNotSaveRateServer": {
+    "message": "บันทึกเซิร์ฟเวอร์อัตราไม่ได้"
+  },
+  "currencyFromSelection": {
+    "message": "สกุลเงินนำมาจากส่วนที่คุณเลือก"
+  },
+  "customRateServer": {
+    "message": "เซิร์ฟเวอร์อัตราแบบกำหนดเอง (ไม่บังคับ)"
+  },
+  "defaultPair": {
+    "message": "คู่เริ่มต้น"
+  },
+  "defaultPairSaved": {
+    "message": "บันทึกคู่เริ่มต้นแล้ว: $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "บันทึกค่าเริ่มต้นแล้ว"
+  },
+  "diagnosticsCopied": {
+    "message": "คัดลอกข้อมูลวินิจฉัยแล้ว"
+  },
+  "enterAmount": {
+    "message": "ป้อนจำนวนเงิน"
+  },
+  "fetchingRate": {
+    "message": "กำลังดึงอัตรารายวัน..."
+  },
+  "fromLabel": {
+    "message": "จาก"
+  },
+  "highlightFirst": {
+    "message": "ไฮไลต์ราคาก่อน แล้วกดทางลัดอีกครั้ง"
+  },
+  "lastSavedRate": {
+    "message": "อัตราที่บันทึกไว้ล่าสุด รีเฟรชไม่ได้"
+  },
+  "lastSavedRateShort": {
+    "message": "อัตราที่บันทึกไว้ล่าสุด"
+  },
+  "loading": {
+    "message": "กำลังโหลด"
+  },
+  "makeDefault": {
+    "message": "ตั้งเป็นค่าเริ่มต้น"
+  },
+  "menuConvert": {
+    "message": "แปลง $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "จากสกุลเงินอื่น → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "การตั้งค่า..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → สกุลเงินอื่น",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "ไม่พบตัวเลขในส่วนที่เลือก ไฮไลต์เฉพาะราคาแล้วลองอีกครั้ง"
+  },
+  "noRate": {
+    "message": "ไม่มีอัตรา"
+  },
+  "rateError": {
+    "message": "ดึงอัตราแลกเปลี่ยนไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+  },
+  "rateServerSaved": {
+    "message": "บันทึกเซิร์ฟเวอร์อัตราแล้ว"
+  },
+  "reportProblem": {
+    "message": "รายงานปัญหา"
+  },
+  "saveRateServer": {
+    "message": "บันทึกเซิร์ฟเวอร์อัตรา"
+  },
+  "settings": {
+    "message": "การตั้งค่า"
+  },
+  "shortcutNotAssigned": {
+    "message": "ยังไม่ได้กำหนด ตั้งได้ที่ chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "ไฮไลต์ราคา คลิกขวาเพื่อแปลง หรือกด $SHORTCUT$",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "สลับ"
+  },
+  "swapCurrencies": {
+    "message": "สลับสกุลเงิน"
+  },
+  "toLabel": {
+    "message": "เป็น"
+  },
+  "usingDefaultRateSource": {
+    "message": "กำลังใช้แหล่งอัตราเริ่มต้น"
+  },
+  "localeTag": {
+    "message": "th"
+  }
+}

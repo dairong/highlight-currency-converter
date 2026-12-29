@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ez az ár már $CODE$ pénznemben van. Cserélje fel, hogy fordítva lássa.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Összeg"
+  },
+  "appDesc": {
+    "message": "Jelöljön ki egy árat, kattintson jobb gombbal, és nézze meg átváltva. Állítsa be egyszer az alapvalutákat."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valutaátváltás"
+  },
+  "close": {
+    "message": "Bezárás"
+  },
+  "commandDesc": {
+    "message": "A kijelölt összeg átváltása az alapértelmezett pénznemekkel"
+  },
+  "convertFrom": {
+    "message": "Átváltás innen"
+  },
+  "convertTo": {
+    "message": "Átváltás ide"
+  },
+  "converting": {
+    "message": "Átváltás..."
+  },
+  "copied": {
+    "message": "Másolva"
+  },
+  "copy": {
+    "message": "Másolás"
+  },
+  "copyDiagnostics": {
+    "message": "Diagnosztika másolása"
+  },
+  "copyFailed": {
+    "message": "A másolás nem sikerült"
+  },
+  "copyFailedResult": {
+    "message": "A másolás nem sikerült. Az eredmény $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Nem sikerült menteni"
+  },
+  "couldNotSaveDefault": {
+    "message": "Nem sikerült menteni az alapértelmezett párt."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Nem sikerült menteni az árfolyamszervert."
+  },
+  "currencyFromSelection": {
+    "message": "A pénznem a kijelölésből származik."
+  },
+  "customRateServer": {
+    "message": "Egyéni árfolyamszerver (opcionális)"
+  },
+  "defaultPair": {
+    "message": "Alapértelmezett pár"
+  },
+  "defaultPairSaved": {
+    "message": "Alapértelmezett pár mentve: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Alapértelmezett mentve"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnosztika másolva."
+  },
+  "enterAmount": {
+    "message": "Adjon meg egy összeget"
+  },
+  "fetchingRate": {
+    "message": "Napi árfolyam lekérése..."
+  },
+  "fromLabel": {
+    "message": "Innen"
+  },
+  "highlightFirst": {
+    "message": "Előbb jelöljön ki egy árat, majd nyomja meg újra a gyorsbillentyűt."
+  },
+  "lastSavedRate": {
+    "message": "utolsó mentett árfolyam, a frissítés nem sikerült"
+  },
+  "lastSavedRateShort": {
+    "message": "utolsó mentett árfolyam"
+  },
+  "loading": {
+    "message": "Betöltés"
+  },
+  "makeDefault": {
+    "message": "Legyen alapértelmezett"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ átváltása",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Más pénznemből → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Beállítások..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → más pénznem",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Nincs szám a kijelölésben. Jelölje ki csak az árat, és próbálja újra."
+  },
+  "noRate": {
+    "message": "Nincs elérhető árfolyam"
+  },
+  "rateError": {
+    "message": "Nem sikerült lekérni az árfolyamot. Ellenőrizze a kapcsolatot, és próbálja újra."
+  },
+  "rateServerSaved": {
+    "message": "Árfolyamszerver mentve."
+  },
+  "reportProblem": {
+    "message": "Probléma jelentése"
+  },
+  "saveRateServer": {
+    "message": "Árfolyamszerver mentése"
+  },
+  "settings": {
+    "message": "Beállítások"
+  },
+  "shortcutNotAssigned": {
+    "message": "még nincs hozzárendelve, állítson be egyet itt: chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Jelöljön ki egy árat, kattintson jobb gombbal az átváltáshoz, vagy nyomja meg: $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Csere"
+  },
+  "swapCurrencies": {
+    "message": "Pénznemek cseréje"
+  },
+  "toLabel": {
+    "message": "Ide"
+  },
+  "usingDefaultRateSource": {
+    "message": "Az alapértelmezett árfolyamforrás használata."
+  },
+  "localeTag": {
+    "message": "hu"
+  }
+}

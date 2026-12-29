@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ese precio ya está en $CODE$. Intercambia para verlo al revés.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Importe"
+  },
+  "appDesc": {
+    "message": "Resalta un precio, haz clic derecho y ve la conversión en una tarjeta pequeña. Define tus monedas una vez."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Conversión de moneda"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "commandDesc": {
+    "message": "Convertir el importe resaltado con tus monedas predeterminadas"
+  },
+  "convertFrom": {
+    "message": "Convertir de"
+  },
+  "convertTo": {
+    "message": "Convertir a"
+  },
+  "converting": {
+    "message": "Convirtiendo..."
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "copyDiagnostics": {
+    "message": "Copiar diagnóstico"
+  },
+  "copyFailed": {
+    "message": "No se pudo copiar"
+  },
+  "copyFailedResult": {
+    "message": "No se pudo copiar. El resultado es $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "No se pudo guardar"
+  },
+  "couldNotSaveDefault": {
+    "message": "No se pudo guardar tu par predeterminado."
+  },
+  "couldNotSaveRateServer": {
+    "message": "No se pudo guardar el servidor de tipos."
+  },
+  "currencyFromSelection": {
+    "message": "Moneda tomada de tu selección."
+  },
+  "customRateServer": {
+    "message": "Servidor de tipos personalizado (opcional)"
+  },
+  "defaultPair": {
+    "message": "Par predeterminado"
+  },
+  "defaultPairSaved": {
+    "message": "Par predeterminado guardado: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Predeterminado guardado"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnóstico copiado."
+  },
+  "enterAmount": {
+    "message": "Introduce un importe"
+  },
+  "fetchingRate": {
+    "message": "Obteniendo el tipo diario..."
+  },
+  "fromLabel": {
+    "message": "De"
+  },
+  "highlightFirst": {
+    "message": "Resalta primero un precio y pulsa de nuevo el atajo."
+  },
+  "lastSavedRate": {
+    "message": "último tipo guardado, no se pudo actualizar"
+  },
+  "lastSavedRateShort": {
+    "message": "último tipo guardado"
+  },
+  "loading": {
+    "message": "Cargando"
+  },
+  "makeDefault": {
+    "message": "Usar como predeterminado"
+  },
+  "menuConvert": {
+    "message": "Convertir $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Desde otra moneda → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Ajustes..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → otra moneda",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "No se encontró ningún número en la selección. Resalta solo el precio e inténtalo de nuevo."
+  },
+  "noRate": {
+    "message": "Sin tipo disponible"
+  },
+  "rateError": {
+    "message": "No se pudo obtener un tipo de cambio. Comprueba tu conexión e inténtalo de nuevo."
+  },
+  "rateServerSaved": {
+    "message": "Servidor de tipos guardado."
+  },
+  "reportProblem": {
+    "message": "Informar de un problema"
+  },
+  "saveRateServer": {
+    "message": "Guardar servidor de tipos"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "shortcutNotAssigned": {
+    "message": "aún sin asignar, define uno en chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Resalta un precio, haz clic derecho para convertirlo o pulsa $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Intercambiar"
+  },
+  "swapCurrencies": {
+    "message": "Intercambiar monedas"
+  },
+  "toLabel": {
+    "message": "A"
+  },
+  "usingDefaultRateSource": {
+    "message": "Usando la fuente de tipos predeterminada."
+  },
+  "localeTag": {
+    "message": "es"
+  }
+}

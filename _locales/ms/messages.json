@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Harga itu sudah dalam $CODE$. Tukar untuk melihat sebaliknya.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Jumlah"
+  },
+  "appDesc": {
+    "message": "Serlahkan sebarang harga, klik kanan dan lihat penukarannya dalam kad kecil. Tetapkan mata wang lalai sekali, ubah bila-bila masa."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Penukaran mata wang"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "commandDesc": {
+    "message": "Tukar jumlah yang diserlahkan dengan mata wang lalai anda"
+  },
+  "convertFrom": {
+    "message": "Tukar dari"
+  },
+  "convertTo": {
+    "message": "Tukar kepada"
+  },
+  "converting": {
+    "message": "Menukar..."
+  },
+  "copied": {
+    "message": "Disalin"
+  },
+  "copy": {
+    "message": "Salin"
+  },
+  "copyDiagnostics": {
+    "message": "Salin diagnostik"
+  },
+  "copyFailed": {
+    "message": "Gagal menyalin"
+  },
+  "copyFailedResult": {
+    "message": "Gagal menyalin. Hasilnya ialah $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Tidak dapat menyimpan"
+  },
+  "couldNotSaveDefault": {
+    "message": "Tidak dapat menyimpan pasangan lalai anda."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Tidak dapat menyimpan pelayan kadar."
+  },
+  "currencyFromSelection": {
+    "message": "Mata wang diambil daripada pilihan anda."
+  },
+  "customRateServer": {
+    "message": "Pelayan kadar tersuai (pilihan)"
+  },
+  "defaultPair": {
+    "message": "Pasangan lalai"
+  },
+  "defaultPairSaved": {
+    "message": "Pasangan lalai disimpan: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Lalai disimpan"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostik disalin."
+  },
+  "enterAmount": {
+    "message": "Masukkan jumlah"
+  },
+  "fetchingRate": {
+    "message": "Mengambil kadar harian..."
+  },
+  "fromLabel": {
+    "message": "Dari"
+  },
+  "highlightFirst": {
+    "message": "Serlahkan harga dahulu, kemudian tekan pintasan lagi."
+  },
+  "lastSavedRate": {
+    "message": "kadar tersimpan terakhir, tidak dapat disegarkan"
+  },
+  "lastSavedRateShort": {
+    "message": "kadar tersimpan terakhir"
+  },
+  "loading": {
+    "message": "Memuatkan"
+  },
+  "makeDefault": {
+    "message": "Jadikan lalai"
+  },
+  "menuConvert": {
+    "message": "Tukar $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Dari mata wang lain → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Tetapan..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → mata wang lain",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Tiada nombor dalam pilihan itu. Serlahkan harga sahaja dan cuba lagi."
+  },
+  "noRate": {
+    "message": "Kadar tidak tersedia"
+  },
+  "rateError": {
+    "message": "Tidak dapat mengambil kadar pertukaran. Semak sambungan anda dan cuba lagi."
+  },
+  "rateServerSaved": {
+    "message": "Pelayan kadar disimpan."
+  },
+  "reportProblem": {
+    "message": "Laporkan masalah"
+  },
+  "saveRateServer": {
+    "message": "Simpan pelayan kadar"
+  },
+  "settings": {
+    "message": "Tetapan"
+  },
+  "shortcutNotAssigned": {
+    "message": "belum ditetapkan, tetapkan di chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Serlahkan harga, klik kanan untuk menukar, atau tekan $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Tukar"
+  },
+  "swapCurrencies": {
+    "message": "Tukar mata wang"
+  },
+  "toLabel": {
+    "message": "Kepada"
+  },
+  "usingDefaultRateSource": {
+    "message": "Menggunakan sumber kadar lalai."
+  },
+  "localeTag": {
+    "message": "ms"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Harga itu sudah dalam $CODE$. Tukar untuk melihat sebaliknya.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Jumlah"
+  },
+  "appDesc": {
+    "message": "Sorot harga apa pun, klik kanan, dan lihat konversinya di kartu kecil. Atur mata uang default sekali, ubah kapan saja."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Konversi mata uang"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "commandDesc": {
+    "message": "Konversi jumlah yang disorot dengan mata uang default Anda"
+  },
+  "convertFrom": {
+    "message": "Konversi dari"
+  },
+  "convertTo": {
+    "message": "Konversi ke"
+  },
+  "converting": {
+    "message": "Mengonversi..."
+  },
+  "copied": {
+    "message": "Tersalin"
+  },
+  "copy": {
+    "message": "Salin"
+  },
+  "copyDiagnostics": {
+    "message": "Salin diagnostik"
+  },
+  "copyFailed": {
+    "message": "Gagal menyalin"
+  },
+  "copyFailedResult": {
+    "message": "Gagal menyalin. Hasilnya $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Tidak dapat menyimpan"
+  },
+  "couldNotSaveDefault": {
+    "message": "Tidak dapat menyimpan pasangan default Anda."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Tidak dapat menyimpan server kurs."
+  },
+  "currencyFromSelection": {
+    "message": "Mata uang diambil dari pilihan Anda."
+  },
+  "customRateServer": {
+    "message": "Server kurs khusus (opsional)"
+  },
+  "defaultPair": {
+    "message": "Pasangan default"
+  },
+  "defaultPairSaved": {
+    "message": "Pasangan default tersimpan: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Default tersimpan"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostik tersalin."
+  },
+  "enterAmount": {
+    "message": "Masukkan jumlah"
+  },
+  "fetchingRate": {
+    "message": "Mengambil kurs harian..."
+  },
+  "fromLabel": {
+    "message": "Dari"
+  },
+  "highlightFirst": {
+    "message": "Sorot harga dulu, lalu tekan pintasan lagi."
+  },
+  "lastSavedRate": {
+    "message": "kurs tersimpan terakhir, tidak dapat diperbarui"
+  },
+  "lastSavedRateShort": {
+    "message": "kurs tersimpan terakhir"
+  },
+  "loading": {
+    "message": "Memuat"
+  },
+  "makeDefault": {
+    "message": "Jadikan default"
+  },
+  "menuConvert": {
+    "message": "Konversi $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Dari mata uang lain → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Setelan..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → mata uang lain",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Tidak ada angka dalam pilihan itu. Sorot harganya saja dan coba lagi."
+  },
+  "noRate": {
+    "message": "Kurs tidak tersedia"
+  },
+  "rateError": {
+    "message": "Tidak dapat mengambil kurs. Periksa koneksi Anda dan coba lagi."
+  },
+  "rateServerSaved": {
+    "message": "Server kurs tersimpan."
+  },
+  "reportProblem": {
+    "message": "Laporkan masalah"
+  },
+  "saveRateServer": {
+    "message": "Simpan server kurs"
+  },
+  "settings": {
+    "message": "Setelan"
+  },
+  "shortcutNotAssigned": {
+    "message": "belum ditetapkan, atur di chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Sorot harga, klik kanan untuk mengonversi, atau tekan $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Tukar"
+  },
+  "swapCurrencies": {
+    "message": "Tukar mata uang"
+  },
+  "toLabel": {
+    "message": "Ke"
+  },
+  "usingDefaultRateSource": {
+    "message": "Menggunakan sumber kurs default."
+  },
+  "localeTag": {
+    "message": "id"
+  }
+}

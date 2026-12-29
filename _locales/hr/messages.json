@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ta je cijena već u $CODE$. Zamijenite da je vidite obrnuto.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Iznos"
+  },
+  "appDesc": {
+    "message": "Označite cijenu, kliknite desnom tipkom i vidite pretvorbu. Zadane valute postavite jednom."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Pretvaranje valute"
+  },
+  "close": {
+    "message": "Zatvori"
+  },
+  "commandDesc": {
+    "message": "Pretvori označeni iznos s vašim zadanim valutama"
+  },
+  "convertFrom": {
+    "message": "Pretvori iz"
+  },
+  "convertTo": {
+    "message": "Pretvori u"
+  },
+  "converting": {
+    "message": "Pretvaram..."
+  },
+  "copied": {
+    "message": "Kopirano"
+  },
+  "copy": {
+    "message": "Kopiraj"
+  },
+  "copyDiagnostics": {
+    "message": "Kopiraj dijagnostiku"
+  },
+  "copyFailed": {
+    "message": "Kopiranje nije uspjelo"
+  },
+  "copyFailedResult": {
+    "message": "Kopiranje nije uspjelo. Rezultat je $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Nije moguće spremiti"
+  },
+  "couldNotSaveDefault": {
+    "message": "Zadani par nije moguće spremiti."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Poslužitelj tečajeva nije moguće spremiti."
+  },
+  "currencyFromSelection": {
+    "message": "Valuta je preuzeta iz vašeg odabira."
+  },
+  "customRateServer": {
+    "message": "Prilagođeni poslužitelj tečajeva (neobavezno)"
+  },
+  "defaultPair": {
+    "message": "Zadani par"
+  },
+  "defaultPairSaved": {
+    "message": "Zadani par spremljen: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Zadano spremljeno"
+  },
+  "diagnosticsCopied": {
+    "message": "Dijagnostika kopirana."
+  },
+  "enterAmount": {
+    "message": "Unesite iznos"
+  },
+  "fetchingRate": {
+    "message": "Dohvaćam dnevni tečaj..."
+  },
+  "fromLabel": {
+    "message": "Iz"
+  },
+  "highlightFirst": {
+    "message": "Prvo označite cijenu, zatim ponovno pritisnite prečac."
+  },
+  "lastSavedRate": {
+    "message": "zadnji spremljeni tečaj, osvježavanje nije uspjelo"
+  },
+  "lastSavedRateShort": {
+    "message": "zadnji spremljeni tečaj"
+  },
+  "loading": {
+    "message": "Učitavanje"
+  },
+  "makeDefault": {
+    "message": "Postavi kao zadano"
+  },
+  "menuConvert": {
+    "message": "Pretvori $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Iz druge valute → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Postavke..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → druga valuta",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "U odabiru nema broja. Označite samo cijenu i pokušajte ponovno."
+  },
+  "noRate": {
+    "message": "Tečaj nije dostupan"
+  },
+  "rateError": {
+    "message": "Tečaj nije moguće dohvatiti. Provjerite vezu i pokušajte ponovno."
+  },
+  "rateServerSaved": {
+    "message": "Poslužitelj tečajeva spremljen."
+  },
+  "reportProblem": {
+    "message": "Prijavi problem"
+  },
+  "saveRateServer": {
+    "message": "Spremi poslužitelj tečajeva"
+  },
+  "settings": {
+    "message": "Postavke"
+  },
+  "shortcutNotAssigned": {
+    "message": "još nije dodijeljen, postavite ga na chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Označite cijenu, kliknite desnom tipkom za pretvaranje ili pritisnite $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Zamijeni"
+  },
+  "swapCurrencies": {
+    "message": "Zamijeni valute"
+  },
+  "toLabel": {
+    "message": "U"
+  },
+  "usingDefaultRateSource": {
+    "message": "Koristi se zadani izvor tečajeva."
+  },
+  "localeTag": {
+    "message": "hr"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "ती किंमत आधीच $CODE$ मध्ये आहे. उलट पाहण्यासाठी अदलाबदल करा.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "रक्कम"
+  },
+  "appDesc": {
+    "message": "कोणतीही किंमत निवडा, उजवे क्लिक करा आणि छोट्या कार्डमध्ये रूपांतर पहा. तुमची चलने एकदा सेट करा, कधीही बदला."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "चलन रूपांतरण"
+  },
+  "close": {
+    "message": "बंद करा"
+  },
+  "commandDesc": {
+    "message": "तुमच्या डीफॉल्ट चलनांनी निवडलेली रक्कम रूपांतरित करा"
+  },
+  "convertFrom": {
+    "message": "यातून रूपांतर करा"
+  },
+  "convertTo": {
+    "message": "यामध्ये रूपांतर करा"
+  },
+  "converting": {
+    "message": "रूपांतर होत आहे..."
+  },
+  "copied": {
+    "message": "कॉपी झाले"
+  },
+  "copy": {
+    "message": "कॉपी करा"
+  },
+  "copyDiagnostics": {
+    "message": "निदान माहिती कॉपी करा"
+  },
+  "copyFailed": {
+    "message": "कॉपी अयशस्वी"
+  },
+  "copyFailedResult": {
+    "message": "कॉपी अयशस्वी. निकाल $RESULT$ आहे.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "जतन करता आले नाही"
+  },
+  "couldNotSaveDefault": {
+    "message": "तुमची डीफॉल्ट जोडी जतन करता आली नाही."
+  },
+  "couldNotSaveRateServer": {
+    "message": "दर सर्व्हर जतन करता आला नाही."
+  },
+  "currencyFromSelection": {
+    "message": "चलन तुमच्या निवडीतून घेतले."
+  },
+  "customRateServer": {
+    "message": "सानुकूल दर सर्व्हर (पर्यायी)"
+  },
+  "defaultPair": {
+    "message": "डीफॉल्ट जोडी"
+  },
+  "defaultPairSaved": {
+    "message": "डीफॉल्ट जोडी जतन झाली: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "डीफॉल्ट जतन झाले"
+  },
+  "diagnosticsCopied": {
+    "message": "निदान माहिती कॉपी झाली."
+  },
+  "enterAmount": {
+    "message": "रक्कम टाका"
+  },
+  "fetchingRate": {
+    "message": "दैनिक दर आणत आहे..."
+  },
+  "fromLabel": {
+    "message": "पासून"
+  },
+  "highlightFirst": {
+    "message": "आधी किंमत निवडा, मग शॉर्टकट पुन्हा दाबा."
+  },
+  "lastSavedRate": {
+    "message": "शेवटचा जतन दर, अद्यतन करता आले नाही"
+  },
+  "lastSavedRateShort": {
+    "message": "शेवटचा जतन दर"
+  },
+  "loading": {
+    "message": "लोड होत आहे"
+  },
+  "makeDefault": {
+    "message": "डीफॉल्ट करा"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ रूपांतर करा",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "दुसऱ्या चलनातून → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "सेटिंग्ज..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → दुसरे चलन",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "त्या निवडीत संख्या सापडली नाही. फक्त किंमत निवडून पुन्हा प्रयत्न करा."
+  },
+  "noRate": {
+    "message": "दर उपलब्ध नाही"
+  },
+  "rateError": {
+    "message": "विनिमय दर आणता आला नाही. कनेक्शन तपासून पुन्हा प्रयत्न करा."
+  },
+  "rateServerSaved": {
+    "message": "दर सर्व्हर जतन झाला."
+  },
+  "reportProblem": {
+    "message": "समस्या कळवा"
+  },
+  "saveRateServer": {
+    "message": "दर सर्व्हर जतन करा"
+  },
+  "settings": {
+    "message": "सेटिंग्ज"
+  },
+  "shortcutNotAssigned": {
+    "message": "अद्याप नियुक्त नाही, chrome://extensions/shortcuts येथे सेट करा"
+  },
+  "shortcutNote": {
+    "message": "किंमत निवडा, रूपांतरासाठी उजवे क्लिक करा किंवा $SHORTCUT$ दाबा.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "अदलाबदल"
+  },
+  "swapCurrencies": {
+    "message": "चलने अदलाबदल करा"
+  },
+  "toLabel": {
+    "message": "पर्यंत"
+  },
+  "usingDefaultRateSource": {
+    "message": "डीफॉल्ट दर स्रोत वापरत आहे."
+  },
+  "localeTag": {
+    "message": "mr"
+  }
+}

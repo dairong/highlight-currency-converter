@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Ta cena jest już w walucie $CODE$. Zamień kierunek, aby zobaczyć ją odwrotnie.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Kwota"
+  },
+  "appDesc": {
+    "message": "Zaznacz cenę, kliknij prawym przyciskiem i zobacz przeliczenie na karcie. Ustaw waluty domyślne raz, zmieniaj w każdej chwili."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Przeliczanie walut"
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "commandDesc": {
+    "message": "Przelicz zaznaczoną kwotę przy użyciu walut domyślnych"
+  },
+  "convertFrom": {
+    "message": "Przelicz z"
+  },
+  "convertTo": {
+    "message": "Przelicz na"
+  },
+  "converting": {
+    "message": "Przeliczanie..."
+  },
+  "copied": {
+    "message": "Skopiowano"
+  },
+  "copy": {
+    "message": "Kopiuj"
+  },
+  "copyDiagnostics": {
+    "message": "Kopiuj diagnostykę"
+  },
+  "copyFailed": {
+    "message": "Kopiowanie nie powiodło się"
+  },
+  "copyFailedResult": {
+    "message": "Kopiowanie nie powiodło się. Wynik to $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Nie udało się zapisać"
+  },
+  "couldNotSaveDefault": {
+    "message": "Nie udało się zapisać pary domyślnej."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Nie udało się zapisać serwera kursów."
+  },
+  "currencyFromSelection": {
+    "message": "Waluta pobrana z zaznaczenia."
+  },
+  "customRateServer": {
+    "message": "Własny serwer kursów (opcjonalnie)"
+  },
+  "defaultPair": {
+    "message": "Para domyślna"
+  },
+  "defaultPairSaved": {
+    "message": "Zapisano parę domyślną: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Zapisano ustawienie domyślne"
+  },
+  "diagnosticsCopied": {
+    "message": "Skopiowano diagnostykę."
+  },
+  "enterAmount": {
+    "message": "Wpisz kwotę"
+  },
+  "fetchingRate": {
+    "message": "Pobieranie kursu dziennego..."
+  },
+  "fromLabel": {
+    "message": "Z"
+  },
+  "highlightFirst": {
+    "message": "Najpierw zaznacz cenę, a potem ponownie naciśnij skrót."
+  },
+  "lastSavedRate": {
+    "message": "ostatni zapisany kurs, nie udało się odświeżyć"
+  },
+  "lastSavedRateShort": {
+    "message": "ostatni zapisany kurs"
+  },
+  "loading": {
+    "message": "Ładowanie"
+  },
+  "makeDefault": {
+    "message": "Ustaw jako domyślne"
+  },
+  "menuConvert": {
+    "message": "Przelicz $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Z innej waluty → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Ustawienia..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → na inną walutę",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "W zaznaczeniu nie znaleziono liczby. Zaznacz tylko cenę i spróbuj ponownie."
+  },
+  "noRate": {
+    "message": "Brak dostępnego kursu"
+  },
+  "rateError": {
+    "message": "Nie udało się pobrać kursu walut. Sprawdź połączenie i spróbuj ponownie."
+  },
+  "rateServerSaved": {
+    "message": "Zapisano serwer kursów."
+  },
+  "reportProblem": {
+    "message": "Zgłoś problem"
+  },
+  "saveRateServer": {
+    "message": "Zapisz serwer kursów"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "shortcutNotAssigned": {
+    "message": "nie przypisano jeszcze, wybierz go na stronie chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Zaznacz cenę, kliknij prawym przyciskiem, aby ją przeliczyć, lub naciśnij $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Zamień kierunek"
+  },
+  "swapCurrencies": {
+    "message": "Zamień waluty"
+  },
+  "toLabel": {
+    "message": "Na"
+  },
+  "usingDefaultRateSource": {
+    "message": "Używane jest domyślne źródło kursów."
+  },
+  "localeTag": {
+    "message": "pl"
+  }
+}

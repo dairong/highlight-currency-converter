@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "આ કિંમત પહેલેથી $CODE$ માં છે. ઊલટી જોવા બદલો.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "રકમ"
+  },
+  "appDesc": {
+    "message": "કોઈ પણ કિંમત પસંદ કરો, જમણું ક્લિક કરો અને નાના કાર્ડમાં બદલાયેલી જુઓ. ડિફોલ્ટ ચલણો એક વાર નક્કી કરો, ગમે ત્યારે બદલો."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "ચલણ રૂપાંતર"
+  },
+  "close": {
+    "message": "બંધ કરો"
+  },
+  "commandDesc": {
+    "message": "પસંદ કરેલી રકમ તમારા ડિફોલ્ટ ચલણોથી બદલો"
+  },
+  "convertFrom": {
+    "message": "આમાંથી બદલો"
+  },
+  "convertTo": {
+    "message": "આમાં બદલો"
+  },
+  "converting": {
+    "message": "બદલાઈ રહ્યું છે..."
+  },
+  "copied": {
+    "message": "કૉપિ થયું"
+  },
+  "copy": {
+    "message": "કૉપિ કરો"
+  },
+  "copyDiagnostics": {
+    "message": "ડાયગ્નોસ્ટિક્સ કૉપિ કરો"
+  },
+  "copyFailed": {
+    "message": "કૉપિ નિષ્ફળ"
+  },
+  "copyFailedResult": {
+    "message": "કૉપિ નિષ્ફળ. પરિણામ $RESULT$ છે.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "સાચવી શકાયું નહીં"
+  },
+  "couldNotSaveDefault": {
+    "message": "તમારી ડિફોલ્ટ જોડી સાચવી શકાઈ નહીં."
+  },
+  "couldNotSaveRateServer": {
+    "message": "દર સર્વર સાચવી શકાયો નહીં."
+  },
+  "currencyFromSelection": {
+    "message": "ચલણ તમારી પસંદગીમાંથી લેવાયું."
+  },
+  "customRateServer": {
+    "message": "કસ્ટમ દર સર્વર (વૈકલ્પિક)"
+  },
+  "defaultPair": {
+    "message": "ડિફોલ્ટ જોડી"
+  },
+  "defaultPairSaved": {
+    "message": "ડિફોલ્ટ જોડી સાચવાઈ: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "ડિફોલ્ટ સાચવાયું"
+  },
+  "diagnosticsCopied": {
+    "message": "ડાયગ્નોસ્ટિક્સ કૉપિ થયા."
+  },
+  "enterAmount": {
+    "message": "રકમ નાખો"
+  },
+  "fetchingRate": {
+    "message": "રોજનો દર લાવી રહ્યું છે..."
+  },
+  "fromLabel": {
+    "message": "થી"
+  },
+  "highlightFirst": {
+    "message": "પહેલા કિંમત પસંદ કરો, પછી શૉર્ટકટ ફરી દબાવો."
+  },
+  "lastSavedRate": {
+    "message": "છેલ્લો સાચવેલો દર, તાજો કરી શકાયો નહીં"
+  },
+  "lastSavedRateShort": {
+    "message": "છેલ્લો સાચવેલો દર"
+  },
+  "loading": {
+    "message": "લોડ થઈ રહ્યું છે"
+  },
+  "makeDefault": {
+    "message": "ડિફોલ્ટ બનાવો"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ બદલો",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "બીજા ચલણથી → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "સેટિંગ્સ..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → બીજું ચલણ",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "એ પસંદગીમાં કોઈ સંખ્યા મળી નહીં. ફક્ત કિંમત પસંદ કરી ફરી પ્રયાસ કરો."
+  },
+  "noRate": {
+    "message": "કોઈ દર ઉપલબ્ધ નથી"
+  },
+  "rateError": {
+    "message": "વિનિમય દર મળી શક્યો નહીં. જોડાણ તપાસી ફરી પ્રયાસ કરો."
+  },
+  "rateServerSaved": {
+    "message": "દર સર્વર સાચવાયો."
+  },
+  "reportProblem": {
+    "message": "સમસ્યા જણાવો"
+  },
+  "saveRateServer": {
+    "message": "દર સર્વર સાચવો"
+  },
+  "settings": {
+    "message": "સેટિંગ્સ"
+  },
+  "shortcutNotAssigned": {
+    "message": "હજુ નક્કી નથી, chrome://extensions/shortcuts પર એક નક્કી કરો"
+  },
+  "shortcutNote": {
+    "message": "કિંમત પસંદ કરો, બદલવા જમણું ક્લિક કરો, અથવા $SHORTCUT$ દબાવો.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "બદલો"
+  },
+  "swapCurrencies": {
+    "message": "ચલણો બદલો"
+  },
+  "toLabel": {
+    "message": "સુધી"
+  },
+  "usingDefaultRateSource": {
+    "message": "ડિફોલ્ટ દર સ્રોત વપરાઈ રહ્યો છે."
+  },
+  "localeTag": {
+    "message": "gu"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "ఆ ధర ఇప్పటికే $CODE$ లో ఉంది. మరో వైపు చూడటానికి మార్చండి.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "మొత్తం"
+  },
+  "appDesc": {
+    "message": "ఏ ధరనైనా ఎంచుకుని, కుడి క్లిక్ చేసి, చిన్న కార్డులో మార్పిడిని చూడండి. మీ కరెన్సీలను ఒకసారి సెట్ చేసి, ఎప్పుడైనా మార్చండి."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "కరెన్సీ మార్పిడి"
+  },
+  "close": {
+    "message": "మూసివేయి"
+  },
+  "commandDesc": {
+    "message": "మీ డిఫాల్ట్ కరెన్సీలతో ఎంచుకున్న మొత్తాన్ని మార్చండి"
+  },
+  "convertFrom": {
+    "message": "దీని నుండి మార్చు"
+  },
+  "convertTo": {
+    "message": "దీనికి మార్చు"
+  },
+  "converting": {
+    "message": "మారుస్తోంది..."
+  },
+  "copied": {
+    "message": "కాపీ అయింది"
+  },
+  "copy": {
+    "message": "కాపీ చేయి"
+  },
+  "copyDiagnostics": {
+    "message": "నిర్ధారణ సమాచారాన్ని కాపీ చేయి"
+  },
+  "copyFailed": {
+    "message": "కాపీ విఫలమైంది"
+  },
+  "copyFailedResult": {
+    "message": "కాపీ విఫలమైంది. ఫలితం $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "సేవ్ చేయలేకపోయింది"
+  },
+  "couldNotSaveDefault": {
+    "message": "మీ డిఫాల్ట్ జతను సేవ్ చేయలేకపోయింది."
+  },
+  "couldNotSaveRateServer": {
+    "message": "రేటు సర్వర్‌ను సేవ్ చేయలేకపోయింది."
+  },
+  "currencyFromSelection": {
+    "message": "కరెన్సీ మీ ఎంపిక నుండి తీసుకున్నారు."
+  },
+  "customRateServer": {
+    "message": "అనుకూల రేటు సర్వర్ (ఐచ్ఛికం)"
+  },
+  "defaultPair": {
+    "message": "డిఫాల్ట్ జత"
+  },
+  "defaultPairSaved": {
+    "message": "డిఫాల్ట్ జత సేవ్ అయింది: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "డిఫాల్ట్ సేవ్ అయింది"
+  },
+  "diagnosticsCopied": {
+    "message": "నిర్ధారణ సమాచారం కాపీ అయింది."
+  },
+  "enterAmount": {
+    "message": "మొత్తాన్ని నమోదు చేయండి"
+  },
+  "fetchingRate": {
+    "message": "రోజువారీ రేటు తెస్తోంది..."
+  },
+  "fromLabel": {
+    "message": "నుండి"
+  },
+  "highlightFirst": {
+    "message": "ముందు ధరను ఎంచుకుని, షార్ట్‌కట్ మళ్లీ నొక్కండి."
+  },
+  "lastSavedRate": {
+    "message": "చివరిగా సేవ్ చేసిన రేటు, రిఫ్రెష్ చేయలేకపోయింది"
+  },
+  "lastSavedRateShort": {
+    "message": "చివరిగా సేవ్ చేసిన రేటు"
+  },
+  "loading": {
+    "message": "లోడ్ అవుతోంది"
+  },
+  "makeDefault": {
+    "message": "డిఫాల్ట్ చేయి"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ మార్చు",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "మరో కరెన్సీ నుండి → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "సెట్టింగ్‌లు..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → మరో కరెన్సీ",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "ఆ ఎంపికలో సంఖ్య లేదు. ధరను మాత్రమే ఎంచుకుని మళ్లీ ప్రయత్నించండి."
+  },
+  "noRate": {
+    "message": "రేటు అందుబాటులో లేదు"
+  },
+  "rateError": {
+    "message": "మారకపు రేటు తెచ్చుకోలేకపోయింది. కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి."
+  },
+  "rateServerSaved": {
+    "message": "రేటు సర్వర్ సేవ్ అయింది."
+  },
+  "reportProblem": {
+    "message": "సమస్యను నివేదించు"
+  },
+  "saveRateServer": {
+    "message": "రేటు సర్వర్‌ను సేవ్ చేయి"
+  },
+  "settings": {
+    "message": "సెట్టింగ్‌లు"
+  },
+  "shortcutNotAssigned": {
+    "message": "ఇంకా కేటాయించలేదు, chrome://extensions/shortcuts వద్ద సెట్ చేయండి"
+  },
+  "shortcutNote": {
+    "message": "ధరను ఎంచుకుని, మార్చడానికి కుడి క్లిక్ చేయండి లేదా $SHORTCUT$ నొక్కండి.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "మార్చు"
+  },
+  "swapCurrencies": {
+    "message": "కరెన్సీలను మార్చు"
+  },
+  "toLabel": {
+    "message": "కు"
+  },
+  "usingDefaultRateSource": {
+    "message": "డిఫాల్ట్ రేటు మూలాన్ని ఉపయోగిస్తోంది."
+  },
+  "localeTag": {
+    "message": "te"
+  }
+}

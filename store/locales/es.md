@@ -1,0 +1,28 @@
+# es
+
+Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+
+## Summary
+
+Resalta un precio, haz clic derecho y ve la conversión en una tarjeta pequeña. Define tus monedas una vez.
+
+## Description
+
+¿Reservas un hotel en dólares canadienses, un billete de tren en euros o un vuelo en yenes? Resalta el precio, haz clic derecho y velo en tu propia moneda en una tarjeta pequeña junto a tu selección.
+
+Sin recargar la página. Sin cambiar la moneda del sitio y perder tu sitio en el proceso de reserva. Sin abrir una pestaña de conversor y volver a teclear el número.
+
+Cómo funciona:
+
+- Resalta cualquier precio y haz clic derecho. La primera opción del menú convierte con tus monedas predeterminadas, por ejemplo CAD a USD, en un clic.
+- Los submenús ofrecen otras monedas en ambas direcciones, y la tarjeta tiene desplegables con la lista completa, así que cambiar de moneda nunca exige un segundo clic derecho.
+- Define una vez tus monedas predeterminadas de origen y destino, en la ventana de la barra de herramientas o desde la tarjeta. Controlan el menú y el atajo de teclado Ctrl+Shift+Y.
+- Si el precio indica su moneda, como C$450 o €525, se usa automáticamente. Un $450 sin más usa tu moneda predeterminada, porque en un sitio canadiense significa dólares canadienses.
+- Resalta un bloque de precio completo, como «$120 por noche, $840 en total», y se convierte cada cifra.
+- Copia el resultado o intercambia el par sin salir de la página.
+
+Los tipos son tipos de referencia diarios de bancos centrales a través de Frankfurter (frankfurter.dev), mostrados con su fecha en cada tarjeta. Son ideales para comparar precios mientras reservas. El tipo de tu emisor de tarjeta diferirá un poco.
+
+Privacidad ante todo: el importe que resaltas se convierte en tu propio ordenador y nunca se envía a ningún sitio. No hay cuenta, ni analítica, ni recogida de datos. La extensión no pide acceso permanente a los sitios; solo puede dibujar su tarjeta en una página cuando la invocas allí.
+
+Gratis y de código abierto con licencia MIT. El código fuente completo está en GitHub en https://github.com/dairong/highlight-currency-converter, donde puedes leer exactamente qué hace la extensión, informar de un problema o sugerir una mejora.

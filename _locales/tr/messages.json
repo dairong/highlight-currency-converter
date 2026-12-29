@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Bu fiyat zaten $CODE$ cinsinden. Tersini görmek için değiştirin.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Tutar"
+  },
+  "appDesc": {
+    "message": "Bir fiyatı vurgulayın, sağ tıklayın ve dönüştürülmüş halini görün. Varsayılan para birimlerini bir kez ayarlayın."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Para birimi dönüştürme"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "commandDesc": {
+    "message": "Vurgulanan tutarı varsayılan para birimlerinizle dönüştürün"
+  },
+  "convertFrom": {
+    "message": "Şundan dönüştür"
+  },
+  "convertTo": {
+    "message": "Şuna dönüştür"
+  },
+  "converting": {
+    "message": "Dönüştürülüyor..."
+  },
+  "copied": {
+    "message": "Kopyalandı"
+  },
+  "copy": {
+    "message": "Kopyala"
+  },
+  "copyDiagnostics": {
+    "message": "Tanılama bilgilerini kopyala"
+  },
+  "copyFailed": {
+    "message": "Kopyalama başarısız"
+  },
+  "copyFailedResult": {
+    "message": "Kopyalama başarısız. Sonuç $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Kaydedilemedi"
+  },
+  "couldNotSaveDefault": {
+    "message": "Varsayılan çift kaydedilemedi."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Kur sunucusu kaydedilemedi."
+  },
+  "currencyFromSelection": {
+    "message": "Para birimi seçiminizden alındı."
+  },
+  "customRateServer": {
+    "message": "Özel kur sunucusu (isteğe bağlı)"
+  },
+  "defaultPair": {
+    "message": "Varsayılan çift"
+  },
+  "defaultPairSaved": {
+    "message": "Varsayılan çift kaydedildi: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Varsayılan kaydedildi"
+  },
+  "diagnosticsCopied": {
+    "message": "Tanılama bilgileri kopyalandı."
+  },
+  "enterAmount": {
+    "message": "Bir tutar girin"
+  },
+  "fetchingRate": {
+    "message": "Günlük kur alınıyor..."
+  },
+  "fromLabel": {
+    "message": "Kaynak"
+  },
+  "highlightFirst": {
+    "message": "Önce bir fiyatı vurgulayın, ardından kısayola tekrar basın."
+  },
+  "lastSavedRate": {
+    "message": "son kaydedilen kur, yenilenemedi"
+  },
+  "lastSavedRateShort": {
+    "message": "son kaydedilen kur"
+  },
+  "loading": {
+    "message": "Yükleniyor"
+  },
+  "makeDefault": {
+    "message": "Varsayılan yap"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ dönüştür",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Başka bir para biriminden → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Ayarlar..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → başka bir para birimi",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Seçimde sayı bulunamadı. Yalnızca fiyatı vurgulayıp tekrar deneyin."
+  },
+  "noRate": {
+    "message": "Kullanılabilir kur yok"
+  },
+  "rateError": {
+    "message": "Döviz kuru alınamadı. Bağlantınızı kontrol edip tekrar deneyin."
+  },
+  "rateServerSaved": {
+    "message": "Kur sunucusu kaydedildi."
+  },
+  "reportProblem": {
+    "message": "Sorun bildir"
+  },
+  "saveRateServer": {
+    "message": "Kur sunucusunu kaydet"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "shortcutNotAssigned": {
+    "message": "henüz atanmadı, chrome://extensions/shortcuts adresinden bir tane ayarlayın"
+  },
+  "shortcutNote": {
+    "message": "Bir fiyatı vurgulayın, dönüştürmek için sağ tıklayın veya $SHORTCUT$ tuşlarına basın.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Değiştir"
+  },
+  "swapCurrencies": {
+    "message": "Para birimlerini değiştir"
+  },
+  "toLabel": {
+    "message": "Hedef"
+  },
+  "usingDefaultRateSource": {
+    "message": "Varsayılan kur kaynağı kullanılıyor."
+  },
+  "localeTag": {
+    "message": "tr"
+  }
+}

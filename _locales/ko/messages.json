@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "그 가격은 이미 $CODE$입니다. 반대 방향으로 보려면 바꾸세요.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "금액"
+  },
+  "appDesc": {
+    "message": "가격을 강조 표시하고 마우스 오른쪽 버튼을 클릭하면 작은 카드에 변환 결과가 표시됩니다. 기본 통화를 한 번 설정하고 언제든 바꾸세요."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "통화 변환"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "commandDesc": {
+    "message": "기본 통화로 강조 표시한 금액 변환"
+  },
+  "convertFrom": {
+    "message": "변환 전"
+  },
+  "convertTo": {
+    "message": "변환 후"
+  },
+  "converting": {
+    "message": "변환 중..."
+  },
+  "copied": {
+    "message": "복사됨"
+  },
+  "copy": {
+    "message": "복사"
+  },
+  "copyDiagnostics": {
+    "message": "진단 정보 복사"
+  },
+  "copyFailed": {
+    "message": "복사 실패"
+  },
+  "copyFailedResult": {
+    "message": "복사 실패. 결과는 $RESULT$입니다.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "저장할 수 없음"
+  },
+  "couldNotSaveDefault": {
+    "message": "기본 쌍을 저장할 수 없습니다."
+  },
+  "couldNotSaveRateServer": {
+    "message": "환율 서버를 저장할 수 없습니다."
+  },
+  "currencyFromSelection": {
+    "message": "통화는 선택 영역에서 가져왔습니다."
+  },
+  "customRateServer": {
+    "message": "사용자 지정 환율 서버(선택 사항)"
+  },
+  "defaultPair": {
+    "message": "기본 쌍"
+  },
+  "defaultPairSaved": {
+    "message": "기본 쌍 저장됨: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "기본값 저장됨"
+  },
+  "diagnosticsCopied": {
+    "message": "진단 정보가 복사되었습니다."
+  },
+  "enterAmount": {
+    "message": "금액 입력"
+  },
+  "fetchingRate": {
+    "message": "일일 환율 가져오는 중..."
+  },
+  "fromLabel": {
+    "message": "변환 전"
+  },
+  "highlightFirst": {
+    "message": "먼저 가격을 강조 표시한 다음 단축키를 다시 누르세요."
+  },
+  "lastSavedRate": {
+    "message": "마지막으로 저장한 환율, 새로 고칠 수 없음"
+  },
+  "lastSavedRateShort": {
+    "message": "마지막으로 저장한 환율"
+  },
+  "loading": {
+    "message": "로딩 중"
+  },
+  "makeDefault": {
+    "message": "기본값으로 설정"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ 변환",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "다른 통화에서 → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "설정..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → 다른 통화",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "선택 영역에서 숫자를 찾을 수 없습니다. 가격만 강조 표시하고 다시 시도하세요."
+  },
+  "noRate": {
+    "message": "환율 없음"
+  },
+  "rateError": {
+    "message": "환율을 가져올 수 없습니다. 연결을 확인하고 다시 시도하세요."
+  },
+  "rateServerSaved": {
+    "message": "환율 서버가 저장되었습니다."
+  },
+  "reportProblem": {
+    "message": "문제 신고"
+  },
+  "saveRateServer": {
+    "message": "환율 서버 저장"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "shortcutNotAssigned": {
+    "message": "아직 할당되지 않음, chrome://extensions/shortcuts에서 설정하세요"
+  },
+  "shortcutNote": {
+    "message": "가격을 강조 표시하고 마우스 오른쪽 버튼을 클릭해 변환하거나 $SHORTCUT$를 누르세요.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "바꾸기"
+  },
+  "swapCurrencies": {
+    "message": "통화 바꾸기"
+  },
+  "toLabel": {
+    "message": "변환 후"
+  },
+  "usingDefaultRateSource": {
+    "message": "기본 환율 출처를 사용 중입니다."
+  },
+  "localeTag": {
+    "message": "ko"
+  }
+}

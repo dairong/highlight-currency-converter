@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "該價格已經是 $CODE$。交換可查看反向換算。",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "金額"
+  },
+  "appDesc": {
+    "message": "反白任意價格，按右鍵，即可在小卡片中查看換算結果。預設貨幣只需設定一次，隨時可更改。"
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "貨幣換算"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "commandDesc": {
+    "message": "使用預設貨幣換算反白的金額"
+  },
+  "convertFrom": {
+    "message": "換算自"
+  },
+  "convertTo": {
+    "message": "換算為"
+  },
+  "converting": {
+    "message": "正在換算..."
+  },
+  "copied": {
+    "message": "已複製"
+  },
+  "copy": {
+    "message": "複製"
+  },
+  "copyDiagnostics": {
+    "message": "複製診斷資訊"
+  },
+  "copyFailed": {
+    "message": "複製失敗"
+  },
+  "copyFailedResult": {
+    "message": "複製失敗。結果是 $RESULT$。",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "無法儲存"
+  },
+  "couldNotSaveDefault": {
+    "message": "無法儲存您的預設貨幣對。"
+  },
+  "couldNotSaveRateServer": {
+    "message": "無法儲存匯率伺服器。"
+  },
+  "currencyFromSelection": {
+    "message": "貨幣取自您的選擇。"
+  },
+  "customRateServer": {
+    "message": "自訂匯率伺服器（選填）"
+  },
+  "defaultPair": {
+    "message": "預設貨幣對"
+  },
+  "defaultPairSaved": {
+    "message": "預設貨幣對已儲存：$FROM$ → $TO$。",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "預設已儲存"
+  },
+  "diagnosticsCopied": {
+    "message": "診斷資訊已複製。"
+  },
+  "enterAmount": {
+    "message": "輸入金額"
+  },
+  "fetchingRate": {
+    "message": "正在取得每日匯率..."
+  },
+  "fromLabel": {
+    "message": "自"
+  },
+  "highlightFirst": {
+    "message": "請先反白價格，然後再次按下快速鍵。"
+  },
+  "lastSavedRate": {
+    "message": "上次儲存的匯率，無法重新整理"
+  },
+  "lastSavedRateShort": {
+    "message": "上次儲存的匯率"
+  },
+  "loading": {
+    "message": "載入中"
+  },
+  "makeDefault": {
+    "message": "設為預設"
+  },
+  "menuConvert": {
+    "message": "換算 $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "從其他貨幣 → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "設定..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → 其他貨幣",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "所選內容中沒有數字。請只反白價格後再試一次。"
+  },
+  "noRate": {
+    "message": "無可用匯率"
+  },
+  "rateError": {
+    "message": "無法取得匯率。請檢查連線後再試一次。"
+  },
+  "rateServerSaved": {
+    "message": "匯率伺服器已儲存。"
+  },
+  "reportProblem": {
+    "message": "回報問題"
+  },
+  "saveRateServer": {
+    "message": "儲存匯率伺服器"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "shortcutNotAssigned": {
+    "message": "尚未指派，請在 chrome://extensions/shortcuts 設定"
+  },
+  "shortcutNote": {
+    "message": "反白價格，按右鍵換算，或按 $SHORTCUT$。",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "交換"
+  },
+  "swapCurrencies": {
+    "message": "交換貨幣"
+  },
+  "toLabel": {
+    "message": "至"
+  },
+  "usingDefaultRateSource": {
+    "message": "正在使用預設匯率來源。"
+  },
+  "localeTag": {
+    "message": "zh-TW"
+  }
+}

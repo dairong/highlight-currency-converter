@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Aquest preu ja és en $CODE$. Intercanvia per veure'l al revés.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Import"
+  },
+  "appDesc": {
+    "message": "Ressalta un preu, fes clic dret i veu la conversió en una targeta petita. Defineix les monedes per defecte una vegada."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Conversió de moneda"
+  },
+  "close": {
+    "message": "Tanca"
+  },
+  "commandDesc": {
+    "message": "Converteix l'import ressaltat amb les teves monedes per defecte"
+  },
+  "convertFrom": {
+    "message": "Converteix de"
+  },
+  "convertTo": {
+    "message": "Converteix a"
+  },
+  "converting": {
+    "message": "Convertint..."
+  },
+  "copied": {
+    "message": "Copiat"
+  },
+  "copy": {
+    "message": "Copia"
+  },
+  "copyDiagnostics": {
+    "message": "Copia el diagnòstic"
+  },
+  "copyFailed": {
+    "message": "No s'ha pogut copiar"
+  },
+  "copyFailedResult": {
+    "message": "No s'ha pogut copiar. El resultat és $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "No s'ha pogut desar"
+  },
+  "couldNotSaveDefault": {
+    "message": "No s'ha pogut desar la parella per defecte."
+  },
+  "couldNotSaveRateServer": {
+    "message": "No s'ha pogut desar el servidor de tipus."
+  },
+  "currencyFromSelection": {
+    "message": "Moneda presa de la teva selecció."
+  },
+  "customRateServer": {
+    "message": "Servidor de tipus personalitzat (opcional)"
+  },
+  "defaultPair": {
+    "message": "Parella per defecte"
+  },
+  "defaultPairSaved": {
+    "message": "Parella per defecte desada: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Per defecte desat"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnòstic copiat."
+  },
+  "enterAmount": {
+    "message": "Introdueix un import"
+  },
+  "fetchingRate": {
+    "message": "Obtenint el tipus diari..."
+  },
+  "fromLabel": {
+    "message": "De"
+  },
+  "highlightFirst": {
+    "message": "Ressalta primer un preu i torna a prémer la drecera."
+  },
+  "lastSavedRate": {
+    "message": "últim tipus desat, no s'ha pogut actualitzar"
+  },
+  "lastSavedRateShort": {
+    "message": "últim tipus desat"
+  },
+  "loading": {
+    "message": "S'està carregant"
+  },
+  "makeDefault": {
+    "message": "Fes-la per defecte"
+  },
+  "menuConvert": {
+    "message": "Converteix $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Des d'una altra moneda → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Configuració..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → una altra moneda",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "No s'ha trobat cap número a la selecció. Ressalta només el preu i torna-ho a provar."
+  },
+  "noRate": {
+    "message": "Cap tipus disponible"
+  },
+  "rateError": {
+    "message": "No s'ha pogut obtenir un tipus de canvi. Comprova la connexió i torna-ho a provar."
+  },
+  "rateServerSaved": {
+    "message": "Servidor de tipus desat."
+  },
+  "reportProblem": {
+    "message": "Informa d'un problema"
+  },
+  "saveRateServer": {
+    "message": "Desa el servidor de tipus"
+  },
+  "settings": {
+    "message": "Configuració"
+  },
+  "shortcutNotAssigned": {
+    "message": "encara sense assignar, defineix-ne una a chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Ressalta un preu, fes clic dret per convertir-lo o prem $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Intercanvia"
+  },
+  "swapCurrencies": {
+    "message": "Intercanvia les monedes"
+  },
+  "toLabel": {
+    "message": "A"
+  },
+  "usingDefaultRateSource": {
+    "message": "S'està usant la font de tipus per defecte."
+  },
+  "localeTag": {
+    "message": "ca"
+  }
+}

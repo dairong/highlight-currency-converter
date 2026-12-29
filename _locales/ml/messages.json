@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "ആ വില ഇതിനകം $CODE$-ലാണ്. മറിച്ചുകാണാൻ മാറ്റുക.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "തുക"
+  },
+  "appDesc": {
+    "message": "ഏത് വിലയും തിരഞ്ഞെടുക്കുക, വലത് ക്ലിക്ക് ചെയ്യുക, മാറ്റിയത് കാണുക. ഡിഫോൾട്ട് കറൻസികൾ ഒരിക്കൽ നിശ്ചയിക്കുക."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "കറൻസി പരിവർത്തനം"
+  },
+  "close": {
+    "message": "അടയ്ക്കുക"
+  },
+  "commandDesc": {
+    "message": "തിരഞ്ഞെടുത്ത തുക നിങ്ങളുടെ ഡിഫോൾട്ട് കറൻസികൾ ഉപയോഗിച്ച് മാറ്റുക"
+  },
+  "convertFrom": {
+    "message": "ഇതിൽ നിന്ന് മാറ്റുക"
+  },
+  "convertTo": {
+    "message": "ഇതിലേക്ക് മാറ്റുക"
+  },
+  "converting": {
+    "message": "മാറ്റുന്നു..."
+  },
+  "copied": {
+    "message": "പകർത്തി"
+  },
+  "copy": {
+    "message": "പകർത്തുക"
+  },
+  "copyDiagnostics": {
+    "message": "ഡയഗ്നോസ്റ്റിക്സ് പകർത്തുക"
+  },
+  "copyFailed": {
+    "message": "പകർത്തൽ പരാജയപ്പെട്ടു"
+  },
+  "copyFailedResult": {
+    "message": "പകർത്തൽ പരാജയപ്പെട്ടു. ഫലം $RESULT$ ആണ്.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "സംരക്ഷിക്കാനായില്ല"
+  },
+  "couldNotSaveDefault": {
+    "message": "നിങ്ങളുടെ ഡിഫോൾട്ട് ജോഡി സംരക്ഷിക്കാനായില്ല."
+  },
+  "couldNotSaveRateServer": {
+    "message": "നിരക്ക് സെർവർ സംരക്ഷിക്കാനായില്ല."
+  },
+  "currencyFromSelection": {
+    "message": "കറൻസി നിങ്ങളുടെ തിരഞ്ഞെടുപ്പിൽ നിന്ന് എടുത്തു."
+  },
+  "customRateServer": {
+    "message": "ഇഷ്ടാനുസൃത നിരക്ക് സെർവർ (ഓപ്ഷണൽ)"
+  },
+  "defaultPair": {
+    "message": "ഡിഫോൾട്ട് ജോഡി"
+  },
+  "defaultPairSaved": {
+    "message": "ഡിഫോൾട്ട് ജോഡി സംരക്ഷിച്ചു: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "ഡിഫോൾട്ട് സംരക്ഷിച്ചു"
+  },
+  "diagnosticsCopied": {
+    "message": "ഡയഗ്നോസ്റ്റിക്സ് പകർത്തി."
+  },
+  "enterAmount": {
+    "message": "തുക നൽകുക"
+  },
+  "fetchingRate": {
+    "message": "ദൈനംദിന നിരക്ക് കൊണ്ടുവരുന്നു..."
+  },
+  "fromLabel": {
+    "message": "നിന്ന്"
+  },
+  "highlightFirst": {
+    "message": "ആദ്യം ഒരു വില തിരഞ്ഞെടുക്കുക, പിന്നെ കുറുക്കുവഴി വീണ്ടും അമർത്തുക."
+  },
+  "lastSavedRate": {
+    "message": "അവസാനം സംരക്ഷിച്ച നിരക്ക്, പുതുക്കാനായില്ല"
+  },
+  "lastSavedRateShort": {
+    "message": "അവസാനം സംരക്ഷിച്ച നിരക്ക്"
+  },
+  "loading": {
+    "message": "ലോഡ് ചെയ്യുന്നു"
+  },
+  "makeDefault": {
+    "message": "ഡിഫോൾട്ട് ആക്കുക"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ മാറ്റുക",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "മറ്റൊരു കറൻസിയിൽ നിന്ന് → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "ക്രമീകരണങ്ങൾ..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → മറ്റൊരു കറൻസി",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "ആ തിരഞ്ഞെടുപ്പിൽ സംഖ്യ കണ്ടെത്തിയില്ല. വില മാത്രം തിരഞ്ഞെടുത്ത് വീണ്ടും ശ്രമിക്കുക."
+  },
+  "noRate": {
+    "message": "നിരക്ക് ലഭ്യമല്ല"
+  },
+  "rateError": {
+    "message": "വിനിമയ നിരക്ക് കൊണ്ടുവരാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
+  },
+  "rateServerSaved": {
+    "message": "നിരക്ക് സെർവർ സംരക്ഷിച്ചു."
+  },
+  "reportProblem": {
+    "message": "പ്രശ്നം അറിയിക്കുക"
+  },
+  "saveRateServer": {
+    "message": "നിരക്ക് സെർവർ സംരക്ഷിക്കുക"
+  },
+  "settings": {
+    "message": "ക്രമീകരണങ്ങൾ"
+  },
+  "shortcutNotAssigned": {
+    "message": "ഇതുവരെ നിശ്ചയിച്ചിട്ടില്ല, chrome://extensions/shortcuts-ൽ ഒന്ന് നിശ്ചയിക്കുക"
+  },
+  "shortcutNote": {
+    "message": "വില തിരഞ്ഞെടുക്കുക, മാറ്റാൻ വലത് ക്ലിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ $SHORTCUT$ അമർത്തുക.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "മാറ്റുക"
+  },
+  "swapCurrencies": {
+    "message": "കറൻസികൾ പരസ്പരം മാറ്റുക"
+  },
+  "toLabel": {
+    "message": "ലേക്ക്"
+  },
+  "usingDefaultRateSource": {
+    "message": "ഡിഫോൾട്ട് നിരക്ക് ഉറവിടം ഉപയോഗിക്കുന്നു."
+  },
+  "localeTag": {
+    "message": "ml"
+  }
+}

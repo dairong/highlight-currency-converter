@@ -1,0 +1,28 @@
+# vi
+
+Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+
+## Summary
+
+Bôi đen bất kỳ giá nào, nhấp chuột phải và xem quy đổi trong thẻ nhỏ. Đặt tiền tệ mặc định một lần, đổi bất cứ lúc nào.
+
+## Description
+
+Bạn đang đặt khách sạn giá đô la Canada, vé tàu bằng euro hay chuyến bay bằng yên? Bôi đen giá, nhấp chuột phải và xem bằng tiền tệ của bạn trong một thẻ nhỏ ngay cạnh phần đã chọn.
+
+Không tải lại trang. Không đổi cài đặt tiền tệ của trang web rồi mất vị trí trong quy trình đặt chỗ. Không mở thẻ quy đổi và gõ lại con số.
+
+Cách hoạt động:
+
+- Bôi đen bất kỳ giá nào và nhấp chuột phải. Mục menu đầu tiên quy đổi bằng tiền tệ mặc định của bạn, ví dụ CAD sang USD, chỉ với một cú nhấp.
+- Menu phụ có các tiền tệ khác ở cả hai chiều, và chính thẻ có danh sách thả xuống cho toàn bộ danh sách, nên đổi tiền tệ không cần nhấp chuột phải lần thứ hai.
+- Đặt tiền tệ quy đổi từ và quy đổi sang mặc định một lần, trong cửa sổ bật lên trên thanh công cụ hoặc từ thẻ. Chúng điều khiển menu và phím tắt Ctrl+Shift+Y.
+- Nếu giá nêu rõ tiền tệ, như C$450 hay €525, tiền tệ đó được dùng tự động. $450 trống dùng mặc định của bạn, vì trên trang Canada nó nghĩa là đô la Canada.
+- Bôi đen cả khối giá, như "$120 mỗi đêm, $840 tổng cộng", và mọi con số đều được quy đổi.
+- Sao chép kết quả hoặc hoán đổi cặp mà không rời trang.
+
+Tỷ giá là tỷ giá tham chiếu hằng ngày từ các ngân hàng trung ương qua Frankfurter (frankfurter.dev), hiển thị kèm ngày trên mọi thẻ. Chúng lý tưởng để so sánh giá khi đặt chỗ. Tỷ giá của tổ chức phát hành thẻ của bạn sẽ khác một chút.
+
+Quyền riêng tư là trước hết: số tiền bạn bôi đen được quy đổi trên máy tính của chính bạn và không bao giờ được gửi đi đâu. Không tài khoản, không phân tích, không thu thập dữ liệu. Tiện ích không yêu cầu quyền truy cập thường trực vào trang web; nó chỉ có thể vẽ thẻ trên một trang khi bạn gọi nó ở đó.
+
+Miễn phí và mã nguồn mở theo giấy phép MIT. Toàn bộ mã nguồn ở trên GitHub tại https://github.com/dairong/highlight-currency-converter, nơi bạn có thể đọc chính xác tiện ích làm gì, báo cáo sự cố hoặc đề xuất cải tiến.

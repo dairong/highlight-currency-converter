@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Эта цена уже в $CODE$. Поменяйте местами, чтобы увидеть наоборот.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Сумма"
+  },
+  "appDesc": {
+    "message": "Выделите цену, щёлкните правой кнопкой и увидите пересчёт. Задайте валюты по умолчанию один раз."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Конвертация валюты"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "commandDesc": {
+    "message": "Конвертировать выделенную сумму с валютами по умолчанию"
+  },
+  "convertFrom": {
+    "message": "Конвертировать из"
+  },
+  "convertTo": {
+    "message": "Конвертировать в"
+  },
+  "converting": {
+    "message": "Конвертация..."
+  },
+  "copied": {
+    "message": "Скопировано"
+  },
+  "copy": {
+    "message": "Копировать"
+  },
+  "copyDiagnostics": {
+    "message": "Копировать диагностику"
+  },
+  "copyFailed": {
+    "message": "Не удалось скопировать"
+  },
+  "copyFailedResult": {
+    "message": "Не удалось скопировать. Результат: $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Не удалось сохранить"
+  },
+  "couldNotSaveDefault": {
+    "message": "Не удалось сохранить пару по умолчанию."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Не удалось сохранить сервер курсов."
+  },
+  "currencyFromSelection": {
+    "message": "Валюта взята из вашего выделения."
+  },
+  "customRateServer": {
+    "message": "Свой сервер курсов (необязательно)"
+  },
+  "defaultPair": {
+    "message": "Пара по умолчанию"
+  },
+  "defaultPairSaved": {
+    "message": "Пара по умолчанию сохранена: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Значение по умолчанию сохранено"
+  },
+  "diagnosticsCopied": {
+    "message": "Диагностика скопирована."
+  },
+  "enterAmount": {
+    "message": "Введите сумму"
+  },
+  "fetchingRate": {
+    "message": "Получение дневного курса..."
+  },
+  "fromLabel": {
+    "message": "Из"
+  },
+  "highlightFirst": {
+    "message": "Сначала выделите цену, затем снова нажмите сочетание клавиш."
+  },
+  "lastSavedRate": {
+    "message": "последний сохранённый курс, обновить не удалось"
+  },
+  "lastSavedRateShort": {
+    "message": "последний сохранённый курс"
+  },
+  "loading": {
+    "message": "Загрузка"
+  },
+  "makeDefault": {
+    "message": "Сделать по умолчанию"
+  },
+  "menuConvert": {
+    "message": "Конвертировать $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Из другой валюты → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Настройки..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → другая валюта",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "В выделении нет числа. Выделите только цену и попробуйте снова."
+  },
+  "noRate": {
+    "message": "Курс недоступен"
+  },
+  "rateError": {
+    "message": "Не удалось получить курс обмена. Проверьте соединение и попробуйте снова."
+  },
+  "rateServerSaved": {
+    "message": "Сервер курсов сохранён."
+  },
+  "reportProblem": {
+    "message": "Сообщить о проблеме"
+  },
+  "saveRateServer": {
+    "message": "Сохранить сервер курсов"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "shortcutNotAssigned": {
+    "message": "ещё не назначено, задайте на chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Выделите цену, щёлкните правой кнопкой для конвертации или нажмите $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Поменять"
+  },
+  "swapCurrencies": {
+    "message": "Поменять валюты местами"
+  },
+  "toLabel": {
+    "message": "В"
+  },
+  "usingDefaultRateSource": {
+    "message": "Используется источник курсов по умолчанию."
+  },
+  "localeTag": {
+    "message": "ru"
+  }
+}

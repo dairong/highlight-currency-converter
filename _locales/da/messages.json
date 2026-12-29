@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Den pris er allerede i $CODE$. Byt om for at se den den anden vej.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Beløb"
+  },
+  "appDesc": {
+    "message": "Markér en pris, højreklik, og se den omregnet i et lille kort. Vælg standardvalutaer én gang, skift dem når som helst."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valutaomregning"
+  },
+  "close": {
+    "message": "Luk"
+  },
+  "commandDesc": {
+    "message": "Omregn det markerede beløb med dine standardvalutaer"
+  },
+  "convertFrom": {
+    "message": "Omregn fra"
+  },
+  "convertTo": {
+    "message": "Omregn til"
+  },
+  "converting": {
+    "message": "Omregner..."
+  },
+  "copied": {
+    "message": "Kopieret"
+  },
+  "copy": {
+    "message": "Kopiér"
+  },
+  "copyDiagnostics": {
+    "message": "Kopiér diagnostik"
+  },
+  "copyFailed": {
+    "message": "Kopiering mislykkedes"
+  },
+  "copyFailedResult": {
+    "message": "Kopiering mislykkedes. Resultatet er $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Kunne ikke gemme"
+  },
+  "couldNotSaveDefault": {
+    "message": "Kunne ikke gemme dit standardpar."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Kunne ikke gemme kursserveren."
+  },
+  "currencyFromSelection": {
+    "message": "Valuta hentet fra din markering."
+  },
+  "customRateServer": {
+    "message": "Brugerdefineret kursserver (valgfri)"
+  },
+  "defaultPair": {
+    "message": "Standardpar"
+  },
+  "defaultPairSaved": {
+    "message": "Standardpar gemt: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Standard gemt"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostik kopieret."
+  },
+  "enterAmount": {
+    "message": "Indtast et beløb"
+  },
+  "fetchingRate": {
+    "message": "Henter dagskursen..."
+  },
+  "fromLabel": {
+    "message": "Fra"
+  },
+  "highlightFirst": {
+    "message": "Markér først en pris, og tryk så på genvejen igen."
+  },
+  "lastSavedRate": {
+    "message": "seneste gemte kurs, kunne ikke opdateres"
+  },
+  "lastSavedRateShort": {
+    "message": "seneste gemte kurs"
+  },
+  "loading": {
+    "message": "Indlæser"
+  },
+  "makeDefault": {
+    "message": "Gør til standard"
+  },
+  "menuConvert": {
+    "message": "Omregn $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Fra en anden valuta → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Indstillinger..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → en anden valuta",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Intet tal fundet i markeringen. Markér kun prisen, og prøv igen."
+  },
+  "noRate": {
+    "message": "Ingen kurs tilgængelig"
+  },
+  "rateError": {
+    "message": "Kunne ikke hente en valutakurs. Kontrollér forbindelsen, og prøv igen."
+  },
+  "rateServerSaved": {
+    "message": "Kursserver gemt."
+  },
+  "reportProblem": {
+    "message": "Rapportér et problem"
+  },
+  "saveRateServer": {
+    "message": "Gem kursserver"
+  },
+  "settings": {
+    "message": "Indstillinger"
+  },
+  "shortcutNotAssigned": {
+    "message": "endnu ikke tildelt, vælg en på chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Markér en pris, højreklik for at omregne den, eller tryk på $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Byt om"
+  },
+  "swapCurrencies": {
+    "message": "Byt valutaer"
+  },
+  "toLabel": {
+    "message": "Til"
+  },
+  "usingDefaultRateSource": {
+    "message": "Bruger standardkilden til kurser."
+  },
+  "localeTag": {
+    "message": "da"
+  }
+}

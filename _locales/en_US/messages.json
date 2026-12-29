@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "That price is already in $CODE$. Swap to see it the other way.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Amount"
+  },
+  "appDesc": {
+    "message": "Highlight any price, right-click, and see it converted in a small card. Set your default currencies once, change them anytime."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Currency conversion"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "commandDesc": {
+    "message": "Convert the highlighted amount using your default currencies"
+  },
+  "convertFrom": {
+    "message": "Convert from"
+  },
+  "convertTo": {
+    "message": "Convert to"
+  },
+  "converting": {
+    "message": "Converting..."
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copyDiagnostics": {
+    "message": "Copy diagnostics"
+  },
+  "copyFailed": {
+    "message": "Copy failed"
+  },
+  "copyFailedResult": {
+    "message": "Copy failed. The result is $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Could not save"
+  },
+  "couldNotSaveDefault": {
+    "message": "Could not save your default pair."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Could not save the rate server."
+  },
+  "currencyFromSelection": {
+    "message": "Currency taken from your selection."
+  },
+  "customRateServer": {
+    "message": "Custom rate server (optional)"
+  },
+  "defaultPair": {
+    "message": "Default pair"
+  },
+  "defaultPairSaved": {
+    "message": "Default pair saved: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Default saved"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostics copied."
+  },
+  "enterAmount": {
+    "message": "Enter an amount"
+  },
+  "fetchingRate": {
+    "message": "Fetching the daily rate..."
+  },
+  "fromLabel": {
+    "message": "From"
+  },
+  "highlightFirst": {
+    "message": "Highlight a price first, then press the shortcut again."
+  },
+  "lastSavedRate": {
+    "message": "last saved rate, could not refresh"
+  },
+  "lastSavedRateShort": {
+    "message": "last saved rate"
+  },
+  "loading": {
+    "message": "Loading"
+  },
+  "makeDefault": {
+    "message": "Make default"
+  },
+  "menuConvert": {
+    "message": "Convert $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "From another currency → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Settings..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → another currency",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "No number found in that selection. Highlight just the price and try again."
+  },
+  "noRate": {
+    "message": "No rate available"
+  },
+  "rateError": {
+    "message": "Could not fetch an exchange rate. Check your connection and try again."
+  },
+  "rateServerSaved": {
+    "message": "Rate server saved."
+  },
+  "reportProblem": {
+    "message": "Report a problem"
+  },
+  "saveRateServer": {
+    "message": "Save rate server"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "shortcutNotAssigned": {
+    "message": "not assigned yet, set one at chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Highlight a price, right-click to convert it, or press $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Swap"
+  },
+  "swapCurrencies": {
+    "message": "Swap currencies"
+  },
+  "toLabel": {
+    "message": "To"
+  },
+  "usingDefaultRateSource": {
+    "message": "Using the default rate source."
+  },
+  "localeTag": {
+    "message": "en-US"
+  }
+}

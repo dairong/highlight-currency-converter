@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Šī cena jau ir valūtā $CODE$. Apmainiet virzienu, lai redzētu to otrādi.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Summa"
+  },
+  "appDesc": {
+    "message": "Iezīmējiet cenu, noklikšķiniet ar labo pogu un skatiet pārrēķinu mazā kartītē. Izvēlieties noklusējuma valūtas, mainiet jebkad."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Valūtas pārrēķins"
+  },
+  "close": {
+    "message": "Aizvērt"
+  },
+  "commandDesc": {
+    "message": "Pārrēķināt iezīmēto summu ar noklusējuma valūtām"
+  },
+  "convertFrom": {
+    "message": "Pārrēķināt no"
+  },
+  "convertTo": {
+    "message": "Pārrēķināt uz"
+  },
+  "converting": {
+    "message": "Pārrēķina..."
+  },
+  "copied": {
+    "message": "Nokopēts"
+  },
+  "copy": {
+    "message": "Kopēt"
+  },
+  "copyDiagnostics": {
+    "message": "Kopēt diagnostiku"
+  },
+  "copyFailed": {
+    "message": "Kopēšana neizdevās"
+  },
+  "copyFailedResult": {
+    "message": "Kopēšana neizdevās. Rezultāts ir $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Neizdevās saglabāt"
+  },
+  "couldNotSaveDefault": {
+    "message": "Neizdevās saglabāt noklusējuma pāri."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Neizdevās saglabāt kursa serveri."
+  },
+  "currencyFromSelection": {
+    "message": "Valūta ņemta no jūsu iezīmējuma."
+  },
+  "customRateServer": {
+    "message": "Pielāgots kursa serveris (pēc izvēles)"
+  },
+  "defaultPair": {
+    "message": "Noklusējuma pāris"
+  },
+  "defaultPairSaved": {
+    "message": "Noklusējuma pāris saglabāts: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Noklusējums saglabāts"
+  },
+  "diagnosticsCopied": {
+    "message": "Diagnostika nokopēta."
+  },
+  "enterAmount": {
+    "message": "Ievadiet summu"
+  },
+  "fetchingRate": {
+    "message": "Iegūst dienas kursu..."
+  },
+  "fromLabel": {
+    "message": "No"
+  },
+  "highlightFirst": {
+    "message": "Vispirms iezīmējiet cenu, pēc tam vēlreiz nospiediet īsinājumtaustiņu."
+  },
+  "lastSavedRate": {
+    "message": "pēdējais saglabātais kurss, neizdevās atjaunināt"
+  },
+  "lastSavedRateShort": {
+    "message": "pēdējais saglabātais kurss"
+  },
+  "loading": {
+    "message": "Ielādē"
+  },
+  "makeDefault": {
+    "message": "Iestatīt par noklusējumu"
+  },
+  "menuConvert": {
+    "message": "Pārrēķināt $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "No citas valūtas → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Iestatījumi..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → uz citu valūtu",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Iezīmējumā netika atrasts neviens skaitlis. Iezīmējiet tikai cenu un mēģiniet vēlreiz."
+  },
+  "noRate": {
+    "message": "Kurss nav pieejams"
+  },
+  "rateError": {
+    "message": "Neizdevās iegūt valūtas kursu. Pārbaudiet savienojumu un mēģiniet vēlreiz."
+  },
+  "rateServerSaved": {
+    "message": "Kursa serveris saglabāts."
+  },
+  "reportProblem": {
+    "message": "Ziņot par problēmu"
+  },
+  "saveRateServer": {
+    "message": "Saglabāt kursa serveri"
+  },
+  "settings": {
+    "message": "Iestatījumi"
+  },
+  "shortcutNotAssigned": {
+    "message": "vēl nav piešķirts, izvēlieties to vietnē chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Iezīmējiet cenu, noklikšķiniet ar labo pogu, lai to pārrēķinātu, vai nospiediet $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Apmainīt virzienu"
+  },
+  "swapCurrencies": {
+    "message": "Apmainīt valūtas"
+  },
+  "toLabel": {
+    "message": "Uz"
+  },
+  "usingDefaultRateSource": {
+    "message": "Tiek izmantots noklusējuma kursa avots."
+  },
+  "localeTag": {
+    "message": "lv"
+  }
+}

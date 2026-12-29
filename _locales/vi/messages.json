@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Giá đó đã là $CODE$. Hoán đổi để xem theo chiều ngược lại.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Số tiền"
+  },
+  "appDesc": {
+    "message": "Bôi đen bất kỳ giá nào, nhấp chuột phải và xem quy đổi trong thẻ nhỏ. Đặt tiền tệ mặc định một lần, đổi bất cứ lúc nào."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Quy đổi tiền tệ"
+  },
+  "close": {
+    "message": "Đóng"
+  },
+  "commandDesc": {
+    "message": "Quy đổi số tiền đã bôi đen bằng tiền tệ mặc định của bạn"
+  },
+  "convertFrom": {
+    "message": "Quy đổi từ"
+  },
+  "convertTo": {
+    "message": "Quy đổi sang"
+  },
+  "converting": {
+    "message": "Đang quy đổi..."
+  },
+  "copied": {
+    "message": "Đã sao chép"
+  },
+  "copy": {
+    "message": "Sao chép"
+  },
+  "copyDiagnostics": {
+    "message": "Sao chép chẩn đoán"
+  },
+  "copyFailed": {
+    "message": "Sao chép thất bại"
+  },
+  "copyFailedResult": {
+    "message": "Sao chép thất bại. Kết quả là $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Không thể lưu"
+  },
+  "couldNotSaveDefault": {
+    "message": "Không thể lưu cặp mặc định của bạn."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Không thể lưu máy chủ tỷ giá."
+  },
+  "currencyFromSelection": {
+    "message": "Tiền tệ lấy từ phần bạn chọn."
+  },
+  "customRateServer": {
+    "message": "Máy chủ tỷ giá tùy chỉnh (tùy chọn)"
+  },
+  "defaultPair": {
+    "message": "Cặp mặc định"
+  },
+  "defaultPairSaved": {
+    "message": "Đã lưu cặp mặc định: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Đã lưu mặc định"
+  },
+  "diagnosticsCopied": {
+    "message": "Đã sao chép chẩn đoán."
+  },
+  "enterAmount": {
+    "message": "Nhập số tiền"
+  },
+  "fetchingRate": {
+    "message": "Đang lấy tỷ giá hằng ngày..."
+  },
+  "fromLabel": {
+    "message": "Từ"
+  },
+  "highlightFirst": {
+    "message": "Bôi đen một giá trước, rồi nhấn phím tắt lại."
+  },
+  "lastSavedRate": {
+    "message": "tỷ giá đã lưu gần nhất, không thể làm mới"
+  },
+  "lastSavedRateShort": {
+    "message": "tỷ giá đã lưu gần nhất"
+  },
+  "loading": {
+    "message": "Đang tải"
+  },
+  "makeDefault": {
+    "message": "Đặt làm mặc định"
+  },
+  "menuConvert": {
+    "message": "Quy đổi $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Từ tiền tệ khác → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Cài đặt..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → tiền tệ khác",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Không tìm thấy số trong phần đã chọn. Chỉ bôi đen giá và thử lại."
+  },
+  "noRate": {
+    "message": "Không có tỷ giá"
+  },
+  "rateError": {
+    "message": "Không thể lấy tỷ giá. Kiểm tra kết nối và thử lại."
+  },
+  "rateServerSaved": {
+    "message": "Đã lưu máy chủ tỷ giá."
+  },
+  "reportProblem": {
+    "message": "Báo cáo sự cố"
+  },
+  "saveRateServer": {
+    "message": "Lưu máy chủ tỷ giá"
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "shortcutNotAssigned": {
+    "message": "chưa được gán, đặt tại chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Bôi đen một giá, nhấp chuột phải để quy đổi, hoặc nhấn $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Hoán đổi"
+  },
+  "swapCurrencies": {
+    "message": "Hoán đổi tiền tệ"
+  },
+  "toLabel": {
+    "message": "Sang"
+  },
+  "usingDefaultRateSource": {
+    "message": "Đang dùng nguồn tỷ giá mặc định."
+  },
+  "localeTag": {
+    "message": "vi"
+  }
+}

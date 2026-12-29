@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "அந்த விலை ஏற்கனவே $CODE$ இல் உள்ளது. மறுபுறம் பார்க்க மாற்றவும்.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "தொகை"
+  },
+  "appDesc": {
+    "message": "விலையைத் தேர்ந்தெடுத்து வலது கிளிக் செய்யுங்கள், சிறு அட்டையில் மாற்றம் தெரியும். நாணயங்களை ஒருமுறை அமைத்து எப்போதும் மாற்றுங்கள்."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "நாணய மாற்றம்"
+  },
+  "close": {
+    "message": "மூடு"
+  },
+  "commandDesc": {
+    "message": "உங்கள் இயல்புநிலை நாணயங்களால் தேர்ந்தெடுத்த தொகையை மாற்றவும்"
+  },
+  "convertFrom": {
+    "message": "இதிலிருந்து மாற்று"
+  },
+  "convertTo": {
+    "message": "இதற்கு மாற்று"
+  },
+  "converting": {
+    "message": "மாற்றப்படுகிறது..."
+  },
+  "copied": {
+    "message": "நகலெடுக்கப்பட்டது"
+  },
+  "copy": {
+    "message": "நகலெடு"
+  },
+  "copyDiagnostics": {
+    "message": "கண்டறிதல் தகவலை நகலெடு"
+  },
+  "copyFailed": {
+    "message": "நகலெடுக்க முடியவில்லை"
+  },
+  "copyFailedResult": {
+    "message": "நகலெடுக்க முடியவில்லை. முடிவு $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "சேமிக்க முடியவில்லை"
+  },
+  "couldNotSaveDefault": {
+    "message": "உங்கள் இயல்புநிலை ஜோடியைச் சேமிக்க முடியவில்லை."
+  },
+  "couldNotSaveRateServer": {
+    "message": "விகித சேவையகத்தைச் சேமிக்க முடியவில்லை."
+  },
+  "currencyFromSelection": {
+    "message": "நாணயம் உங்கள் தேர்விலிருந்து எடுக்கப்பட்டது."
+  },
+  "customRateServer": {
+    "message": "தனிப்பயன் விகித சேவையகம் (விருப்பம்)"
+  },
+  "defaultPair": {
+    "message": "இயல்புநிலை ஜோடி"
+  },
+  "defaultPairSaved": {
+    "message": "இயல்புநிலை ஜோடி சேமிக்கப்பட்டது: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "இயல்புநிலை சேமிக்கப்பட்டது"
+  },
+  "diagnosticsCopied": {
+    "message": "கண்டறிதல் தகவல் நகலெடுக்கப்பட்டது."
+  },
+  "enterAmount": {
+    "message": "தொகையை உள்ளிடவும்"
+  },
+  "fetchingRate": {
+    "message": "தினசரி விகிதம் பெறப்படுகிறது..."
+  },
+  "fromLabel": {
+    "message": "இருந்து"
+  },
+  "highlightFirst": {
+    "message": "முதலில் விலையைத் தேர்ந்தெடுத்து, குறுக்குவழியை மீண்டும் அழுத்தவும்."
+  },
+  "lastSavedRate": {
+    "message": "கடைசியாகச் சேமித்த விகிதம், புதுப்பிக்க முடியவில்லை"
+  },
+  "lastSavedRateShort": {
+    "message": "கடைசியாகச் சேமித்த விகிதம்"
+  },
+  "loading": {
+    "message": "ஏற்றப்படுகிறது"
+  },
+  "makeDefault": {
+    "message": "இயல்புநிலையாக்கு"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ மாற்று",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "மற்றொரு நாணயத்திலிருந்து → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "அமைப்புகள்..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → மற்றொரு நாணயம்",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "அந்தத் தேர்வில் எண் இல்லை. விலையை மட்டும் தேர்ந்தெடுத்து மீண்டும் முயலவும்."
+  },
+  "noRate": {
+    "message": "விகிதம் இல்லை"
+  },
+  "rateError": {
+    "message": "மாற்று விகிதத்தைப் பெற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்."
+  },
+  "rateServerSaved": {
+    "message": "விகித சேவையகம் சேமிக்கப்பட்டது."
+  },
+  "reportProblem": {
+    "message": "சிக்கலைத் தெரிவி"
+  },
+  "saveRateServer": {
+    "message": "விகித சேவையகத்தைச் சேமி"
+  },
+  "settings": {
+    "message": "அமைப்புகள்"
+  },
+  "shortcutNotAssigned": {
+    "message": "இன்னும் ஒதுக்கப்படவில்லை, chrome://extensions/shortcuts இல் அமைக்கவும்"
+  },
+  "shortcutNote": {
+    "message": "விலையைத் தேர்ந்தெடுத்து, மாற்ற வலது கிளிக் செய்யவும் அல்லது $SHORTCUT$ அழுத்தவும்.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "மாற்று"
+  },
+  "swapCurrencies": {
+    "message": "நாணயங்களை மாற்று"
+  },
+  "toLabel": {
+    "message": "க்கு"
+  },
+  "usingDefaultRateSource": {
+    "message": "இயல்புநிலை விகித மூலம் பயன்படுகிறது."
+  },
+  "localeTag": {
+    "message": "ta"
+  }
+}

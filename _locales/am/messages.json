@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "ይህ ዋጋ አስቀድሞ በ$CODE$ ነው። በተቃራኒው ለማየት ቀይር።",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "መጠን"
+  },
+  "appDesc": {
+    "message": "ማንኛውንም ዋጋ ምረጥ፣ በቀኝ ጠቅ አድርግ፣ እና በተለወጠ መልኩ በትንሽ ካርድ እይ። ነባሪ ምንዛሪዎችህን አንድ ጊዜ አዘጋጅ፣ በማንኛውም ጊዜ ቀይራቸው።"
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "የምንዛሪ ልወጣ"
+  },
+  "close": {
+    "message": "ዝጋ"
+  },
+  "commandDesc": {
+    "message": "የተመረጠውን መጠን በነባሪ ምንዛሪዎችህ ለውጥ"
+  },
+  "convertFrom": {
+    "message": "ከዚህ ለውጥ"
+  },
+  "convertTo": {
+    "message": "ወደዚህ ለውጥ"
+  },
+  "converting": {
+    "message": "በመለወጥ ላይ..."
+  },
+  "copied": {
+    "message": "ተገልብጧል"
+  },
+  "copy": {
+    "message": "ገልብጥ"
+  },
+  "copyDiagnostics": {
+    "message": "የምርመራ መረጃ ገልብጥ"
+  },
+  "copyFailed": {
+    "message": "መገልበጥ አልተሳካም"
+  },
+  "copyFailedResult": {
+    "message": "መገልበጥ አልተሳካም። ውጤቱ $RESULT$ ነው።",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "ማስቀመጥ አልተቻለም"
+  },
+  "couldNotSaveDefault": {
+    "message": "ነባሪ ጥንድህን ማስቀመጥ አልተቻለም።"
+  },
+  "couldNotSaveRateServer": {
+    "message": "የዋጋ አገልጋዩን ማስቀመጥ አልተቻለም።"
+  },
+  "currencyFromSelection": {
+    "message": "ምንዛሪው ከምርጫህ ተወስዷል።"
+  },
+  "customRateServer": {
+    "message": "ብጁ የዋጋ አገልጋይ (አማራጭ)"
+  },
+  "defaultPair": {
+    "message": "ነባሪ ጥንድ"
+  },
+  "defaultPairSaved": {
+    "message": "ነባሪ ጥንድ ተቀምጧል፦ $FROM$ → $TO$።",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "ነባሪ ተቀምጧል"
+  },
+  "diagnosticsCopied": {
+    "message": "የምርመራ መረጃ ተገልብጧል።"
+  },
+  "enterAmount": {
+    "message": "መጠን አስገባ"
+  },
+  "fetchingRate": {
+    "message": "ዕለታዊ ዋጋ በማምጣት ላይ..."
+  },
+  "fromLabel": {
+    "message": "ከ"
+  },
+  "highlightFirst": {
+    "message": "መጀመሪያ ዋጋ ምረጥ፣ ከዚያ አቋራጩን እንደገና ተጫን።"
+  },
+  "lastSavedRate": {
+    "message": "የመጨረሻው የተቀመጠ ዋጋ፣ ማደስ አልተቻለም"
+  },
+  "lastSavedRateShort": {
+    "message": "የመጨረሻው የተቀመጠ ዋጋ"
+  },
+  "loading": {
+    "message": "በመጫን ላይ"
+  },
+  "makeDefault": {
+    "message": "ነባሪ አድርግ"
+  },
+  "menuConvert": {
+    "message": "$FROM$ → $TO$ ለውጥ",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "ከሌላ ምንዛሪ → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "ቅንብሮች..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → ሌላ ምንዛሪ",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "በዚያ ምርጫ ውስጥ ቁጥር አልተገኘም። ዋጋውን ብቻ ምረጥ እና እንደገና ሞክር።"
+  },
+  "noRate": {
+    "message": "ዋጋ የለም"
+  },
+  "rateError": {
+    "message": "የምንዛሪ ዋጋ ማምጣት አልተቻለም። ግንኙነትህን ፈትሽ እና እንደገና ሞክር።"
+  },
+  "rateServerSaved": {
+    "message": "የዋጋ አገልጋይ ተቀምጧል።"
+  },
+  "reportProblem": {
+    "message": "ችግር ሪፖርት አድርግ"
+  },
+  "saveRateServer": {
+    "message": "የዋጋ አገልጋይ አስቀምጥ"
+  },
+  "settings": {
+    "message": "ቅንብሮች"
+  },
+  "shortcutNotAssigned": {
+    "message": "ገና አልተመደበም፣ በchrome://extensions/shortcuts አንድ አዘጋጅ"
+  },
+  "shortcutNote": {
+    "message": "ዋጋ ምረጥ፣ ለመለወጥ በቀኝ ጠቅ አድርግ፣ ወይም $SHORTCUT$ ተጫን።",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "ቀይር"
+  },
+  "swapCurrencies": {
+    "message": "ምንዛሪዎችን ቀይር"
+  },
+  "toLabel": {
+    "message": "ወደ"
+  },
+  "usingDefaultRateSource": {
+    "message": "ነባሪ የዋጋ ምንጭ በመጠቀም ላይ።"
+  },
+  "localeTag": {
+    "message": "am"
+  }
+}

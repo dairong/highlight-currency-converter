@@ -1,0 +1,28 @@
+# fr
+
+Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+
+## Summary
+
+Surlignez un prix, clic droit, et voyez la conversion dans une petite carte. Devises par défaut à définir une fois.
+
+## Description
+
+Vous réservez un hôtel en dollars canadiens, un billet de train en euros ou un vol en yens ? Surlignez le prix, faites un clic droit et voyez-le dans votre propre devise, dans une petite carte juste à côté de votre sélection.
+
+Pas de rechargement de la page. Pas de changement de devise sur le site qui vous fait perdre votre place dans la réservation. Pas d'onglet de convertisseur à ouvrir ni de nombre à retaper.
+
+Comment ça marche :
+
+- Surlignez n'importe quel prix et faites un clic droit. Le premier élément du menu convertit avec vos devises par défaut, par exemple CAD en USD, en un clic.
+- Des sous-menus proposent d'autres devises dans les deux sens, et la carte elle-même a des listes déroulantes pour la liste complète, donc changer de devise ne demande jamais un second clic droit.
+- Définissez une fois vos devises par défaut, de départ et d'arrivée, dans la fenêtre de la barre d'outils ou depuis la carte. Elles commandent le menu et le raccourci clavier Ctrl+Shift+Y.
+- Si le prix nomme sa devise, comme C$450 ou €525, elle est utilisée automatiquement. Un simple $450 utilise votre devise par défaut, car sur un site canadien, il signifie des dollars canadiens.
+- Surlignez tout un bloc de prix, comme « $120 par nuit, $840 au total », et chaque montant est converti.
+- Copiez le résultat ou inversez la paire sans quitter la page.
+
+Les taux sont les taux de référence quotidiens des banques centrales via Frankfurter (frankfurter.dev), affichés avec leur date sur chaque carte. Ils sont parfaits pour comparer les prix pendant une réservation. Le taux de votre émetteur de carte différera un peu.
+
+La vie privée d'abord : le montant surligné est converti sur votre propre ordinateur et n'est jamais envoyé nulle part. Il n'y a ni compte, ni analyse, ni collecte de données. L'extension ne demande aucun accès permanent aux sites ; elle ne peut afficher sa carte sur une page que lorsque vous l'y invoquez.
+
+Gratuite et open source sous licence MIT. Le code source complet est sur GitHub à https://github.com/dairong/highlight-currency-converter, où vous pouvez lire exactement ce que fait l'extension, signaler un problème ou suggérer une amélioration.

@@ -1,7 +1,11 @@
 # Chrome Web Store listing draft
 
-Draft copy and reviewer answers for releasing Highlight Currency Converter
-publicly. Nothing here has been submitted.
+Listing copy and reviewer answers for Highlight Currency Converter.
+Version 1.3.2 was submitted on December 28, 2026 and is pending review,
+so the extension is not on the Chrome Web Store yet. Localized summaries
+and descriptions for 54 locales are prepared in `store/locales/`, ready to
+paste into the dashboard after the first release is published. Version
+1.4.0 with the localized extension has not been submitted.
 
 ## Name
 
@@ -66,8 +70,9 @@ Productivity (alternatively Shopping).
   URL, and caches the daily exchange-rate table locally so it is fetched
   about once a day.
 - **activeTab**: Grants temporary access to the current tab only when the
-  user invokes the extension there via its context menu item or keyboard
-  shortcut, so the conversion card can be shown next to the selection.
+  user invokes the extension there via its context menu item, keyboard
+  shortcut, or toolbar popup, so the conversion card can be shown next to
+  the selection and the popup can prefill the highlighted amount.
 - **scripting**: Injects the conversion-card script into the current tab
   under the activeTab grant. No content script runs on pages the user has
   not invoked the extension on.

@@ -13,9 +13,16 @@ improvement on [GitHub](https://github.com/dairong/highlight-currency-converter)
 
 ## Install
 
-Submitted to the Chrome Web Store on December 28, 2026 and pending review.
-Once published it will be at
+Version 1.3.2 was submitted to the Chrome Web Store on December 28, 2026
+and is pending review, so the extension is not on the Chrome Web Store
+yet. Once published it will be at
 https://chromewebstore.google.com/detail/omifbadoogdlibdiloadpbphfpnhjncd
+
+Version 1.4.0 in this repo localizes the extension into 54 Chrome locales,
+including right-to-left layout for Arabic, Persian, and Hebrew. It has not
+been submitted to the store. Localized store summaries and descriptions
+are prepared in `store/locales/` and will be pasted into the dashboard
+after the first release is published.
 
 ## Install for development (about a minute)
 
@@ -103,9 +110,11 @@ anyone else's free service, `server/` contains a ready-made Cloudflare
 Worker that does the scrape-once-a-day version: a weekday cron trigger pulls
 the European Central Bank's daily XML feed into KV, and the Worker serves it
 as JSON with CORS headers and a long cache lifetime, so Cloudflare's edge
-caches it for you. Point the **Rate source** field in settings at it, or
-change the default source in `background.js` and ship an update. Nothing in
-this repo deploys the Worker for you.
+caches it for you. Point the **Custom rate server** field in the popup settings at it. The
+server must send CORS headers (`Access-Control-Allow-Origin`) or the
+browser will refuse the response, and if the server cannot be reached the
+extension falls back to Frankfurter. Nothing in this repo deploys the
+Worker for you.
 
 ## Permissions, in plain terms
 
@@ -129,8 +138,14 @@ this repo deploys the Worker for you.
   only the runtime files inside, which is a different shape from the source
   zip. Screenshots and the promo tile live in `store/`.
 - Version 1.3.2 was submitted for review on December 28, 2026, with
-  automatic publishing after approval. Rate data costs nothing under the
-  design above.
+  automatic publishing after approval, and is pending review. It is not
+  on the Chrome Web Store yet. Rate data costs nothing under the design
+  above.
+- Version 1.4.0 adds localization for 54 Chrome locales. It is prepared
+  and tagged in this repo but not submitted; localized store listings in
+  `store/locales/` can only be applied after the first release publishes.
+- Releases are marked with annotated git tags (v1.3.2, v1.4.0) on the
+  single main development line, not release branches.
 
 ## Files
 
@@ -141,8 +156,10 @@ this repo deploys the Worker for you.
   DOM, so site styles cannot break it).
 - `popup.html` / `popup.css` / `popup.js`: toolbar popup, which is also
   the settings screen (default pair, optional rate source).
-- `lib.js`: amount parsing, currency detection, and formatting, shared by
-  all of the above.
+- `lib.js`: amount parsing, currency detection, formatting, and the
+  localization helpers, shared by all of the above.
+- `_locales/`: UI strings for 54 Chrome locales. Currency names and
+  number formats come from the browser's own locale data.
 - `server/`: optional self-hosted daily rate server (Cloudflare Worker).
 - `tests/`: parser tests. Run them with `node --test tests/parser.test.js`.
 - `PRIVACY.md`, `STORE_LISTING.md`: public-release documents.

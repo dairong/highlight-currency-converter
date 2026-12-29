@@ -1,0 +1,367 @@
+"use strict";
+
+/*
+ * Background service worker tests with a stubbed chrome.* surface.
+ * The real worker file is loaded in a vm context, so these tests cover
+ * the shipped code: menu construction, message validation, rate table
+ * validation, cross-rate math, and stale-cache fallback. What they
+ * cannot cover is real Chrome behavior (native menus, activeTab
+ * injection, the card in a page); that still needs the Chrome harness.
+ */
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const ROOT = path.join(__dirname, "..");
+const libSource = fs.readFileSync(path.join(ROOT, "lib.js"), "utf8");
+const backgroundSource = fs.readFileSync(
+  path.join(ROOT, "background.js"), "utf8");
+
+const RATES = {
+  USD: 1.0683, CAD: 1.4995, GBP: 0.83595, AUD: 1.643, NZD: 1.79,
+  JPY: 168.2, CHF: 0.941, CNY: 7.72, HKD: 8.31, SGD: 1.435, MXN: 21.5,
+  BRL: 6.06, INR: 90.5, KRW: 1470, ZAR: 18.2, SEK: 11.1, NOK: 11.4,
+  DKK: 7.46, PLN: 4.31, CZK: 25.1, HUF: 395, ILS: 3.65, TRY: 36.5,
+  THB: 36.8, MYR: 4.72, IDR: 16800, PHP: 62.5, ISK: 138, RON: 4.97,
+  BGN: 1.956
+};
+
+function frankfurterRows() {
+  return Object.entries(RATES).map(([quote, rate]) => ({
+    date: "2026-12-28", base: "EUR", quote, rate
+  }));
+}
+
+function loadBackground(options = {}) {
+  const state = {
+    sync: { ...(options.sync || {}) },
+    local: { ...(options.local || {}) },
+    menus: [],
+    messageListener: null,
+    installedListener: null,
+    fetchCalls: []
+  };
+  const chrome = {
+    storage: {
+      onChanged: { addListener: () => {} },
+      sync: {
+        get: (defaults) => Promise.resolve({ ...defaults, ...state.sync }),
+        set: (values) => {
+          Object.assign(state.sync, values);
+          return Promise.resolve();
+        }
+      },
+      local: {
+        get: (key) => Promise.resolve(
+          state.local[key] ? { [key]: state.local[key] } : {}),
+        set: (values) => {
+          Object.assign(state.local, values);
+          return Promise.resolve();
+        }
+      }
+    },
+    contextMenus: {
+      removeAll: () => { state.menus = []; return Promise.resolve(); },
+      create: (properties, callback) => {
+        state.menus.push(properties);
+        if (callback) callback();
+      },
+      onClicked: { addListener: () => {} }
+    },
+    runtime: {
+      id: "test-extension-id",
+      lastError: null,
+      onInstalled: {
+        addListener: (fn) => { state.installedListener = fn; }
+      },
+      onMessage: {
+        addListener: (fn) => { state.messageListener = fn; }
+      },
+      getURL: (p) => "chrome-extension://test/" + p
+    },
+    commands: { onCommand: { addListener: () => {} } },
+    tabs: {
+      query: () => Promise.resolve([]),
+      sendMessage: () => Promise.reject(new Error("no tab"))
+    },
+    scripting: { executeScript: () => Promise.reject(new Error("no tab")) },
+    windows: { create: () => Promise.resolve({}) },
+    action: {},
+    i18n: {
+      getMessage: () => "",
+      getUILanguage: () => "en"
+    }
+  };
+  const fetchStub = options.fetch || ((url) => {
+    state.fetchCalls.push(url);
+    return Promise.resolve({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve(JSON.stringify(frankfurterRows()))
+    });
+  });
+  const context = vm.createContext({
+    chrome,
+    fetch: fetchStub,
+    console,
+    URLSearchParams,
+    URL,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    navigator: { language: "en" },
+    importScripts: () => vm.runInContext(libSource, context)
+  });
+  context.self = context;
+  vm.runInContext(backgroundSource, context);
+  return { state, context };
+}
+
+const POPUP_SENDER = {
+  id: "test-extension-id",
+  url: "chrome-extension://test/popup.html"
+};
+
+function sendMessage(state, message, sender = POPUP_SENDER) {
+  return new Promise((resolve) => {
+    state.messageListener(message, sender, resolve);
+  });
+}
+
+async function buildMenusFor(from, to) {
+  const { state } = loadBackground({ sync: { from, to } });
+  state.installedListener();
+  // Menu building is chained on promises; let the microtasks settle.
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  return state.menus;
+}
+
+test("menu ids are unique for every default pair", async () => {
+  const codes = require("../lib.js").CODES;
+  for (const from of codes) {
+    for (const to of codes) {
+      if (from === to) continue;
+      const menus = await buildMenusFor(from, to);
+      const ids = menus.map((menu) => menu.id);
+      assert.equal(new Set(ids).size, ids.length, `${from}->${to}`);
+      assert.ok(ids.includes("convert-default"), `${from}->${to}`);
+      assert.ok(ids.includes("open-settings"), `${from}->${to}`);
+    }
+  }
+});
+
+test("menu ids are unique when defaults are the same currency", async () => {
+  const menus = await buildMenusFor("USD", "USD");
+  const ids = menus.map((menu) => menu.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test("cross-rate math derives pairs from the EUR table", async () => {
+  const { state } = loadBackground();
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, true);
+  assert.ok(Math.abs(response.result.rate - RATES.USD / RATES.CAD) < 1e-12);
+  assert.equal(response.result.date, "2026-12-28");
+  assert.equal(response.result.stale, false);
+});
+
+test("same-currency rate is one and needs no fetch", async () => {
+  let fetched = false;
+  const { state } = loadBackground({
+    fetch: () => { fetched = true; return Promise.reject(new Error("x")); }
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "EUR", to: "EUR" });
+  assert.equal(response.ok, true);
+  assert.equal(response.result.rate, 1);
+  assert.equal(fetched, false);
+});
+
+test("unknown currencies are rejected with an error", async () => {
+  const { state } = loadBackground();
+  for (const message of [
+    { type: "getRate", from: "XXX", to: "USD" },
+    { type: "getRate", from: "USD", to: "BTC" },
+    { type: "getRate", from: null, to: "USD" },
+    { type: "getRate" }
+  ]) {
+    const response = await sendMessage(state, message);
+    assert.equal(response.ok, false, JSON.stringify(message));
+    assert.ok(response.error.length > 0);
+  }
+});
+
+test("a malformed rate table is rejected, not cached", async () => {
+  const { state } = loadBackground({
+    fetch: () => Promise.resolve({
+      ok: true, status: 200,
+      text: () => Promise.resolve(
+        JSON.stringify([{ quote: "USD", rate: "lots" }]))
+    })
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, false);
+  assert.equal(state.local.rateTableV2, undefined);
+});
+
+test("stale cache is used when refresh fails", async () => {
+  const cached = {
+    eurRates: { EUR: 1, ...RATES },
+    dates: {},
+    date: "2026-12-20",
+    source: "test",
+    fetchedAt: Date.now() - 48 * 60 * 60 * 1000,
+    rateUrl: ""
+  };
+  const { state } = loadBackground({
+    local: { rateTableV2: cached },
+    fetch: () => Promise.reject(new Error("offline"))
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, true);
+  assert.equal(response.result.stale, true);
+  assert.equal(response.result.date, "2026-12-20");
+});
+
+test("fresh cache avoids a network request", async () => {
+  let fetched = false;
+  const cached = {
+    eurRates: { EUR: 1, ...RATES },
+    dates: {},
+    date: "2026-12-28",
+    source: "test",
+    fetchedAt: Date.now(),
+    rateUrl: ""
+  };
+  const { state } = loadBackground({
+    local: { rateTableV2: cached },
+    fetch: () => { fetched = true; return Promise.reject(new Error("x")); }
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "EUR", to: "USD" });
+  assert.equal(response.ok, true);
+  assert.equal(fetched, false);
+});
+
+test("setSettings validates currencies and keeps omitted fields", async () => {
+  const { state } = loadBackground({
+    sync: { from: "CAD", to: "USD", rateUrl: "https://example.com/r" }
+  });
+  let response = await sendMessage(state,
+    { type: "setSettings", from: "EUR", to: "GBP" });
+  assert.equal(response.ok, true);
+  assert.deepEqual(
+    [response.settings.from, response.settings.to,
+     response.settings.rateUrl],
+    ["EUR", "GBP", "https://example.com/r"]);
+
+  response = await sendMessage(state,
+    { type: "setSettings", from: "XXX", to: 42, rateUrl: 7 });
+  assert.equal(response.settings.from, "EUR");
+  assert.equal(response.settings.to, "GBP");
+  assert.equal(response.settings.rateUrl, "https://example.com/r");
+});
+
+test("getSettings falls back for corrupt stored values", async () => {
+  const { state } = loadBackground({
+    sync: { from: "NOPE", to: null, rateUrl: 123 }
+  });
+  const response = await sendMessage(state, { type: "getSettings" });
+  assert.deepEqual(
+    [response.settings.from, response.settings.to,
+     response.settings.rateUrl],
+    ["CAD", "USD", ""]);
+});
+
+test("unknown message types are ignored", async () => {
+  const { state } = loadBackground();
+  assert.equal(
+    state.messageListener({ type: "nope" }, POPUP_SENDER, () => {}), false);
+  assert.equal(state.messageListener(null, POPUP_SENDER, () => {}), false);
+  assert.equal(state.messageListener({}, POPUP_SENDER, () => {}), false);
+  // A sender that is not this extension is refused outright.
+  assert.equal(state.messageListener(
+    { type: "getSettings" }, { id: "someone-else" }, () => {}), false);
+});
+
+test("custom rate server URLs are validated", async () => {
+  const { state } = loadBackground();
+  for (const bad of ["file:///etc/passwd", "data:text/plain,{}",
+      "javascript:alert(1)", "https://user:pass@example.com/rates",
+      "not a url"]) {
+    const response = await sendMessage(state,
+      { type: "setSettings", rateUrl: bad });
+    assert.equal(response.ok, false, bad);
+  }
+  const good = await sendMessage(state,
+    { type: "setSettings", rateUrl: "https://example.com/rates" });
+  assert.equal(good.ok, true);
+  assert.equal(good.settings.rateUrl, "https://example.com/rates");
+  const cleared = await sendMessage(state,
+    { type: "setSettings", rateUrl: "" });
+  assert.equal(cleared.ok, true);
+  assert.equal(cleared.settings.rateUrl, "");
+});
+
+test("oversized rate responses are refused", async () => {
+  const { state } = loadBackground({
+    fetch: () => Promise.resolve({
+      ok: true, status: 200,
+      text: () => Promise.resolve("x".repeat(1000001))
+    })
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, false);
+});
+
+test("non-date strings from a rate server are not propagated", async () => {
+  const rows = frankfurterRows().map((row) => ({
+    ...row, date: "<img src=x onerror=alert(1)>"
+  }));
+  const { state } = loadBackground({
+    fetch: () => Promise.resolve({
+      ok: true, status: 200,
+      text: () => Promise.resolve(JSON.stringify(rows))
+    })
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, true);
+  assert.equal(response.result.date, null);
+});
+
+test("content scripts cannot change the rate server", async () => {
+  const { state } = loadBackground();
+  const contentSender = {
+    id: "test-extension-id",
+    url: "https://example.com/page",
+    tab: { id: 1 }
+  };
+  const response = await sendMessage(state,
+    { type: "setSettings", rateUrl: "https://evil.example/rates" },
+    contentSender);
+  assert.equal(response.ok, false);
+  const pair = await sendMessage(state,
+    { type: "setSettings", from: "EUR", to: "GBP" }, contentSender);
+  assert.equal(pair.ok, true);
+});
+
+test("a table missing a supported currency is rejected", async () => {
+  const rows = frankfurterRows().filter((row) => row.quote !== "BGN");
+  const { state } = loadBackground({
+    fetch: () => Promise.resolve({
+      ok: true, status: 200,
+      text: () => Promise.resolve(JSON.stringify(rows))
+    })
+  });
+  const response = await sendMessage(state,
+    { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(response.ok, false);
+});

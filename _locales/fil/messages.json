@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Nasa $CODE$ na ang presyong iyon. Ipalit para makita sa kabilang direksyon.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Halaga"
+  },
+  "appDesc": {
+    "message": "I-highlight ang presyo, i-right-click, tingnan ang conversion sa maliit na card. Itakda ang currency minsan, palitan anumang oras."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Pag-convert ng currency"
+  },
+  "close": {
+    "message": "Isara"
+  },
+  "commandDesc": {
+    "message": "I-convert ang naka-highlight na halaga gamit ang default mong currency"
+  },
+  "convertFrom": {
+    "message": "I-convert mula sa"
+  },
+  "convertTo": {
+    "message": "I-convert sa"
+  },
+  "converting": {
+    "message": "Nagko-convert..."
+  },
+  "copied": {
+    "message": "Nakopya"
+  },
+  "copy": {
+    "message": "Kopyahin"
+  },
+  "copyDiagnostics": {
+    "message": "Kopyahin ang diagnostics"
+  },
+  "copyFailed": {
+    "message": "Hindi nakopya"
+  },
+  "copyFailedResult": {
+    "message": "Hindi nakopya. Ang resulta ay $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Hindi na-save"
+  },
+  "couldNotSaveDefault": {
+    "message": "Hindi na-save ang default mong pares."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Hindi na-save ang rate server."
+  },
+  "currencyFromSelection": {
+    "message": "Kinuha ang currency mula sa pinili mo."
+  },
+  "customRateServer": {
+    "message": "Custom na rate server (opsyonal)"
+  },
+  "defaultPair": {
+    "message": "Default na pares"
+  },
+  "defaultPairSaved": {
+    "message": "Na-save ang default na pares: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Na-save ang default"
+  },
+  "diagnosticsCopied": {
+    "message": "Nakopya ang diagnostics."
+  },
+  "enterAmount": {
+    "message": "Maglagay ng halaga"
+  },
+  "fetchingRate": {
+    "message": "Kinukuha ang arawang rate..."
+  },
+  "fromLabel": {
+    "message": "Mula"
+  },
+  "highlightFirst": {
+    "message": "I-highlight muna ang presyo, pagkatapos pindutin ulit ang shortcut."
+  },
+  "lastSavedRate": {
+    "message": "huling na-save na rate, hindi ma-refresh"
+  },
+  "lastSavedRateShort": {
+    "message": "huling na-save na rate"
+  },
+  "loading": {
+    "message": "Naglo-load"
+  },
+  "makeDefault": {
+    "message": "Gawing default"
+  },
+  "menuConvert": {
+    "message": "I-convert ang $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "Mula sa ibang currency → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Mga setting..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → ibang currency",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "Walang numerong nakita sa pinili. I-highlight lang ang presyo at subukan ulit."
+  },
+  "noRate": {
+    "message": "Walang rate"
+  },
+  "rateError": {
+    "message": "Hindi makuha ang exchange rate. Suriin ang koneksyon at subukan ulit."
+  },
+  "rateServerSaved": {
+    "message": "Na-save ang rate server."
+  },
+  "reportProblem": {
+    "message": "Iulat ang problema"
+  },
+  "saveRateServer": {
+    "message": "I-save ang rate server"
+  },
+  "settings": {
+    "message": "Mga setting"
+  },
+  "shortcutNotAssigned": {
+    "message": "hindi pa nakatalaga, magtakda sa chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "I-highlight ang presyo, i-right-click para i-convert, o pindutin ang $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Ipalit"
+  },
+  "swapCurrencies": {
+    "message": "Ipalit ang currency"
+  },
+  "toLabel": {
+    "message": "Sa"
+  },
+  "usingDefaultRateSource": {
+    "message": "Ginagamit ang default na pinagmulan ng rate."
+  },
+  "localeTag": {
+    "message": "fil"
+  }
+}

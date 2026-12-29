@@ -1,0 +1,28 @@
+# fil
+
+Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+
+## Summary
+
+I-highlight ang presyo, i-right-click, tingnan ang conversion sa maliit na card. Itakda ang currency minsan, palitan anumang oras.
+
+## Description
+
+Nagbu-book ka ba ng hotel na presyo sa Canadian dollars, tiket ng tren sa euro, o flight sa yen? I-highlight ang presyo, i-right-click, at tingnan ito sa currency mo sa maliit na card sa tabi mismo ng pinili mo.
+
+Walang pag-refresh ng page. Walang pagpapalit ng currency setting ng site at pagkawala ng puwesto mo sa booking. Walang pagbukas ng converter tab at pag-type ulit ng numero.
+
+Paano ito gumagana:
+
+- I-highlight ang anumang presyo at i-right-click. Ang unang item sa menu ay nagko-convert gamit ang default mong currency, halimbawa CAD sa USD, sa isang click.
+- Nag-aalok ang mga submenu ng ibang currency sa alinmang direksyon, at may dropdown ang card mismo para sa buong listahan, kaya hindi kailanman kailangan ng pangalawang right-click para magpalit ng currency.
+- Itakda nang minsan ang default mong convert-from at convert-to na currency, sa toolbar popup o mula sa card. Sila ang nagpapatakbo sa menu at sa Ctrl+Shift+Y keyboard shortcut.
+- Kung binanggit ng presyo ang currency nito, tulad ng C$450 o €525, awtomatiko itong ginagamit. Ang $450 lang ay gumagamit ng default mo, dahil sa Canadian site ibig sabihin nito ay Canadian dollars.
+- I-highlight ang buong bloke ng presyo, tulad ng "$120 bawat gabi, $840 kabuuan", at bawat numero ay mako-convert.
+- Kopyahin ang resulta, o ipalit ang pares, nang hindi umaalis sa page.
+
+Ang mga rate ay arawang reference rate mula sa mga central bank sa pamamagitan ng Frankfurter (frankfurter.dev), ipinapakita kasama ang petsa sa bawat card. Mainam ang mga ito sa paghahambing ng presyo habang nagbu-book ka. Medyo magkaiba ang rate ng card issuer mo.
+
+Privacy muna: ang halagang i-highlight mo ay kino-convert sa sarili mong computer at hindi kailanman ipinapadala kahit saan. Walang account, walang analytics, at walang pangongolekta ng data. Hindi humihingi ang extension ng permanenteng access sa mga website; maaari lang nitong iguhit ang card sa page kapag tinawag mo ito roon.
+
+Libre at open source sa ilalim ng MIT licence. Ang buong source code ay nasa GitHub sa https://github.com/dairong/highlight-currency-converter, kung saan mababasa mo kung ano talaga ang ginagawa ng extension, makapag-uulat ng problema, o makapagmumungkahi ng pagpapabuti.

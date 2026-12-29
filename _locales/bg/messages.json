@@ -1,0 +1,193 @@
+{
+  "alreadyIn": {
+    "message": "Тази цена вече е в $CODE$. Разменете, за да я видите обратно.",
+    "placeholders": {
+      "code": {
+        "content": "$1"
+      }
+    }
+  },
+  "amount": {
+    "message": "Сума"
+  },
+  "appDesc": {
+    "message": "Маркирайте цена, щракнете с десния бутон и я вижте преобразувана. Задайте валутите по подразбиране веднъж."
+  },
+  "appName": {
+    "message": "Highlight Currency Converter"
+  },
+  "cardLabel": {
+    "message": "Преобразуване на валута"
+  },
+  "close": {
+    "message": "Затвори"
+  },
+  "commandDesc": {
+    "message": "Преобразувай маркираната сума с валутите по подразбиране"
+  },
+  "convertFrom": {
+    "message": "Преобразувай от"
+  },
+  "convertTo": {
+    "message": "Преобразувай в"
+  },
+  "converting": {
+    "message": "Преобразувам..."
+  },
+  "copied": {
+    "message": "Копирано"
+  },
+  "copy": {
+    "message": "Копирай"
+  },
+  "copyDiagnostics": {
+    "message": "Копирай диагностиката"
+  },
+  "copyFailed": {
+    "message": "Копирането не успя"
+  },
+  "copyFailedResult": {
+    "message": "Копирането не успя. Резултатът е $RESULT$.",
+    "placeholders": {
+      "result": {
+        "content": "$1"
+      }
+    }
+  },
+  "couldNotSave": {
+    "message": "Не можа да се запази"
+  },
+  "couldNotSaveDefault": {
+    "message": "Двойката по подразбиране не можа да се запази."
+  },
+  "couldNotSaveRateServer": {
+    "message": "Сървърът за курсове не можа да се запази."
+  },
+  "currencyFromSelection": {
+    "message": "Валутата е взета от вашия избор."
+  },
+  "customRateServer": {
+    "message": "Персонализиран сървър за курсове (по избор)"
+  },
+  "defaultPair": {
+    "message": "Двойка по подразбиране"
+  },
+  "defaultPairSaved": {
+    "message": "Двойката по подразбиране е запазена: $FROM$ → $TO$.",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "defaultSaved": {
+    "message": "Запазено по подразбиране"
+  },
+  "diagnosticsCopied": {
+    "message": "Диагностиката е копирана."
+  },
+  "enterAmount": {
+    "message": "Въведете сума"
+  },
+  "fetchingRate": {
+    "message": "Извличам дневния курс..."
+  },
+  "fromLabel": {
+    "message": "От"
+  },
+  "highlightFirst": {
+    "message": "Първо маркирайте цена, след това натиснете отново клавишната комбинация."
+  },
+  "lastSavedRate": {
+    "message": "последен запазен курс, опресняването не успя"
+  },
+  "lastSavedRateShort": {
+    "message": "последен запазен курс"
+  },
+  "loading": {
+    "message": "Зареждане"
+  },
+  "makeDefault": {
+    "message": "Направи по подразбиране"
+  },
+  "menuConvert": {
+    "message": "Преобразувай $FROM$ → $TO$",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "menuFromAnother": {
+    "message": "От друга валута → $TO$",
+    "placeholders": {
+      "to": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSettings": {
+    "message": "Настройки..."
+  },
+  "menuToAnother": {
+    "message": "$FROM$ → друга валута",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      }
+    }
+  },
+  "noNumber": {
+    "message": "В избора няма число. Маркирайте само цената и опитайте отново."
+  },
+  "noRate": {
+    "message": "Няма наличен курс"
+  },
+  "rateError": {
+    "message": "Курсът не можа да бъде извлечен. Проверете връзката и опитайте отново."
+  },
+  "rateServerSaved": {
+    "message": "Сървърът за курсове е запазен."
+  },
+  "reportProblem": {
+    "message": "Съобщи за проблем"
+  },
+  "saveRateServer": {
+    "message": "Запази сървъра за курсове"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "shortcutNotAssigned": {
+    "message": "все още не е зададена, задайте я на chrome://extensions/shortcuts"
+  },
+  "shortcutNote": {
+    "message": "Маркирайте цена, щракнете с десния бутон за преобразуване или натиснете $SHORTCUT$.",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1"
+      }
+    }
+  },
+  "swap": {
+    "message": "Размени"
+  },
+  "swapCurrencies": {
+    "message": "Размени валутите"
+  },
+  "toLabel": {
+    "message": "В"
+  },
+  "usingDefaultRateSource": {
+    "message": "Използва се източникът на курсове по подразбиране."
+  },
+  "localeTag": {
+    "message": "bg"
+  }
+}
