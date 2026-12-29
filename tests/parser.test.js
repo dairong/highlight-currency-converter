@@ -134,6 +134,53 @@ test("currency names resolve for every supported code", () => {
   assert.equal(lib.CODES.length, 30);
 });
 
+test("adjacent currency markers touch a bare number selection", () => {
+  const adj = lib.detectAdjacentCurrency;
+  assert.deepEqual(adj("¥", ""), { code: "JPY", side: "before", length: 1 });
+  assert.deepEqual(adj("", " JPY"), { code: "JPY", side: "after", length: 4 });
+  assert.equal(adj("€", "").code, "EUR");
+  assert.equal(adj("", " EUR").code, "EUR");
+  assert.equal(adj("C$", "").code, "CAD");
+  assert.equal(adj("", " CAD").code, "CAD");
+  assert.equal(adj("CN¥", "").code, "CNY");
+  assert.equal(adj("", " RMB").code, "CNY");
+  assert.equal(adj("", " yen").code, "JPY");
+  assert.equal(adj("", " Canadian dollars").code, "CAD");
+});
+
+test("adjacent markers allow spaces on both sides", () => {
+  const adj = lib.detectAdjacentCurrency;
+  assert.deepEqual(adj("¥ ", ""), { code: "JPY", side: "before", length: 2 });
+  assert.deepEqual(adj("", " ¥"), { code: "JPY", side: "after", length: 2 });
+  assert.equal(adj("JPY ", "").code, "JPY");
+  assert.equal(adj("", " JPY").code, "JPY");
+  assert.equal(adj("€ ", "").code, "EUR");
+  assert.equal(adj("", " €").code, "EUR");
+  // Non-breaking and narrow no-break spaces count as space.
+  assert.equal(adj("¥\u00a0", "").code, "JPY");
+  assert.equal(adj("", "\u202f¥").code, "JPY");
+  assert.equal(adj("Price: €\u2009", "").code, "EUR");
+});
+
+test("adjacent detection does not jump across words or prices", () => {
+  const adj = lib.detectAdjacentCurrency;
+  // Bare dollar stays ambiguous.
+  assert.equal(adj("$", ""), null);
+  assert.equal(adj("", " $"), null);
+  // Currency mentioned elsewhere in the paragraph.
+  assert.equal(adj("Total in EUR: ", ""), null);
+  assert.equal(adj("Prices in yen. Total ", ""), null);
+  assert.equal(adj("", " (JPY)"), null);
+  // Neighboring prices own their markers.
+  assert.equal(adj("100 EUR ", ""), null);
+  assert.equal(adj("", " ¥22,750"), null);
+  // Dates and lowercase codes are not markers.
+  assert.equal(adj("Dec 29, ", ""), null);
+  assert.equal(adj("", " cad"), null);
+  // A marker after a comma belongs to what follows.
+  assert.equal(adj("", ", JPY"), null);
+});
+
 test("localized string helper falls back to English", () => {
   assert.equal(lib.t("copy", [], "Copy"), "Copy");
   assert.equal(lib.t("menuConvert", ["CAD", "USD"], "Convert $1 → $2"),
