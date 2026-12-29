@@ -414,6 +414,11 @@ function convertSelectionText(text, tab, from, to, useDetected, settings) {
       from: effectiveFrom,
       to: to,
       detected: detected,
+      // Only the default item may use page context next to a bare
+      // number; an explicit submenu pair must not be overridden.
+      // On restricted pages the popup fallback has no page context
+      // and simply keeps the default pair.
+      detectContext: Boolean(useDetected && !detected),
       defaultFrom: settings.from,
       defaultTo: settings.to
     }, amounts, effectiveFrom, to);
