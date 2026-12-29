@@ -165,7 +165,7 @@
     "message": "Postavke"
   },
   "shortcutNotAssigned": {
-    "message": "još nije dodijeljen, postavite ga na chrome://extensions/shortcuts"
+    "message": "Nije dodijeljen"
   },
   "shortcutNote": {
     "message": "Označite cijenu, kliknite desnom tipkom za pretvaranje ili pritisnite $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Poslužitelj tečajeva spremljen, ali nije odgovorio. Za sada se koristi zadani izvor tečajeva."
+  },
+  "keyboardShortcut": {
+    "message": "Tipkovnički prečac"
+  },
+  "changeShortcut": {
+    "message": "Promijeni prečac"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adresa postavki prečaca je kopirana: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Postavke prečaca nije moguće otvoriti. Zalijepite chrome://extensions/shortcuts u Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Označite cijenu i desnim klikom je pretvorite. Tipkovnički prečac još nije dodijeljen."
   }
 }

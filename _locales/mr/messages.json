@@ -165,7 +165,7 @@
     "message": "सेटिंग्ज"
   },
   "shortcutNotAssigned": {
-    "message": "अद्याप नियुक्त नाही, chrome://extensions/shortcuts येथे सेट करा"
+    "message": "नियुक्त नाही"
   },
   "shortcutNote": {
     "message": "किंमत निवडा, रूपांतरासाठी उजवे क्लिक करा किंवा $SHORTCUT$ दाबा.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "changeShortcut": {
+    "message": "शॉर्टकट बदला"
+  },
+  "shortcutAddressCopied": {
+    "message": "शॉर्टकट सेटिंग्जचा पत्ता कॉपी झाला: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "शॉर्टकट सेटिंग्ज उघडता आली नाहीत. Chrome मध्ये chrome://extensions/shortcuts चिकटवा."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "किंमत हायलाइट करा आणि रूपांतरित करण्यासाठी उजवे क्लिक करा. अद्याप कीबोर्ड शॉर्टकट नियुक्त नाही."
   }
 }

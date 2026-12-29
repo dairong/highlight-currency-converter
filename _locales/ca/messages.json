@@ -165,7 +165,7 @@
     "message": "Configuració"
   },
   "shortcutNotAssigned": {
-    "message": "encara sense assignar, defineix-ne una a chrome://extensions/shortcuts"
+    "message": "Sense assignar"
   },
   "shortcutNote": {
     "message": "Ressalta un preu, fes clic dret per convertir-lo o prem $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Servidor de tipus desat, però no ha respost. De moment s'utilitza la font predeterminada."
+  },
+  "keyboardShortcut": {
+    "message": "Drecera de teclat"
+  },
+  "changeShortcut": {
+    "message": "Canvia la drecera"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adreça de la configuració de dreceres copiada: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "No s'ha pogut obrir la configuració de dreceres. Enganxa chrome://extensions/shortcuts a Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Ressalta un preu i fes clic amb el botó dret per convertir-lo. Encara no hi ha cap drecera de teclat assignada."
   }
 }

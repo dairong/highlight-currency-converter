@@ -165,7 +165,7 @@
     "message": "Indstillinger"
   },
   "shortcutNotAssigned": {
-    "message": "endnu ikke tildelt, vælg en på chrome://extensions/shortcuts"
+    "message": "Ikke tildelt"
   },
   "shortcutNote": {
     "message": "Markér en pris, højreklik for at omregne den, eller tryk på $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kursserver gemt, men den svarede ikke. Standardkilden bruges indtil videre."
+  },
+  "keyboardShortcut": {
+    "message": "Tastaturgenvej"
+  },
+  "changeShortcut": {
+    "message": "Skift genvej"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adressen til genvejsindstillinger er kopieret: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Genvejsindstillingerne kunne ikke åbnes. Indsæt chrome://extensions/shortcuts i Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Fremhæv en pris, og højreklik for at konvertere den. Der er endnu ikke tildelt en tastaturgenvej."
   }
 }

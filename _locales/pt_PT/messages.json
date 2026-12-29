@@ -165,7 +165,7 @@
     "message": "Definições"
   },
   "shortcutNotAssigned": {
-    "message": "ainda não atribuído, defina um em chrome://extensions/shortcuts"
+    "message": "Não atribuído"
   },
   "shortcutNote": {
     "message": "Destaque um preço, clique com o botão direito para converter ou prima $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Servidor de taxas guardado, mas não respondeu. A usar a fonte predefinida por agora."
+  },
+  "keyboardShortcut": {
+    "message": "Atalho de teclado"
+  },
+  "changeShortcut": {
+    "message": "Alterar atalho"
+  },
+  "shortcutAddressCopied": {
+    "message": "Endereço das definições de atalhos copiado: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Não foi possível abrir as definições de atalhos. Cole chrome://extensions/shortcuts no Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Destaque um preço e clique com o botão direito para convertê-lo. Ainda não foi atribuído nenhum atalho de teclado."
   }
 }

@@ -165,7 +165,7 @@
     "message": "सेटिंग"
   },
   "shortcutNotAssigned": {
-    "message": "अभी तय नहीं है, chrome://extensions/shortcuts पर एक तय करें"
+    "message": "तय नहीं है"
   },
   "shortcutNote": {
     "message": "कीमत चुनें, बदलने के लिए राइट-क्लिक करें, या $SHORTCUT$ दबाएँ।",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "दर सर्वर सहेजा गया, लेकिन उसने जवाब नहीं दिया। अभी डिफ़ॉल्ट दर स्रोत का उपयोग हो रहा है।"
+  },
+  "keyboardShortcut": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "changeShortcut": {
+    "message": "शॉर्टकट बदलें"
+  },
+  "shortcutAddressCopied": {
+    "message": "शॉर्टकट सेटिंग का पता कॉपी हो गया: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "शॉर्टकट सेटिंग नहीं खुल सकी। Chrome में chrome://extensions/shortcuts चिपकाएँ।"
+  },
+  "shortcutNoteUnassigned": {
+    "message": "कीमत हाइलाइट करें और बदलने के लिए राइट-क्लिक करें। अभी कोई कीबोर्ड शॉर्टकट तय नहीं है।"
   }
 }

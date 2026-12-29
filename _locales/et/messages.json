@@ -165,7 +165,7 @@
     "message": "Seaded"
   },
   "shortcutNotAssigned": {
-    "message": "pole veel määratud, vali üks aadressil chrome://extensions/shortcuts"
+    "message": "Määramata"
   },
   "shortcutNote": {
     "message": "Tõsta hind esile, tee teisendamiseks paremklõps või vajuta $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kursiserver salvestatud, kuid see ei vastanud. Praegu kasutatakse vaikimisi kursiallikat."
+  },
+  "keyboardShortcut": {
+    "message": "Klaviatuuri otsetee"
+  },
+  "changeShortcut": {
+    "message": "Muuda otseteed"
+  },
+  "shortcutAddressCopied": {
+    "message": "Otseteede seadete aadress kopeeritud: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Otseteede seadeid ei saanud avada. Kleebi chrome://extensions/shortcuts Chrome'i."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Tõsta hind esile ja teisendamiseks klõpsa parema nupuga. Klaviatuuri otseteed pole veel määratud."
   }
 }

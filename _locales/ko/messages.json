@@ -165,7 +165,7 @@
     "message": "설정"
   },
   "shortcutNotAssigned": {
-    "message": "아직 할당되지 않음, chrome://extensions/shortcuts에서 설정하세요"
+    "message": "할당되지 않음"
   },
   "shortcutNote": {
     "message": "가격을 강조 표시하고 마우스 오른쪽 버튼을 클릭해 변환하거나 $SHORTCUT$를 누르세요.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "환율 서버를 저장했지만 응답이 없습니다. 당분간 기본 환율 소스를 사용합니다."
+  },
+  "keyboardShortcut": {
+    "message": "키보드 단축키"
+  },
+  "changeShortcut": {
+    "message": "단축키 변경"
+  },
+  "shortcutAddressCopied": {
+    "message": "단축키 설정 주소가 복사되었습니다: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "단축키 설정을 열 수 없습니다. Chrome에 chrome://extensions/shortcuts를 붙여넣으세요."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "가격을 선택하고 마우스 오른쪽 버튼을 클릭해 변환하세요. 아직 키보드 단축키가 할당되지 않았습니다."
   }
 }

@@ -165,7 +165,7 @@
     "message": "Ajustes"
   },
   "shortcutNotAssigned": {
-    "message": "aún sin asignar, define uno en chrome://extensions/shortcuts"
+    "message": "Sin asignar"
   },
   "shortcutNote": {
     "message": "Resalta un precio, haz clic derecho para convertirlo o pulsa $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Servidor de tasas guardado, pero no respondió. Se usa la fuente predeterminada por ahora."
+  },
+  "keyboardShortcut": {
+    "message": "Atajo de teclado"
+  },
+  "changeShortcut": {
+    "message": "Cambiar atajo"
+  },
+  "shortcutAddressCopied": {
+    "message": "Dirección de ajustes de atajos copiada: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "No se pudieron abrir los ajustes de atajos. Pega chrome://extensions/shortcuts en Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Resalta un precio y haz clic derecho para convertirlo. Aún no hay un atajo de teclado asignado."
   }
 }

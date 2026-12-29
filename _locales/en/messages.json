@@ -165,7 +165,7 @@
     "message": "Settings"
   },
   "shortcutNotAssigned": {
-    "message": "not assigned yet, set one at chrome://extensions/shortcuts"
+    "message": "Not assigned"
   },
   "shortcutNote": {
     "message": "Highlight a price, right-click to convert it, or press $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "changeShortcut": {
+    "message": "Change shortcut"
+  },
+  "shortcutAddressCopied": {
+    "message": "Shortcut settings address copied: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Could not open shortcut settings. Paste chrome://extensions/shortcuts into Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Highlight a price and right-click to convert it. No keyboard shortcut is assigned yet."
   }
 }

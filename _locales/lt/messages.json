@@ -165,7 +165,7 @@
     "message": "Nustatymai"
   },
   "shortcutNotAssigned": {
-    "message": "dar nepriskirtas, pasirinkite jį adresu chrome://extensions/shortcuts"
+    "message": "Nepriskirtas"
   },
   "shortcutNote": {
     "message": "Pažymėkite kainą, spustelėkite dešiniuoju mygtuku, kad ją konvertuotumėte, arba paspauskite $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kursų serveris išsaugotas, bet neatsakė. Kol kas naudojamas numatytasis kursų šaltinis."
+  },
+  "keyboardShortcut": {
+    "message": "Spartusis klavišas"
+  },
+  "changeShortcut": {
+    "message": "Keisti spartųjį klavišą"
+  },
+  "shortcutAddressCopied": {
+    "message": "Sparčiųjų klavišų nustatymų adresas nukopijuotas: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Nepavyko atidaryti sparčiųjų klavišų nustatymų. Įklijuokite chrome://extensions/shortcuts į „Chrome“."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Pažymėkite kainą ir spustelėkite dešinįjį mygtuką, kad konvertuotumėte. Spartusis klavišas dar nepriskirtas."
   }
 }

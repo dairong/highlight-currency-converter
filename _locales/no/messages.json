@@ -165,7 +165,7 @@
     "message": "Innstillinger"
   },
   "shortcutNotAssigned": {
-    "message": "ikke tilordnet ennå, velg en på chrome://extensions/shortcuts"
+    "message": "Ikke tilordnet"
   },
   "shortcutNote": {
     "message": "Marker en pris, høyreklikk for å regne den om, eller trykk på $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kursserver lagret, men den svarte ikke. Standardkilden brukes inntil videre."
+  },
+  "keyboardShortcut": {
+    "message": "Tastatursnarvei"
+  },
+  "changeShortcut": {
+    "message": "Endre snarvei"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adressen til snarveiinnstillingene er kopiert: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Kunne ikke åpne snarveiinnstillingene. Lim inn chrome://extensions/shortcuts i Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Merk en pris og høyreklikk for å konvertere den. Ingen tastatursnarvei er tilordnet ennå."
   }
 }

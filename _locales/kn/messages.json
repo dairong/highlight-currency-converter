@@ -165,7 +165,7 @@
     "message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
   },
   "shortcutNotAssigned": {
-    "message": "ಇನ್ನೂ ನಿಯೋಜಿಸಿಲ್ಲ, chrome://extensions/shortcuts ನಲ್ಲಿ ಒಂದನ್ನು ಹೊಂದಿಸಿ"
+    "message": "ನಿಯೋಜಿಸಿಲ್ಲ"
   },
   "shortcutNote": {
     "message": "ಬೆಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಪರಿವರ್ತಿಸಲು ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ, ಅಥವಾ $SHORTCUT$ ಒತ್ತಿ.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್"
+  },
+  "changeShortcut": {
+    "message": "ಶಾರ್ಟ್‌ಕಟ್ ಬದಲಾಯಿಸಿ"
+  },
+  "shortcutAddressCopied": {
+    "message": "ಶಾರ್ಟ್‌ಕಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ವಿಳಾಸ ನಕಲಿಸಲಾಗಿದೆ: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "ಶಾರ್ಟ್‌ಕಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. Chrome ನಲ್ಲಿ chrome://extensions/shortcuts ಅಂಟಿಸಿ."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "ಬೆಲೆಯನ್ನು ಹೈಲೈಟ್ ಮಾಡಿ ಪರಿವರ್ತಿಸಲು ಬಲ ಕ್ಲಿಕ್ ಮಾಡಿ. ಇನ್ನೂ ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್ ನಿಯೋಜಿಸಿಲ್ಲ."
   }
 }

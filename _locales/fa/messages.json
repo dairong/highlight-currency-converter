@@ -165,7 +165,7 @@
     "message": "تنظیمات"
   },
   "shortcutNotAssigned": {
-    "message": "هنوز تعیین نشده است، در chrome://extensions/shortcuts یکی تعیین کنید"
+    "message": "تعیین نشده"
   },
   "shortcutNote": {
     "message": "قیمتی را انتخاب کنید، برای تبدیل راست‌کلیک کنید، یا $SHORTCUT$ را بزنید.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "سرور نرخ ذخیره شد، اما پاسخ نداد. فعلاً از منبع نرخ پیش‌فرض استفاده می‌شود."
+  },
+  "keyboardShortcut": {
+    "message": "میانبر صفحه‌کلید"
+  },
+  "changeShortcut": {
+    "message": "تغییر میانبر"
+  },
+  "shortcutAddressCopied": {
+    "message": "نشانی تنظیمات میانبر کپی شد: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "تنظیمات میانبر باز نشد. chrome://extensions/shortcuts را در Chrome بچسبانید."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "قیمتی را برجسته کنید و برای تبدیل، راست‌کلیک کنید. هنوز میانبر صفحه‌کلیدی تعیین نشده است."
   }
 }

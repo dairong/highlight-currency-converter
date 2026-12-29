@@ -14,6 +14,9 @@
   var saveRateUrlButton = document.getElementById("save-rate-url");
   var advancedEl = document.getElementById("advanced");
   var shortcutNoteEl = document.getElementById("shortcut-note");
+  var shortcutValueEl = document.getElementById("shortcut-value");
+  var changeShortcutButton = document.getElementById("change-shortcut");
+  var shortcutStatusEl = document.getElementById("shortcut-status");
   var diagnosticsButton = document.getElementById("copy-diagnostics");
 
   var defaults = { from: "CAD", to: "USD" };
@@ -42,10 +45,20 @@
     el.setAttribute("aria-label",
       t(el.getAttribute("data-i18n-aria"), [], el.getAttribute("aria-label")));
   });
-  var shortcutText = "Ctrl+Shift+Y";
+  var shortcutText = "…";
+  var shortcutAssigned = null;
   function renderShortcutNote() {
-    shortcutNoteEl.textContent = t("shortcutNote", [shortcutText],
-      "Highlight a price, right-click to convert it, or press $1.");
+    if (shortcutAssigned) {
+      shortcutNoteEl.textContent = t("shortcutNote", [shortcutText],
+        "Highlight a price, right-click to convert it, or press $1.");
+      shortcutValueEl.setAttribute("dir", "ltr");
+    } else {
+      shortcutNoteEl.textContent = t("shortcutNoteUnassigned", [],
+        "Highlight a price and right-click to convert it. " +
+        "No keyboard shortcut is assigned yet.");
+      shortcutValueEl.removeAttribute("dir");
+    }
+    shortcutValueEl.textContent = shortcutText;
   }
   renderShortcutNote();
 
@@ -268,22 +281,68 @@
   }
 
   // Show the shortcut Chrome actually assigned, which can differ from the
-  // suggested one if another extension claimed it first.
-  if (chrome.commands && chrome.commands.getAll) {
+  // suggested one if another extension claimed it first. Chrome owns
+  // shortcut assignment, so Settings links to Chrome's own page and
+  // re-reads the value whenever this popup regains focus.
+  function refreshShortcut() {
+    if (!chrome.commands || !chrome.commands.getAll) return;
     chrome.commands.getAll(function (commands) {
+      if (chrome.runtime.lastError) return;
       var command = (commands || []).filter(function (entry) {
         return entry.name === "convert-selection";
       })[0];
-      if (command && command.shortcut) {
-        shortcutText = command.shortcut;
-        renderShortcutNote();
-      } else if (command) {
-        shortcutText = t("shortcutNotAssigned", [],
-          "not assigned yet, set one at chrome://extensions/shortcuts");
-        renderShortcutNote();
-      }
+      if (!command) return;
+      shortcutAssigned = Boolean(command.shortcut);
+      shortcutText = command.shortcut || t("shortcutNotAssigned", [],
+        "Not assigned");
+      renderShortcutNote();
     });
   }
+  refreshShortcut();
+  window.addEventListener("focus", refreshShortcut);
+  window.addEventListener("pageshow", refreshShortcut);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refreshShortcut();
+  });
+
+  function copyShortcutSettingsAddress() {
+    function failed() {
+      shortcutStatusEl.textContent = t("shortcutOpenFailed", [],
+        "Could not open shortcut settings. Paste " +
+        "chrome://extensions/shortcuts into Chrome.");
+      shortcutStatusEl.className = "status error";
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      failed();
+      return;
+    }
+    try {
+      navigator.clipboard.writeText("chrome://extensions/shortcuts")
+        .then(function () {
+          shortcutStatusEl.textContent = t("shortcutAddressCopied", [],
+            "Shortcut settings address copied: " +
+            "chrome://extensions/shortcuts");
+          shortcutStatusEl.className = "status";
+        }).catch(failed);
+    } catch (error) {
+      failed();
+    }
+  }
+
+  changeShortcutButton.addEventListener("click", function () {
+    if (!chrome.tabs || !chrome.tabs.create) {
+      copyShortcutSettingsAddress();
+      return;
+    }
+    try {
+      chrome.tabs.create({ url: "chrome://extensions/shortcuts" },
+        function () {
+          if (chrome.runtime.lastError) copyShortcutSettingsAddress();
+        });
+    } catch (error) {
+      copyShortcutSettingsAddress();
+    }
+  });
 
   // A diagnostics block the user can paste into a problem report. It
   // contains no highlighted text and no amounts, by design.

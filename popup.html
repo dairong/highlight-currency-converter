@@ -43,6 +43,13 @@
       <summary data-i18n="settings">Settings</summary>
       <p class="note" id="shortcut-note">Highlight a price, right-click to
         convert it, or press Ctrl+Shift+Y.</p>
+      <div class="shortcut-row">
+        <span class="shortcut-label" data-i18n="keyboardShortcut">Keyboard shortcut</span>
+        <code id="shortcut-value">…</code>
+        <button id="change-shortcut" type="button" class="secondary-inline"
+                data-i18n="changeShortcut">Change shortcut</button>
+      </div>
+      <p id="shortcut-status" class="status" role="status"></p>
       <label class="field">
         <span data-i18n="customRateServer">Custom rate server (optional)</span>
         <input id="rate-url" type="url" autocomplete="off"

@@ -165,7 +165,7 @@
     "message": "সেটিংস"
   },
   "shortcutNotAssigned": {
-    "message": "এখনো নির্ধারিত হয়নি, chrome://extensions/shortcuts-এ একটি ঠিক করুন"
+    "message": "নির্ধারিত নয়"
   },
   "shortcutNote": {
     "message": "দাম নির্বাচন করুন, রূপান্তরে ডান-ক্লিক করুন, অথবা $SHORTCUT$ চাপুন।",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "কীবোর্ড শর্টকাট"
+  },
+  "changeShortcut": {
+    "message": "শর্টকাট বদলান"
+  },
+  "shortcutAddressCopied": {
+    "message": "শর্টকাট সেটিংসের ঠিকানা কপি হয়েছে: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "শর্টকাট সেটিংস খোলা যায়নি। Chrome-এ chrome://extensions/shortcuts পেস্ট করুন।"
+  },
+  "shortcutNoteUnassigned": {
+    "message": "একটি দাম হাইলাইট করে রূপান্তর করতে ডান-ক্লিক করুন। এখনো কোনো কীবোর্ড শর্টকাট নির্ধারিত হয়নি।"
   }
 }

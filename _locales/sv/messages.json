@@ -165,7 +165,7 @@
     "message": "Inställningar"
   },
   "shortcutNotAssigned": {
-    "message": "inte tilldelad än, välj en på chrome://extensions/shortcuts"
+    "message": "Inte tilldelad"
   },
   "shortcutNote": {
     "message": "Markera ett pris, högerklicka för att räkna om det, eller tryck på $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kursservern sparades men svarade inte. Standardkällan används tills vidare."
+  },
+  "keyboardShortcut": {
+    "message": "Tangentbordsgenväg"
+  },
+  "changeShortcut": {
+    "message": "Ändra genväg"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adressen till genvägsinställningarna har kopierats: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Det gick inte att öppna genvägsinställningarna. Klistra in chrome://extensions/shortcuts i Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Markera ett pris och högerklicka för att konvertera det. Ingen tangentbordsgenväg är tilldelad än."
   }
 }

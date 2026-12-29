@@ -55,3 +55,25 @@ test("body declares a fixed comfortable width with no viewport cap", () => {
 test("footer items do not wrap internally", () => {
   assert.match(css, /footer > \* \{ white-space: nowrap; \}/);
 });
+
+test("settings can open Chrome shortcut settings with a copy fallback", () => {
+  const js = fs.readFileSync(path.join(ROOT, "popup.js"), "utf8");
+  assert.match(html, /id="change-shortcut"/);
+  assert.match(html, /data-i18n="changeShortcut"/);
+  assert.match(html, /id="shortcut-value"/);
+  assert.match(js, /chrome\.tabs\.create\(\{\s*url:\s*"chrome:\/\/extensions\/shortcuts"/s);
+  assert.match(js, /navigator\.clipboard\.writeText\("chrome:\/\/extensions\/shortcuts"\)/);
+  assert.match(js, /shortcutAddressCopied/);
+  assert.match(js, /shortcutOpenFailed/);
+});
+
+test("popup re-reads the assigned shortcut when it regains focus", () => {
+  const js = fs.readFileSync(path.join(ROOT, "popup.js"), "utf8");
+  assert.match(js, /function refreshShortcut\(\)/);
+  assert.match(js, /chrome\.commands\.getAll/);
+  assert.match(js, /window\.addEventListener\("focus", refreshShortcut\)/);
+  assert.match(js, /document\.addEventListener\("visibilitychange"/);
+  assert.match(js, /window\.addEventListener\("pageshow", refreshShortcut\)/);
+  assert.match(js, /shortcutNoteUnassigned/);
+  assert.match(html, /id="shortcut-status"/);
+});

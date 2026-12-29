@@ -165,7 +165,7 @@
     "message": "設定"
   },
   "shortcutNotAssigned": {
-    "message": "未割り当てです。chrome://extensions/shortcuts で設定してください"
+    "message": "未割り当て"
   },
   "shortcutNote": {
     "message": "価格をハイライトして右クリックで換算するか、$SHORTCUT$ を押してください。",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "レートサーバーを保存しましたが、応答がありませんでした。当面は既定のレート元を使用します。"
+  },
+  "keyboardShortcut": {
+    "message": "キーボード ショートカット"
+  },
+  "changeShortcut": {
+    "message": "ショートカットを変更"
+  },
+  "shortcutAddressCopied": {
+    "message": "ショートカット設定のアドレスをコピーしました: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "ショートカット設定を開けませんでした。Chrome に chrome://extensions/shortcuts を貼り付けてください。"
+  },
+  "shortcutNoteUnassigned": {
+    "message": "価格を選択して右クリックすると変換できます。キーボード ショートカットはまだ割り当てられていません。"
   }
 }

@@ -165,7 +165,7 @@
     "message": "Настройки"
   },
   "shortcutNotAssigned": {
-    "message": "все още не е зададена, задайте я на chrome://extensions/shortcuts"
+    "message": "Не е зададена"
   },
   "shortcutNote": {
     "message": "Маркирайте цена, щракнете с десния бутон за преобразуване или натиснете $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Сървърът за курсове е запазен, но не отговори. Засега се използва източникът по подразбиране."
+  },
+  "keyboardShortcut": {
+    "message": "Клавишна комбинация"
+  },
+  "changeShortcut": {
+    "message": "Промяна на комбинацията"
+  },
+  "shortcutAddressCopied": {
+    "message": "Адресът на настройките за комбинации е копиран: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Настройките за комбинации не можаха да се отворят. Поставете chrome://extensions/shortcuts в Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Маркирайте цена и щракнете с десния бутон, за да я конвертирате. Все още няма зададена клавишна комбинация."
   }
 }

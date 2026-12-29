@@ -53,9 +53,10 @@ way rather than from the Web Store.
   the right-click menu opens that same popup. There is no separate
   settings screen. The default pair drives the first menu item, both
   submenus, and the keyboard shortcut.
-- **Keyboard:** highlight a price and press `Ctrl+Shift+Y`. You can
-  change this at `chrome://extensions/shortcuts`. The popup shows the
-  shortcut Chrome actually assigned.
+- **Keyboard:** highlight a price and press `Ctrl+Shift+Y`. Settings in
+  the popup shows the shortcut Chrome actually assigned. **Change
+  shortcut** opens Chrome's shortcut settings, where you can edit or
+  clear it. Reopen the popup and it shows the new shortcut.
 - **Whole price blocks:** highlight "$120 per night, $840 total" and
   the card converts each figure, not just the first.
 - **Toolbar popup:** type an amount and convert it directly. Opening

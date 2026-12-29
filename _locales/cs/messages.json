@@ -165,7 +165,7 @@
     "message": "Nastavení"
   },
   "shortcutNotAssigned": {
-    "message": "zatím není přiřazena, zvolte ji na adrese chrome://extensions/shortcuts"
+    "message": "Nepřiřazeno"
   },
   "shortcutNote": {
     "message": "Zvýrazněte cenu, klikněte pravým tlačítkem pro přepočet, nebo stiskněte $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Server kurzů uložen, ale neodpověděl. Zatím se používá výchozí zdroj kurzů."
+  },
+  "keyboardShortcut": {
+    "message": "Klávesová zkratka"
+  },
+  "changeShortcut": {
+    "message": "Změnit zkratku"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adresa nastavení zkratek byla zkopírována: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Nastavení zkratek se nepodařilo otevřít. Vložte chrome://extensions/shortcuts do Chromu."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Zvýrazněte cenu a kliknutím pravým tlačítkem ji převeďte. Klávesová zkratka zatím není přiřazena."
   }
 }

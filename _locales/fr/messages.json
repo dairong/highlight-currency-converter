@@ -165,7 +165,7 @@
     "message": "Paramètres"
   },
   "shortcutNotAssigned": {
-    "message": "pas encore attribué, définissez-en un sur chrome://extensions/shortcuts"
+    "message": "Non attribué"
   },
   "shortcutNote": {
     "message": "Surlignez un prix, faites un clic droit pour le convertir, ou appuyez sur $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Serveur de taux enregistré, mais il n'a pas répondu. Source par défaut utilisée pour le moment."
+  },
+  "keyboardShortcut": {
+    "message": "Raccourci clavier"
+  },
+  "changeShortcut": {
+    "message": "Modifier le raccourci"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adresse des paramètres de raccourcis copiée : chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Impossible d'ouvrir les paramètres de raccourcis. Collez chrome://extensions/shortcuts dans Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Surlignez un prix et faites un clic droit pour le convertir. Aucun raccourci clavier n'est encore attribué."
   }
 }

@@ -165,7 +165,7 @@
     "message": "設定"
   },
   "shortcutNotAssigned": {
-    "message": "尚未指派，請在 chrome://extensions/shortcuts 設定"
+    "message": "未指派"
   },
   "shortcutNote": {
     "message": "反白價格，按右鍵換算，或按 $SHORTCUT$。",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "匯率伺服器已儲存，但沒有回應。暫時使用預設匯率來源。"
+  },
+  "keyboardShortcut": {
+    "message": "鍵盤快速鍵"
+  },
+  "changeShortcut": {
+    "message": "變更快速鍵"
+  },
+  "shortcutAddressCopied": {
+    "message": "已複製快速鍵設定地址：chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "無法開啟快速鍵設定。請將 chrome://extensions/shortcuts 貼到 Chrome。"
+  },
+  "shortcutNoteUnassigned": {
+    "message": "反白價格並按右鍵即可轉換。尚未指派鍵盤快速鍵。"
   }
 }

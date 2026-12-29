@@ -165,7 +165,7 @@
     "message": "ቅንብሮች"
   },
   "shortcutNotAssigned": {
-    "message": "ገና አልተመደበም፣ በchrome://extensions/shortcuts አንድ አዘጋጅ"
+    "message": "አልተመደበም"
   },
   "shortcutNote": {
     "message": "ዋጋ ምረጥ፣ ለመለወጥ በቀኝ ጠቅ አድርግ፣ ወይም $SHORTCUT$ ተጫን።",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "የቁልፍ ሰሌዳ አቋራጭ"
+  },
+  "changeShortcut": {
+    "message": "አቋራጩን ቀይር"
+  },
+  "shortcutAddressCopied": {
+    "message": "የአቋራጭ ቅንብሮች አድራሻ ተቀድቷል: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "የአቋራጭ ቅንብሮችን መክፈት አልተቻለም። chrome://extensions/shortcuts ወደ Chrome ለጥፍ።"
+  },
+  "shortcutNoteUnassigned": {
+    "message": "ዋጋ አጉልተህ ለመቀየር በቀኝ ጠቅ አድርግ። ገና የቁልፍ ሰሌዳ አቋራጭ አልተመደበም።"
   }
 }

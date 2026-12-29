@@ -165,7 +165,7 @@
     "message": "அமைப்புகள்"
   },
   "shortcutNotAssigned": {
-    "message": "இன்னும் ஒதுக்கப்படவில்லை, chrome://extensions/shortcuts இல் அமைக்கவும்"
+    "message": "ஒதுக்கப்படவில்லை"
   },
   "shortcutNote": {
     "message": "விலையைத் தேர்ந்தெடுத்து, மாற்ற வலது கிளிக் செய்யவும் அல்லது $SHORTCUT$ அழுத்தவும்.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "விசைப்பலகை குறுக்குவழி"
+  },
+  "changeShortcut": {
+    "message": "குறுக்குவழியை மாற்று"
+  },
+  "shortcutAddressCopied": {
+    "message": "குறுக்குவழி அமைப்புகளின் முகவரி நகலெடுக்கப்பட்டது: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "குறுக்குவழி அமைப்புகளைத் திறக்க முடியவில்லை. Chrome இல் chrome://extensions/shortcuts ஒட்டவும்."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "விலையைத் தேர்ந்தெடுத்து மாற்ற வலது கிளிக் செய்யவும். விசைப்பலகை குறுக்குவழி இன்னும் ஒதுக்கப்படவில்லை."
   }
 }

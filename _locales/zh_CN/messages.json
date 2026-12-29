@@ -165,7 +165,7 @@
     "message": "设置"
   },
   "shortcutNotAssigned": {
-    "message": "尚未分配，请在 chrome://extensions/shortcuts 设置"
+    "message": "未分配"
   },
   "shortcutNote": {
     "message": "高亮价格，右键点击换算，或按 $SHORTCUT$。",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "汇率服务器已保存，但没有响应。暂时使用默认汇率来源。"
+  },
+  "keyboardShortcut": {
+    "message": "键盘快捷键"
+  },
+  "changeShortcut": {
+    "message": "更改快捷键"
+  },
+  "shortcutAddressCopied": {
+    "message": "已复制快捷键设置地址：chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "无法打开快捷键设置。请将 chrome://extensions/shortcuts 粘贴到 Chrome。"
+  },
+  "shortcutNoteUnassigned": {
+    "message": "高亮价格并右键点击即可转换。尚未分配键盘快捷键。"
   }
 }

@@ -165,7 +165,7 @@
     "message": "Iestatījumi"
   },
   "shortcutNotAssigned": {
-    "message": "vēl nav piešķirts, izvēlieties to vietnē chrome://extensions/shortcuts"
+    "message": "Nav piešķirts"
   },
   "shortcutNote": {
     "message": "Iezīmējiet cenu, noklikšķiniet ar labo pogu, lai to pārrēķinātu, vai nospiediet $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kursu serveris saglabāts, bet neatbildēja. Pagaidām tiek izmantots noklusējuma kursu avots."
+  },
+  "keyboardShortcut": {
+    "message": "Tastatūras īsinājumtaustiņš"
+  },
+  "changeShortcut": {
+    "message": "Mainīt īsinājumtaustiņu"
+  },
+  "shortcutAddressCopied": {
+    "message": "Īsinājumtaustiņu iestatījumu adrese kopēta: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Neizdevās atvērt īsinājumtaustiņu iestatījumus. Ielīmējiet chrome://extensions/shortcuts pārlūkā Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Iezīmējiet cenu un noklikšķiniet ar labo pogu, lai to konvertētu. Tastatūras īsinājumtaustiņš vēl nav piešķirts."
   }
 }

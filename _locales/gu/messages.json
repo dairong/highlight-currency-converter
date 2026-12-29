@@ -165,7 +165,7 @@
     "message": "સેટિંગ્સ"
   },
   "shortcutNotAssigned": {
-    "message": "હજુ નક્કી નથી, chrome://extensions/shortcuts પર એક નક્કી કરો"
+    "message": "નક્કી નથી"
   },
   "shortcutNote": {
     "message": "કિંમત પસંદ કરો, બદલવા જમણું ક્લિક કરો, અથવા $SHORTCUT$ દબાવો.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "કીબોર્ડ શોર્ટકટ"
+  },
+  "changeShortcut": {
+    "message": "શોર્ટકટ બદલો"
+  },
+  "shortcutAddressCopied": {
+    "message": "શોર્ટકટ સેટિંગ્સનું સરનામું કૉપિ થયું: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "શોર્ટકટ સેટિંગ્સ ખૂલી શકી નહીં. Chrome માં chrome://extensions/shortcuts પેસ્ટ કરો."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "કિંમત હાઇલાઇટ કરો અને તેને કન્વર્ટ કરવા જમણું ક્લિક કરો. હજુ કોઈ કીબોર્ડ શોર્ટકટ નક્કી નથી."
   }
 }

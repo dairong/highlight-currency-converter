@@ -165,7 +165,7 @@
     "message": "การตั้งค่า"
   },
   "shortcutNotAssigned": {
-    "message": "ยังไม่ได้กำหนด ตั้งได้ที่ chrome://extensions/shortcuts"
+    "message": "ยังไม่ได้กำหนด"
   },
   "shortcutNote": {
     "message": "ไฮไลต์ราคา คลิกขวาเพื่อแปลง หรือกด $SHORTCUT$",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "บันทึกเซิร์ฟเวอร์อัตราแล้ว แต่ไม่ตอบสนอง กำลังใช้แหล่งอัตราเริ่มต้นไปก่อน"
+  },
+  "keyboardShortcut": {
+    "message": "แป้นพิมพ์ลัด"
+  },
+  "changeShortcut": {
+    "message": "เปลี่ยนแป้นพิมพ์ลัด"
+  },
+  "shortcutAddressCopied": {
+    "message": "คัดลอกที่อยู่การตั้งค่าแป้นพิมพ์ลัดแล้ว: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "เปิดการตั้งค่าแป้นพิมพ์ลัดไม่ได้ วาง chrome://extensions/shortcuts ใน Chrome"
+  },
+  "shortcutNoteUnassigned": {
+    "message": "ไฮไลต์ราคาแล้วคลิกขวาเพื่อแปลง ยังไม่ได้กำหนดแป้นพิมพ์ลัด"
   }
 }

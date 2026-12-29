@@ -165,7 +165,7 @@
     "message": "Налаштування"
   },
   "shortcutNotAssigned": {
-    "message": "ще не призначено, задайте на chrome://extensions/shortcuts"
+    "message": "Не призначено"
   },
   "shortcutNote": {
     "message": "Виділіть ціну, клацніть правою кнопкою для конвертації або натисніть $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Сервер курсів збережено, але він не відповів. Поки використовується джерело курсів за замовчуванням."
+  },
+  "keyboardShortcut": {
+    "message": "Сполучення клавіш"
+  },
+  "changeShortcut": {
+    "message": "Змінити сполучення"
+  },
+  "shortcutAddressCopied": {
+    "message": "Адресу налаштувань сполучень скопійовано: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Не вдалося відкрити налаштування сполучень. Вставте chrome://extensions/shortcuts у Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Виділіть ціну та клацніть правою кнопкою, щоб конвертувати її. Сполучення клавіш ще не призначено."
   }
 }

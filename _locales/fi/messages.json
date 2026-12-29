@@ -165,7 +165,7 @@
     "message": "Asetukset"
   },
   "shortcutNotAssigned": {
-    "message": "ei vielä määritetty, valitse yksi osoitteessa chrome://extensions/shortcuts"
+    "message": "Ei määritetty"
   },
   "shortcutNote": {
     "message": "Korosta hinta, napsauta oikealla muuntaaksesi sen tai paina $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kurssipalvelin tallennettu, mutta se ei vastannut. Käytetään toistaiseksi oletuslähdettä."
+  },
+  "keyboardShortcut": {
+    "message": "Pikanäppäin"
+  },
+  "changeShortcut": {
+    "message": "Vaihda pikanäppäintä"
+  },
+  "shortcutAddressCopied": {
+    "message": "Pikanäppäinasetusten osoite kopioitu: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Pikanäppäinasetuksia ei voitu avata. Liitä chrome://extensions/shortcuts Chromeen."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Korosta hinta ja muunna se napsauttamalla hiiren kakkospainikkeella. Pikanäppäintä ei ole vielä määritetty."
   }
 }

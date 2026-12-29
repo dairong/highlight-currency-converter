@@ -165,7 +165,7 @@
     "message": "Nastavitve"
   },
   "shortcutNotAssigned": {
-    "message": "še ni dodeljena, nastavite jo na chrome://extensions/shortcuts"
+    "message": "Ni dodeljena"
   },
   "shortcutNote": {
     "message": "Označite ceno, kliknite z desno tipko za pretvorbo ali pritisnite $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Strežnik tečajev je shranjen, vendar se ni odzval. Za zdaj se uporablja privzeti vir tečajev."
+  },
+  "keyboardShortcut": {
+    "message": "Bližnjica na tipkovnici"
+  },
+  "changeShortcut": {
+    "message": "Spremeni bližnjico"
+  },
+  "shortcutAddressCopied": {
+    "message": "Naslov nastavitev bližnjic je kopiran: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Nastavitev bližnjic ni bilo mogoče odpreti. Prilepite chrome://extensions/shortcuts v Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Označite ceno in z desnim klikom jo pretvorite. Bližnjica na tipkovnici še ni dodeljena."
   }
 }

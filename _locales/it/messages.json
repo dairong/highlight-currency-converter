@@ -165,7 +165,7 @@
     "message": "Impostazioni"
   },
   "shortcutNotAssigned": {
-    "message": "non ancora assegnata, impostane una su chrome://extensions/shortcuts"
+    "message": "Non assegnata"
   },
   "shortcutNote": {
     "message": "Evidenzia un prezzo, fai clic destro per convertirlo o premi $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Server dei tassi salvato, ma non ha risposto. Per ora viene usata la fonte predefinita."
+  },
+  "keyboardShortcut": {
+    "message": "Scorciatoia da tastiera"
+  },
+  "changeShortcut": {
+    "message": "Cambia scorciatoia"
+  },
+  "shortcutAddressCopied": {
+    "message": "Indirizzo delle impostazioni scorciatoie copiato: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Impossibile aprire le impostazioni scorciatoie. Incolla chrome://extensions/shortcuts in Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Evidenzia un prezzo e fai clic destro per convertirlo. Nessuna scorciatoia da tastiera è ancora assegnata."
   }
 }

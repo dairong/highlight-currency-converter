@@ -5,12 +5,22 @@
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
   2026, pending review with automatic publishing after approval. It is
   not live yet.
-- **Latest tagged version in this repo:** 1.4.9, not yet submitted.
+- **Latest tagged version in this repo:** 1.4.10, not yet submitted.
   The next store submission, once 1.3.2 clears review, should be the
   latest 1.4.x build.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
+
+## 1.4.10 (December 29, 2026)
+
+Settings in the popup now shows the keyboard shortcut Chrome actually
+assigned, with a **Change shortcut** button that opens Chrome's
+shortcut settings. If Chrome blocks that page, the address is copied
+so it can be pasted into Chrome. The popup re-reads the shortcut when
+it regains focus, so reopening it after a change shows the new value.
+New strings are localized in all 54 locales (issue #9, awaiting local
+test before it is added to the release checklist).
 
 ## 1.4.9 (December 29, 2026)
 

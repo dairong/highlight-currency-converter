@@ -165,7 +165,7 @@
     "message": "Ustawienia"
   },
   "shortcutNotAssigned": {
-    "message": "nie przypisano jeszcze, wybierz go na stronie chrome://extensions/shortcuts"
+    "message": "Nie przypisano"
   },
   "shortcutNote": {
     "message": "Zaznacz cenę, kliknij prawym przyciskiem, aby ją przeliczyć, lub naciśnij $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Serwer kursów zapisany, ale nie odpowiedział. Na razie używane jest domyślne źródło kursów."
+  },
+  "keyboardShortcut": {
+    "message": "Skrót klawiaturowy"
+  },
+  "changeShortcut": {
+    "message": "Zmień skrót"
+  },
+  "shortcutAddressCopied": {
+    "message": "Skopiowano adres ustawień skrótów: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Nie udało się otworzyć ustawień skrótów. Wklej chrome://extensions/shortcuts do Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Zaznacz cenę i kliknij prawym przyciskiem, aby ją przeliczyć. Skrót klawiaturowy nie jest jeszcze przypisany."
   }
 }

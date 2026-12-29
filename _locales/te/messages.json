@@ -165,7 +165,7 @@
     "message": "సెట్టింగ్‌లు"
   },
   "shortcutNotAssigned": {
-    "message": "ఇంకా కేటాయించలేదు, chrome://extensions/shortcuts వద్ద సెట్ చేయండి"
+    "message": "కేటాయించలేదు"
   },
   "shortcutNote": {
     "message": "ధరను ఎంచుకుని, మార్చడానికి కుడి క్లిక్ చేయండి లేదా $SHORTCUT$ నొక్కండి.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "కీబోర్డ్ షార్ట్‌కట్"
+  },
+  "changeShortcut": {
+    "message": "షార్ట్‌కట్ మార్చండి"
+  },
+  "shortcutAddressCopied": {
+    "message": "షార్ట్‌కట్ సెట్టింగ్‌ల చిరునామా కాపీ అయింది: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "షార్ట్‌కట్ సెట్టింగ్‌లు తెరవలేకపోయాము. Chromeలో chrome://extensions/shortcuts అతికించండి."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "ధరను హైలైట్ చేసి మార్చడానికి కుడి క్లిక్ చేయండి. కీబోర్డ్ షార్ట్‌కట్ ఇంకా కేటాయించలేదు."
   }
 }

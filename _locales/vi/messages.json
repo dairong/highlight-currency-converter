@@ -165,7 +165,7 @@
     "message": "Cài đặt"
   },
   "shortcutNotAssigned": {
-    "message": "chưa được gán, đặt tại chrome://extensions/shortcuts"
+    "message": "Chưa được gán"
   },
   "shortcutNote": {
     "message": "Bôi đen một giá, nhấp chuột phải để quy đổi, hoặc nhấn $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Đã lưu máy chủ tỷ giá nhưng không phản hồi. Tạm thời dùng nguồn tỷ giá mặc định."
+  },
+  "keyboardShortcut": {
+    "message": "Phím tắt"
+  },
+  "changeShortcut": {
+    "message": "Đổi phím tắt"
+  },
+  "shortcutAddressCopied": {
+    "message": "Đã sao chép địa chỉ cài đặt phím tắt: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Không mở được cài đặt phím tắt. Dán chrome://extensions/shortcuts vào Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Bôi đen giá và nhấp chuột phải để chuyển đổi. Chưa có phím tắt nào được gán."
   }
 }

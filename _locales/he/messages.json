@@ -165,7 +165,7 @@
     "message": "הגדרות"
   },
   "shortcutNotAssigned": {
-    "message": "עדיין לא הוקצה, הגדירו אחד ב־chrome://extensions/shortcuts"
+    "message": "לא הוקצה"
   },
   "shortcutNote": {
     "message": "סמנו מחיר, לחצו לחיצה ימנית כדי להמיר אותו, או לחצו $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "שרת השערים נשמר, אך לא ענה. לעת עתה נעשה שימוש במקור השערים המוגדר כברירת מחדל."
+  },
+  "keyboardShortcut": {
+    "message": "קיצור מקלדת"
+  },
+  "changeShortcut": {
+    "message": "שינוי קיצור"
+  },
+  "shortcutAddressCopied": {
+    "message": "כתובת הגדרות הקיצורים הועתקה: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "לא ניתן לפתוח את הגדרות הקיצורים. הדביקו את chrome://extensions/shortcuts ב-Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "סמנו מחיר ולחצו לחיצה ימנית כדי להמיר אותו. עדיין לא הוקצה קיצור מקלדת."
   }
 }

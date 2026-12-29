@@ -165,7 +165,7 @@
     "message": "ക്രമീകരണങ്ങൾ"
   },
   "shortcutNotAssigned": {
-    "message": "ഇതുവരെ നിശ്ചയിച്ചിട്ടില്ല, chrome://extensions/shortcuts-ൽ ഒന്ന് നിശ്ചയിക്കുക"
+    "message": "നിശ്ചയിച്ചിട്ടില്ല"
   },
   "shortcutNote": {
     "message": "വില തിരഞ്ഞെടുക്കുക, മാറ്റാൻ വലത് ക്ലിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ $SHORTCUT$ അമർത്തുക.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "കീബോർഡ് കുറുക്കുവഴി"
+  },
+  "changeShortcut": {
+    "message": "കുറുക്കുവഴി മാറ്റുക"
+  },
+  "shortcutAddressCopied": {
+    "message": "കുറുക്കുവഴി ക്രമീകരണങ്ങളുടെ വിലാസം പകർത്തി: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "കുറുക്കുവഴി ക്രമീകരണങ്ങൾ തുറക്കാനായില്ല. Chrome-ൽ chrome://extensions/shortcuts ഒട്ടിക്കുക."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "വില ഹൈലൈറ്റ് ചെയ്ത് പരിവർത്തനം ചെയ്യാൻ വലത് ക്ലിക്ക് ചെയ്യുക. കീബോർഡ് കുറുക്കുവഴി ഇതുവരെ നിശ്ചയിച്ചിട്ടില്ല."
   }
 }

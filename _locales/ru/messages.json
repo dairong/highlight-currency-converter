@@ -165,7 +165,7 @@
     "message": "Настройки"
   },
   "shortcutNotAssigned": {
-    "message": "ещё не назначено, задайте на chrome://extensions/shortcuts"
+    "message": "Не назначено"
   },
   "shortcutNote": {
     "message": "Выделите цену, щёлкните правой кнопкой для конвертации или нажмите $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Сервер курсов сохранён, но не ответил. Пока используется источник курсов по умолчанию."
+  },
+  "keyboardShortcut": {
+    "message": "Сочетание клавиш"
+  },
+  "changeShortcut": {
+    "message": "Изменить сочетание"
+  },
+  "shortcutAddressCopied": {
+    "message": "Адрес настроек сочетаний скопирован: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Не удалось открыть настройки сочетаний. Вставьте chrome://extensions/shortcuts в Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Выделите цену и щёлкните правой кнопкой, чтобы конвертировать её. Сочетание клавиш ещё не назначено."
   }
 }

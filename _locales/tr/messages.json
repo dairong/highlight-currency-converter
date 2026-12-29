@@ -165,7 +165,7 @@
     "message": "Ayarlar"
   },
   "shortcutNotAssigned": {
-    "message": "henüz atanmadı, chrome://extensions/shortcuts adresinden bir tane ayarlayın"
+    "message": "Atanmadı"
   },
   "shortcutNote": {
     "message": "Bir fiyatı vurgulayın, dönüştürmek için sağ tıklayın veya $SHORTCUT$ tuşlarına basın.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Kur sunucusu kaydedildi ancak yanıt vermedi. Şimdilik varsayılan kur kaynağı kullanılıyor."
+  },
+  "keyboardShortcut": {
+    "message": "Klavye kısayolu"
+  },
+  "changeShortcut": {
+    "message": "Kısayolu değiştir"
+  },
+  "shortcutAddressCopied": {
+    "message": "Kısayol ayarları adresi kopyalandı: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Kısayol ayarları açılamadı. chrome://extensions/shortcuts adresini Chrome'a yapıştırın."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Bir fiyatı vurgulayıp dönüştürmek için sağ tıklayın. Henüz klavye kısayolu atanmadı."
   }
 }

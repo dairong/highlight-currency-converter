@@ -165,7 +165,7 @@
     "message": "Mipangilio"
   },
   "shortcutNotAssigned": {
-    "message": "bado haijapewa, weka moja katika chrome://extensions/shortcuts"
+    "message": "Haijapewa"
   },
   "shortcutNote": {
     "message": "Angazia bei, bofya kulia kuibadilisha, au bonyeza $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Rate server saved, but it did not answer. Using the default rate source for now."
+  },
+  "keyboardShortcut": {
+    "message": "Njia ya mkato ya kibodi"
+  },
+  "changeShortcut": {
+    "message": "Badilisha njia ya mkato"
+  },
+  "shortcutAddressCopied": {
+    "message": "Anwani ya mipangilio ya njia za mkato imenakiliwa: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Mipangilio ya njia za mkato haikuweza kufunguliwa. Bandika chrome://extensions/shortcuts kwenye Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Angazia bei na ubofye kulia kuibadilisha. Njia ya mkato ya kibodi bado haijapewa."
   }
 }

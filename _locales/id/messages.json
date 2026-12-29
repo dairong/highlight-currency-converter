@@ -165,7 +165,7 @@
     "message": "Setelan"
   },
   "shortcutNotAssigned": {
-    "message": "belum ditetapkan, atur di chrome://extensions/shortcuts"
+    "message": "Belum ditetapkan"
   },
   "shortcutNote": {
     "message": "Sorot harga, klik kanan untuk mengonversi, atau tekan $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Server kurs disimpan, tetapi tidak merespons. Untuk saat ini menggunakan sumber kurs default."
+  },
+  "keyboardShortcut": {
+    "message": "Pintasan keyboard"
+  },
+  "changeShortcut": {
+    "message": "Ubah pintasan"
+  },
+  "shortcutAddressCopied": {
+    "message": "Alamat setelan pintasan disalin: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Setelan pintasan tidak dapat dibuka. Tempel chrome://extensions/shortcuts ke Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Sorot harga dan klik kanan untuk mengonversinya. Belum ada pintasan keyboard yang ditetapkan."
   }
 }

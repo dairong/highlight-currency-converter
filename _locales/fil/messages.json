@@ -165,7 +165,7 @@
     "message": "Mga setting"
   },
   "shortcutNotAssigned": {
-    "message": "hindi pa nakatalaga, magtakda sa chrome://extensions/shortcuts"
+    "message": "Hindi nakatalaga"
   },
   "shortcutNote": {
     "message": "I-highlight ang presyo, i-right-click para i-convert, o pindutin ang $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Na-save ang rate server, ngunit hindi ito tumugon. Ginagamit muna ang default na rate source."
+  },
+  "keyboardShortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "changeShortcut": {
+    "message": "Baguhin ang shortcut"
+  },
+  "shortcutAddressCopied": {
+    "message": "Nakopya ang address ng shortcut settings: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Hindi mabuksan ang shortcut settings. I-paste ang chrome://extensions/shortcuts sa Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "I-highlight ang presyo at i-right-click para i-convert ito. Wala pang nakatalagang keyboard shortcut."
   }
 }

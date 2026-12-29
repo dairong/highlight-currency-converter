@@ -165,7 +165,7 @@
     "message": "الإعدادات"
   },
   "shortcutNotAssigned": {
-    "message": "لم يُعيّن بعد، عيّن واحدًا في chrome://extensions/shortcuts"
+    "message": "غير معيّن"
   },
   "shortcutNote": {
     "message": "ظلّل سعرًا، وانقر بزر الماوس الأيمن لتحويله، أو اضغط $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "تم حفظ خادم الأسعار، لكنه لم يستجب. يتم استخدام مصدر الأسعار الافتراضي حاليًا."
+  },
+  "keyboardShortcut": {
+    "message": "اختصار لوحة المفاتيح"
+  },
+  "changeShortcut": {
+    "message": "تغيير الاختصار"
+  },
+  "shortcutAddressCopied": {
+    "message": "تم نسخ عنوان إعدادات الاختصار: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "تعذر فتح إعدادات الاختصار. الصق chrome://extensions/shortcuts في Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "ظلّل سعرًا وانقر بزر الماوس الأيمن لتحويله. لم يُعيّن اختصار لوحة مفاتيح بعد."
   }
 }

@@ -165,7 +165,7 @@
     "message": "Ρυθμίσεις"
   },
   "shortcutNotAssigned": {
-    "message": "δεν έχει οριστεί ακόμη, ορίστε μία στο chrome://extensions/shortcuts"
+    "message": "Δεν έχει οριστεί"
   },
   "shortcutNote": {
     "message": "Επισημάνετε μια τιμή, κάντε δεξί κλικ για μετατροπή ή πατήστε $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Ο διακομιστής ισοτιμιών αποθηκεύτηκε, αλλά δεν απάντησε. Προς το παρόν χρησιμοποιείται η προεπιλεγμένη πηγή."
+  },
+  "keyboardShortcut": {
+    "message": "Συντόμευση πληκτρολογίου"
+  },
+  "changeShortcut": {
+    "message": "Αλλαγή συντόμευσης"
+  },
+  "shortcutAddressCopied": {
+    "message": "Η διεύθυνση ρυθμίσεων συντομεύσεων αντιγράφηκε: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Δεν ήταν δυνατό το άνοιγμα των ρυθμίσεων συντομεύσεων. Επικολλήστε chrome://extensions/shortcuts στο Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Επισημάνετε μια τιμή και κάντε δεξί κλικ για μετατροπή. Δεν έχει οριστεί ακόμη συντόμευση πληκτρολογίου."
   }
 }

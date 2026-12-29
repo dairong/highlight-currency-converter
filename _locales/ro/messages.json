@@ -165,7 +165,7 @@
     "message": "Setări"
   },
   "shortcutNotAssigned": {
-    "message": "nu este încă atribuită, setați una la chrome://extensions/shortcuts"
+    "message": "Neatribuită"
   },
   "shortcutNote": {
     "message": "Selectați un preț, faceți clic dreapta pentru a-l converti sau apăsați $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Serverul de cursuri a fost salvat, dar nu a răspuns. Deocamdată se folosește sursa implicită."
+  },
+  "keyboardShortcut": {
+    "message": "Comandă rapidă de la tastatură"
+  },
+  "changeShortcut": {
+    "message": "Schimbă comanda rapidă"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adresa setărilor comenzilor rapide a fost copiată: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Setările comenzilor rapide nu au putut fi deschise. Lipiți chrome://extensions/shortcuts în Chrome."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Evidențiați un preț și faceți clic dreapta pentru a-l converti. Nu este încă atribuită nicio comandă rapidă de la tastatură."
   }
 }

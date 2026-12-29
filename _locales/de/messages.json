@@ -165,7 +165,7 @@
     "message": "Einstellungen"
   },
   "shortcutNotAssigned": {
-    "message": "noch nicht zugewiesen, legen Sie eine fest unter chrome://extensions/shortcuts"
+    "message": "Nicht zugewiesen"
   },
   "shortcutNote": {
     "message": "Markieren Sie einen Preis, klicken Sie rechts zum Umrechnen oder drücken Sie $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Ratenserver gespeichert, aber er hat nicht geantwortet. Vorerst wird die Standardquelle verwendet."
+  },
+  "keyboardShortcut": {
+    "message": "Tastaturkürzel"
+  },
+  "changeShortcut": {
+    "message": "Kürzel ändern"
+  },
+  "shortcutAddressCopied": {
+    "message": "Adresse der Kürzeleinstellungen kopiert: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "Die Kürzeleinstellungen konnten nicht geöffnet werden. Fügen Sie chrome://extensions/shortcuts in Chrome ein."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Markieren Sie einen Preis und klicken Sie mit der rechten Maustaste, um ihn umzurechnen. Es ist noch kein Tastaturkürzel zugewiesen."
   }
 }

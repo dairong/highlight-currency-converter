@@ -165,7 +165,7 @@
     "message": "Beállítások"
   },
   "shortcutNotAssigned": {
-    "message": "még nincs hozzárendelve, állítson be egyet itt: chrome://extensions/shortcuts"
+    "message": "Nincs hozzárendelve"
   },
   "shortcutNote": {
     "message": "Jelöljön ki egy árat, kattintson jobb gombbal az átváltáshoz, vagy nyomja meg: $SHORTCUT$.",
@@ -192,5 +192,20 @@
   },
   "rateServerUnreachable": {
     "message": "Az árfolyamszerver mentve, de nem válaszolt. Egyelőre az alapértelmezett forrás használatos."
+  },
+  "keyboardShortcut": {
+    "message": "Billentyűparancs"
+  },
+  "changeShortcut": {
+    "message": "Parancs módosítása"
+  },
+  "shortcutAddressCopied": {
+    "message": "A parancsbeállítások címe másolva: chrome://extensions/shortcuts"
+  },
+  "shortcutOpenFailed": {
+    "message": "A parancsbeállítások nem nyithatók meg. Illessze be a következőt a Chrome-ba: chrome://extensions/shortcuts."
+  },
+  "shortcutNoteUnassigned": {
+    "message": "Jelöljön ki egy árat, és kattintson rá jobb gombbal az átváltáshoz. Még nincs billentyűparancs hozzárendelve."
   }
 }
