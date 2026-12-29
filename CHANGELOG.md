@@ -5,12 +5,24 @@
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
   2026, pending review with automatic publishing after approval. It is
   not live yet.
-- **Latest tagged version in this repo:** 1.4.10, not yet submitted.
+- **Latest tagged version in this repo:** 1.4.11, not yet submitted.
   The next store submission, once 1.3.2 clears review, should be the
   latest 1.4.x build.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
+
+## 1.4.11 (December 29, 2026)
+
+The `https://api.frankfurter.dev/*` host permission is removed. The
+rate table is fetched from the service worker as an ordinary CORS
+request, which Frankfurter allows from any origin
+(`Access-Control-Allow-Origin: *`, verified live), the same way custom
+rate servers already worked. The extension now requests no site access
+permission at all, which also removes the Chrome Web Store in-depth
+review trigger the host permission caused. Caching and the stale-table
+fallback are unchanged. A manifest test guards against the permission
+creeping back.
 
 ## 1.4.10 (December 29, 2026)
 

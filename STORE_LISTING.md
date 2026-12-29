@@ -4,7 +4,7 @@ Listing copy and reviewer answers for Highlight Currency Converter.
 Version 1.3.2 was submitted on December 28, 2026 and is pending review,
 so the extension is not on the Chrome Web Store yet. Localized summaries
 and descriptions for 54 locales are prepared in `store/locales/`, ready to
-paste into the dashboard after the first release is published. The latest tagged build, 1.4.10, has not been submitted. The localized
+paste into the dashboard after the first release is published. The latest tagged build, 1.4.11, has not been submitted. The localized
 store copy in `store/locales/` predates the current menu label and
 adjacent-currency detection and should be refreshed before it is applied.
 Refreshing and applying the localized listings is tracked in issue #10,
@@ -82,8 +82,11 @@ Tools, under the Productivity group, as selected in the dashboard.
 - **scripting**: Injects the conversion-card script into the current tab
   under the activeTab grant. No content script runs on pages the user has
   not invoked the extension on.
-- **Host permission, api.frankfurter.dev**: Downloads the public daily
-  exchange-rate table. The request contains no user data.
+- **No host permission**: The public daily exchange-rate table is
+  downloaded from api.frankfurter.dev as an ordinary CORS request,
+  which that service explicitly allows from any origin. The request
+  contains no user data, and the extension holds no site access
+  permission.
 
 ## Privacy practices answers
 

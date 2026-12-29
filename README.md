@@ -142,9 +142,11 @@ for the full policy.
 
 Permissions, in plain terms: context menus and storage for the menu
 items, your default pair, and the cached rates; active tab and
-scripting to draw the card on the page you invoke it on; and access to
-api.frankfurter.dev for the rate table. There is no "read and change
-all your data on all websites" prompt.
+scripting to draw the card on the page you invoke it on. The extension
+requests no site access permission at all: the rate table is a public
+file that Frankfurter serves with CORS headers, so Chrome lets the
+extension read it the same way any web page could. There is no "read
+and change all your data on all websites" prompt.
 
 ## Localization
 
@@ -175,8 +177,7 @@ amounts.
 
 Run the unit tests with:
 
-    node --test tests/parser.test.js tests/background.test.js \
-      tests/locales.test.js tests/popup-layout.test.js
+    node --test tests/*.test.js
 
 GitHub Actions runs the same command on every push and pull request.
 The extension is also driven end to end in a real Chrome during

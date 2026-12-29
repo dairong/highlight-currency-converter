@@ -23,13 +23,16 @@ tracking of any kind.
   periodically downloads a public table of daily exchange rates from
   Frankfurter (api.frankfurter.dev). The request
   contains no amount, no currency pair, and no highlighted text; it asks
-  for the same public table every user asks for. Like any web request it
-  necessarily carries your IP address and browser user agent.
+  for the same public table every user asks for. The extension holds no
+  site access permission for this: the table is a public file served
+  with CORS headers. Like any web request it necessarily carries your
+  IP address, browser user agent, and the extension origin
+  header every CORS request carries, which is the same public extension
+  ID for every user.
   Frankfurter states that its API keeps no request logs. If you configure
   your own rate server in settings, that server is contacted first, and
   its operator's practices apply to that request, and you use it at
-your own risk. If it cannot be
-  reached, the extension falls back to Frankfurter so conversions keep
+  your own risk. If it cannot be reached, the extension falls back to Frankfurter so conversions keep
   working.
 - **Page access is temporary and user-invoked.** The extension can draw its
   conversion card on the current page only after you use its right-click
