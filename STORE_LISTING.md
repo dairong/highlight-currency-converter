@@ -108,13 +108,14 @@ Tools, under the Productivity group, as selected in the dashboard.
 - [x] Screenshots, 1280x800, in `store/screenshots/`, refreshed from
   real captures and ready for the next submission:
   1. `01-conversion-card.png`: yen price highlighted on a booking page,
-     USD conversion card open next to it.
+     USD conversion card open next to it. Privacy-safe crop, no travel
+     dates, property, or account details.
   2. `02-popup-settings.png`: popup opened by clicking the extension
-     icon, with Settings open. The popup is also the settings page.
-  3. `03-card-cad-eur.png`: CAD price highlighted, EUR card open.
-  The older context-menu screenshot was dropped rather than refreshed,
-  since it predated the current menu label and the three captures above
-  show the product better.
+     icon, with Settings open showing the keyboard shortcut and
+     Change shortcut button. The popup is also the settings page.
+  3. `03-context-menu.png`: right-click menu for a highlighted yen
+     price, showing Convert to USD and the currency submenus.
+     Privacy-safe crop.
 - [x] Small promo tile, 440x280, in `store/promo-440x280.png`.
 - [x] Privacy policy URL and support URL (GitHub, above).
 - [x] Support email for the developer dashboard: a dedicated alias on

@@ -9,7 +9,9 @@ does not change, and your place in a booking flow is untouched.
 Free and open source under the [MIT licence](LICENSE). No account, no
 analytics, and no standing access to the websites you visit.
 
-<img src="docs/assets/card-jpy-usd.png" alt="A highlighted yen price on a booking page, with the conversion card showing the amount in US dollars" width="640">
+<img src="docs/assets/demo.gif" alt="Highlighting a yen price, right-clicking to convert it to US dollars, then changing the card currency" width="760">
+
+[Watch the demo as MP4](docs/assets/demo.mp4).
 
 Version history and release status live in [CHANGELOG.md](CHANGELOG.md).
 
@@ -63,12 +65,15 @@ way rather than from the Web Store.
   the popup also prefills the amount from your current page selection
   when there is one.
 
-<img src="docs/assets/card-cad-eur.png" alt="Conversion card showing a Canadian dollar price converted to euros, with Copy, Swap, and Make default buttons" width="640">
+<img src="docs/assets/context-menu.png" alt="Right-click menu for a highlighted yen price, showing Convert to USD and submenus for other currencies" width="760">
+
+<img src="docs/assets/card-jpy-usd.png" alt="Highlighted yen price with the conversion card showing US dollars, the rate, and Copy, Swap, and Make default buttons" width="640">
 
 Clicking the extension icon opens this popup. It converts amounts and
 is also the settings page.
 
-<img src="docs/assets/popup-settings.png" alt="Popup opened by clicking the extension icon, converting an amount with Settings open below. This popup is also the settings page." width="420">
+<img src="docs/assets/popup-settings.png" alt="Popup opened by clicking the extension icon, with Settings open showing the keyboard shortcut and Change shortcut button. This popup is also the settings page." width="420">
+
 
 Thirty currencies are supported: CAD, USD, EUR, GBP, AUD, NZD, JPY,
 CHF, CNY, HKD, SGD, MXN, BRL, INR, KRW, ZAR, SEK, NOK, DKK, PLN, CZK,
