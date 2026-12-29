@@ -1,0 +1,57 @@
+name: Release asset
+
+# Attaches the exact store package zip to the GitHub Release for a
+# version submitted to the Chrome Web Store. Run manually after the
+# release exists, with the submitted version's tag.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of the submitted version, for example v1.3.2"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach-store-zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - name: Build store package from the tag
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, zipfile
+          tag = os.environ["TAG"]
+          version = tag.lstrip("v")
+          manifest = json.loads(pathlib.Path("manifest.json").read_text())
+          assert manifest["version"] == version, (manifest["version"], version)
+          files = ["manifest.json", "background.js", "content.js", "lib.js",
+                   "popup.html", "popup.css", "popup.js",
+                   "icons/icon16.png", "icons/icon48.png", "icons/icon128.png"]
+          files += sorted(str(p) for p in pathlib.Path("_locales").rglob("messages.json"))
+          out = pathlib.Path(f"highlight-currency-converter-{version}-store.zip")
+          with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+              for f in files:
+                  info = zipfile.ZipInfo(f, date_time=(2026, 1, 1, 0, 0, 0))
+                  info.compress_type = zipfile.ZIP_DEFLATED
+                  info.external_attr = 0o644 << 16
+                  z.writestr(info, pathlib.Path(f).read_bytes())
+          with zipfile.ZipFile(out) as z:
+              assert z.testzip() is None
+              print("\n".join(z.namelist()))
+          print(out, out.stat().st_size)
+          PY
+      - name: Attach zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          version="${TAG#v}"
+          gh release upload "$TAG" "highlight-currency-converter-${version}-store.zip" --clobber
