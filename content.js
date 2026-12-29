@@ -107,6 +107,149 @@ button.action:hover { background: #e8eff3; }
     return { left: left, top: top, bottom: bottom };
   }
 
+  /*
+   * Adjacent currency context. When the user highlights only the
+   * number ("40,950" without the ¥), look at the page text touching
+   * the selection for a currency marker, allowing spaces (including
+   * non-breaking spaces) and neighboring inline elements between the
+   * marker and the number. If one is found, grow the visible
+   * highlight to include it and report its currency. Block
+   * boundaries and line breaks stop the search, so a marker in
+   * another cell or paragraph never counts.
+   */
+  var BLOCK_TAGS = {
+    ADDRESS: 1, ARTICLE: 1, ASIDE: 1, BLOCKQUOTE: 1, BODY: 1, DD: 1,
+    DIV: 1, DL: 1, DT: 1, FIELDSET: 1, FIGCAPTION: 1, FIGURE: 1,
+    FOOTER: 1, FORM: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1,
+    HEADER: 1, HR: 1, LI: 1, MAIN: 1, NAV: 1, OL: 1, P: 1, PRE: 1,
+    SECTION: 1, TABLE: 1, TD: 1, TH: 1, TR: 1, UL: 1
+  };
+
+  function blockRoot(node) {
+    var element = node && node.nodeType === 1 ? node : node && node.parentElement;
+    while (element && !BLOCK_TAGS[element.tagName]) {
+      element = element.parentElement;
+    }
+    return element || document.body;
+  }
+
+  // Text segments touching one side of the range, nearest first in
+  // collection, returned in document order with node offsets so the
+  // selection can be expanded across inline element boundaries.
+  function contextSegments(range, side) {
+    var root = blockRoot(range.commonAncestorContainer);
+    if (!root) return [];
+    var walker = document.createTreeWalker(
+      root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    var anchor = side === "before" ? range.startContainer : range.endContainer;
+    if (!root.contains(anchor)) return [];
+    walker.currentNode = anchor;
+    var segments = [];
+    var total = 0;
+    var node;
+    // The anchor text node itself contributes the part outside the
+    // selection on this side.
+    if (anchor.nodeType === 3) {
+      var start = side === "before" ? 0 : range.endOffset;
+      var end = side === "before" ? range.startOffset : anchor.length;
+      if (end > start) {
+        segments.push({ node: anchor, start: start, end: end });
+        total += end - start;
+      }
+    }
+    while (total < 64 &&
+        (node = side === "before" ? walker.previousNode()
+                                  : walker.nextNode())) {
+      if (node.nodeType === 1) {
+        if (node.tagName === "BR" || BLOCK_TAGS[node.tagName]) break;
+        continue;
+      }
+      if (!node.length) continue;
+      // Skip text inside the selection itself. This matters when the
+      // range boundaries sit on an element (selectNodeContents and
+      // some real selections do this): the walker then steps into
+      // the selected text before reaching the context beyond it.
+      if (side === "after" && range.comparePoint(node, node.length) <= 0) {
+        continue;
+      }
+      if (side === "before" && range.comparePoint(node, 0) >= 0) {
+        continue;
+      }
+      segments.push({ node: node, start: 0, end: node.length });
+      total += node.length;
+    }
+    if (side === "before") segments.reverse();
+    // Trim to the 64 characters nearest the selection.
+    var excess = total - 64;
+    while (excess > 0 && segments.length) {
+      var index = side === "before" ? 0 : segments.length - 1;
+      var segment = segments[index];
+      var length = segment.end - segment.start;
+      if (length <= excess) {
+        excess -= length;
+        segments.splice(index, 1);
+      } else if (side === "before") {
+        segment.start += excess;
+        excess = 0;
+      } else {
+        segment.end -= excess;
+        excess = 0;
+      }
+    }
+    return segments;
+  }
+
+  function segmentsText(segments) {
+    return segments.map(function (segment) {
+      return segment.node.data.slice(segment.start, segment.end);
+    }).join("");
+  }
+
+  function expandToAdjacentCurrency() {
+    var selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+      return null;
+    }
+    var range = selection.getRangeAt(0).cloneRange();
+    var before = contextSegments(range, "before");
+    var after = contextSegments(range, "after");
+    var found = CurrencyLib.detectAdjacentCurrency(
+      segmentsText(before), segmentsText(after));
+    if (!found) return null;
+
+    // Grow the range by the marker length on its side, walking the
+    // collected segments so inline element boundaries are crossed.
+    var remaining = found.length;
+    if (found.side === "before") {
+      for (var i = before.length - 1; i >= 0 && remaining > 0; i--) {
+        var segment = before[i];
+        var length = segment.end - segment.start;
+        if (remaining >= length) {
+          range.setStart(segment.node, segment.start);
+          remaining -= length;
+        } else {
+          range.setStart(segment.node, segment.end - remaining);
+          remaining = 0;
+        }
+      }
+    } else {
+      for (var j = 0; j < after.length && remaining > 0; j++) {
+        var afterSegment = after[j];
+        var afterLength = afterSegment.end - afterSegment.start;
+        if (remaining >= afterLength) {
+          range.setEnd(afterSegment.node, afterSegment.end);
+          remaining -= afterLength;
+        } else {
+          range.setEnd(afterSegment.node, afterSegment.start + remaining);
+          remaining = 0;
+        }
+      }
+    }
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return found.code;
+  }
+
   function removeCard() {
     if (els && els.host) els.host.remove();
     document.removeEventListener("mousedown", onOutsideClick, true);
@@ -481,7 +624,20 @@ button.action:hover { background: #e8eff3; }
         sendResponse({ ok: false });
         return false;
       }
-      showConversion(amounts, message.from, message.to, message.detected,
+      // Default path only: if the selection held just the number, a
+      // currency marker touching it in the page wins over the default
+      // and the highlight grows to include it. Explicit submenu pair
+      // choices never set detectContext, so they are not overridden.
+      var from = message.from;
+      var detected = message.detected;
+      if (message.detectContext && !detected) {
+        var adjacent = expandToAdjacentCurrency();
+        if (adjacent) {
+          from = adjacent;
+          detected = adjacent;
+        }
+      }
+      showConversion(amounts, from, message.to, detected,
         message.defaultFrom, message.defaultTo);
       sendResponse({ ok: true });
       return false;
@@ -500,7 +656,8 @@ button.action:hover { background: #e8eff3; }
         showError(t("highlightFirst", [],
           "Highlight a price first, then press the shortcut again."));
       } else {
-        var detected = CurrencyLib.detectCurrency(text);
+        var detected = CurrencyLib.detectCurrency(text) ||
+          expandToAdjacentCurrency();
         showConversion(amounts, detected || message.from, message.to, detected,
           message.defaultFrom, message.defaultTo);
       }
