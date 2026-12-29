@@ -5,12 +5,21 @@
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
   2026, pending review with automatic publishing after approval. It is
   not live yet.
-- **Latest tagged version in this repo:** 1.4.8, not yet submitted.
+- **Latest tagged version in this repo:** 1.4.9, not yet submitted.
   The next store submission, once 1.3.2 clears review, should be the
   latest 1.4.x build.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
+
+## 1.4.9 (December 29, 2026)
+
+Very long converted amounts now display in power notation with three
+significant digits (for example $7.12×10^11) in the card and popup, so
+they can never overflow. Copy still copies the full precise value.
+Custom rate server wording now says plainly that it is optional and
+used at your own risk. Owner decisions from issue #8 recorded there;
+next submission tracked in issue #10.
 
 ## 1.4.8 (December 29, 2026)
 
