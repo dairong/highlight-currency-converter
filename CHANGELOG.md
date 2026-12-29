@@ -1,0 +1,140 @@
+# Changelog
+
+## Release status
+
+- **At the Chrome Web Store:** version 1.3.2, submitted December 28,
+  2026, pending review with automatic publishing after approval. It is
+  not live yet.
+- **Latest tagged version in this repo:** 1.4.8, not yet submitted.
+  The next store submission, once 1.3.2 clears review, should be the
+  latest 1.4.x build.
+- Releases are marked with annotated git tags on the single main
+  development line, not release branches. Versions before 1.3.2 were
+  pre-release builds and were not tagged.
+
+## 1.4.8 (December 29, 2026)
+
+Full code review fixes and test updates (issue #8). Selections inside
+iframes are handled in the right frame. Adjacent-currency detection no
+longer false-positives on cases like "6 ft tall", spaced neighbor
+prices, or hidden text, and the original highlight is restored when
+the card closes. Submenus include explicit default-pair items so the
+default conversion can always be forced. The top menu item reads
+"Convert … → USD", which is grammatical in every locale. Custom rate
+servers fall back to Frankfurter when they cannot serve a pair, and
+saving one verifies it answers. Rate validation rejects implausible
+rates and impossible dates. Parser gains Indian grouping, long
+decimals, signed prefixes, zero amounts, and glued codes like
+`450CAD`. Tests grow from 53 to 60, with stale tests removed.
+
+## 1.4.7 (December 29, 2026)
+
+Selecting only the number now picks up a currency symbol, code, or
+word touching the selection, spaces and neighboring inline elements
+allowed (`¥40,950`, `20,000 JPY`, `525 €`). The highlight expands to
+include the marker and the conversion uses that currency. Explicit
+submenu choices are never overridden, a bare dollar sign stays
+ambiguous, and neighboring prices keep their own markers (issue #7).
+
+## 1.4.6 (December 29, 2026)
+
+The top context menu item no longer names the default from-currency,
+which was misleading when detection converted a yen price from JPY
+while the label said CAD. Chrome has no event for retitling a menu
+based on the selection, so the label names only the target currency.
+Detection gains the fullwidth yen sign, `JP¥`, and `CN¥` / `RMB`
+mapping to CNY (issue #6).
+
+## 1.4.5 (December 29, 2026)
+
+Card horizontal anchoring fixed. Selection fragments are
+sanity-filtered and positioning is measure-and-corrected, so a
+transformed or scaled page ancestor cannot throw the card to the far
+left of a wide page (issue #5).
+
+## 1.4.4 (December 29, 2026)
+
+The conversion card uses fixed positioning anchored to the highlighted
+text and follows scrolling, so it sits just below the price instead of
+floating far below it on scrolled booking pages. It flips above the
+highlight when it will not fit below (issue #5).
+
+## 1.4.3 (December 29, 2026)
+
+The toolbar popup declares a fixed comfortable width with no viewport
+cap, so a zoomed popup grows instead of collapsing into a thin column
+(issue #4).
+
+## 1.4.2 (December 29, 2026)
+
+Popup layout fixed for narrow and zoomed popups: currency codes no
+longer clip to blank, converted text no longer breaks mid-word, and
+footer items stay intact. Popup layout rendering checks and CSS guard
+tests added (issue #4).
+
+## 1.4.1 (December 29, 2026)
+
+Fixes a 1.4.0 regression: rate validation required every supported
+currency, but BGN had retired from the European Central Bank table
+after Bulgaria adopted the euro, so the whole live table was rejected
+and every conversion failed. BGN is removed (30 supported currencies)
+and validation now requires most currencies, so a future retirement
+only fails its own pair. Popup currency labels shortened (issue #3).
+
+## 1.4.0 (December 28, 2026)
+
+Localized into 54 Chrome locales, including right-to-left layout,
+with locale-aware currency names and number formats. Localized store
+summaries and descriptions prepared in `store/locales/` (issue #1).
+Deep privacy, security, and efficiency review fixes (issue #2): rate
+dates validated and card strings escaped, closed shadow DOM, custom
+rate server URL validation, rate response size cap and currency
+whitelist, sender validation on messages, and privacy wording matched
+to actual behavior. Tests grow from 9 parser tests to 41 unit tests
+with a GitHub Actions workflow.
+
+## 1.3.2 (December 28, 2026)
+
+Final icon: a yellow highlighted euro selection with a white popup
+card holding a dollar sign, on a teal tile. Submitted to the Chrome
+Web Store with automatic publishing after approval. The store
+description notes the extension is free and open source.
+
+## 1.3.1 (December 28, 2026)
+
+Icon-only change, superseded the same evening by 1.3.2. Never
+submitted.
+
+## 1.3.0 (December 28, 2026)
+
+First version in the public repository. The separate options page is
+deleted: the toolbar popup is the only settings screen, and the
+context menu Settings item opens that same popup. Rate-source wording
+removed from the card and popup, with the explanation in the README.
+Free and open source under the MIT licence, GitHub Issues for support,
+no tip jar.
+
+## 1.2.0 (December 28, 2026)
+
+Code review refactor. Common pairs submenu removed. Rate fetching cut
+to a configured custom server or Frankfurter, with stale-cache
+fallback and one host permission. Card builds its DOM once and updates
+in place, repeat conversions message the tab before reinjecting.
+Fixes include the "try" to TRY detection false positive, card rate
+response races, and unvalidated cached tables. Popup gains Copy
+diagnostics for problem reports. MIT licence added.
+
+## 1.1.1 (December 28, 2026)
+
+Duplicate context menu ID errors fixed with per-submenu ID prefixes,
+serialized menu rebuilds, and checked error reporting.
+
+## 1.1 (December 28, 2026)
+
+User-settable default convert-from and convert-to currencies, context
+menu submenus to change either side at use time, card from/to
+dropdowns with Make default, and the toolbar popup. Rates from
+Frankfurter, one daily table cached locally. Card injected on demand
+under activeTab, so no standing website access. Keyboard shortcut
+Ctrl+Shift+Y after Chrome silently left the original shortcut
+unassigned.
