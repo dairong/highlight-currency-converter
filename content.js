@@ -82,12 +82,26 @@ button.action:hover { background: #e8eff3; }
       return null;
     }
     var rects = selection.getRangeAt(0).getClientRects();
-    var left = Infinity, top = Infinity, bottom = -Infinity;
+    // Sanity-filter fragments. A range can report container-sized or
+    // empty fragments alongside the tight text fragment; taking the
+    // union left then anchors the card to the container edge, which
+    // put it at the far left of a wide page while the price sat at
+    // the right. When a tight fragment exists, ignore the rest.
+    var tight = [];
+    var usable = [];
     for (var i = 0; i < rects.length; i++) {
-      if (rects[i].width === 0 && rects[i].height === 0) continue;
-      left = Math.min(left, rects[i].left);
-      top = Math.min(top, rects[i].top);
-      bottom = Math.max(bottom, rects[i].bottom);
+      if (rects[i].width <= 0 || rects[i].height <= 0) continue;
+      usable.push(rects[i]);
+      if (rects[i].width <= 480 && rects[i].height <= 64) {
+        tight.push(rects[i]);
+      }
+    }
+    var chosen = tight.length ? tight : usable;
+    var left = Infinity, top = Infinity, bottom = -Infinity;
+    for (var j = 0; j < chosen.length; j++) {
+      left = Math.min(left, chosen[j].left);
+      top = Math.min(top, chosen[j].top);
+      bottom = Math.max(bottom, chosen[j].bottom);
     }
     if (bottom === -Infinity) return null;
     return { left: left, top: top, bottom: bottom };
@@ -117,8 +131,6 @@ button.action:hover { background: #e8eff3; }
   // where it was on screen.
   function onScrollOrResize() {
     if (!state || !els) return;
-    var rect = selectionRect();
-    if (rect) state.rect = rect;
     var liveRect = selectionRect();
     if (liveRect) state.rect = liveRect;
     position(state.rect);
@@ -213,8 +225,11 @@ button.action:hover { background: #e8eff3; }
   }
 
   function position(rect) {
-    var cardWidth = els.card.offsetWidth || 300;
-    var height = els.card.offsetHeight || 220;
+    // Rendered size, not layout size: under a scaled ancestor the two
+    // differ, and clamping must use what the user sees.
+    var rendered = els.host.getBoundingClientRect();
+    var cardWidth = rendered.width || els.card.offsetWidth || 300;
+    var height = rendered.height || els.card.offsetHeight || 220;
     var margin = 10;
     var gap = 8;
     var left;
@@ -237,9 +252,32 @@ button.action:hover { background: #e8eff3; }
       Math.min(left, window.innerWidth - cardWidth - margin));
     top = Math.max(margin,
       Math.min(top, window.innerHeight - height - margin));
-    els.host.style.setProperty("left", left + "px", "important");
-    els.host.style.setProperty("top", top + "px", "important");
+    var desiredLeft = left;
+    var desiredTop = top;
     els.host.style.setProperty("transform", "none", "important");
+    // Measure and correct. Fixed positioning is only viewport-relative
+    // when no ancestor creates a containing block; a transformed or
+    // scaled html element (some booking pages do this) silently
+    // re-anchors the card. Set the position, read back where the card
+    // actually landed, and shift by the delta, scaled by the ratio
+    // between rendered and layout size so a scaled ancestor converges
+    // in one step. All synchronous, so nothing paints in between.
+    for (var attempt = 0; attempt < 3; attempt++) {
+      els.host.style.setProperty("left", left + "px", "important");
+      els.host.style.setProperty("top", top + "px", "important");
+      var actual = els.host.getBoundingClientRect();
+      var dx = desiredLeft - actual.left;
+      var dy = desiredTop - actual.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) break;
+      var scaleX = els.host.offsetWidth ?
+        actual.width / els.host.offsetWidth : 1;
+      var scaleY = els.host.offsetHeight ?
+        actual.height / els.host.offsetHeight : 1;
+      if (!(scaleX > 0.05 && scaleX < 20)) scaleX = 1;
+      if (!(scaleY > 0.05 && scaleY < 20)) scaleY = 1;
+      left += dx / scaleX;
+      top += dy / scaleY;
+    }
   }
 
   function escapeHtml(text) {
