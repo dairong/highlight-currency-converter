@@ -7,6 +7,8 @@ does not change, and your place in a booking flow is untouched.
 Free and open source under the [MIT licence](LICENSE). No account, no
 analytics, and no standing access to the websites you visit.
 
+<img src="docs/assets/card-jpy-usd.png" alt="A highlighted yen price on a booking page, with the conversion card showing the amount in US dollars" width="640">
+
 Version history and release status live in [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
@@ -57,6 +59,10 @@ way rather than from the Web Store.
 - **Toolbar popup:** type an amount and convert it directly. Opening
   the popup also prefills the amount from your current page selection
   when there is one.
+
+<img src="docs/assets/card-cad-eur.png" alt="Conversion card showing a Canadian dollar price converted to euros, with Copy, Swap, and Make default buttons" width="640">
+
+<img src="docs/assets/popup-settings.png" alt="Toolbar popup converting an amount, with the Settings section open below" width="420">
 
 Thirty currencies are supported: CAD, USD, EUR, GBP, AUD, NZD, JPY,
 CHF, CNY, HKD, SGD, MXN, BRL, INR, KRW, ZAR, SEK, NOK, DKK, PLN, CZK,

@@ -103,17 +103,21 @@ Tools, under the Productivity group, as selected in the dashboard.
 ## Assets checklist
 
 - [x] Store icon, 128x128 (`icons/icon128.png`).
-- [x] Screenshots, 1280x800, in `store/screenshots/`:
-  1. `01-conversion-card.png`: CAD price highlighted, USD card open.
-  2. `02-context-menu.png`: right-click menu with default pair and submenus.
-  3. `03-popup.png`: toolbar popup, which is also the settings screen.
+- [x] Screenshots, 1280x800, in `store/screenshots/`, refreshed from
+  real captures and ready for the next submission:
+  1. `01-conversion-card.png`: yen price highlighted on a booking page,
+     USD conversion card open next to it.
+  2. `02-popup-settings.png`: toolbar popup with Settings open.
+  3. `03-card-cad-eur.png`: CAD price highlighted, EUR card open.
+  The older context-menu screenshot was dropped rather than refreshed,
+  since it predated the current menu label and the three captures above
+  show the product better.
 - [x] Small promo tile, 440x280, in `store/promo-440x280.png`.
 - [x] Privacy policy URL and support URL (GitHub, above).
 - [x] Support email for the developer dashboard: a dedicated alias on
   the publisher account, not a personal address.
 - [x] Developer account set up and version 1.3.2 submitted.
-- [ ] Refresh screenshots against the current menu label and popup
-  before the 1.4.x submission.
+- [x] Screenshots refreshed and ready for the next submission.
 - [ ] Refresh `store/locales/` copy before applying localized listings.
 
 ## Package
