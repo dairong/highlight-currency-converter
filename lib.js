@@ -347,7 +347,12 @@
   };
 
   var formatters = {};
-  function formatMoney(amount, code) {
+  // Display switches to power notation at 10^11: three significant
+  // digits, so a converted amount can never overflow the card or
+  // popup however large it is. Precision does not matter at that
+  // scale. Copy passes full=true and keeps the precise value.
+  var POWER_THRESHOLD = 1e11;
+  function formatMoney(amount, code, full) {
     try {
       var formatter = formatters[code] || (formatters[code] =
         new Intl.NumberFormat(uiLocale(), {
@@ -355,9 +360,36 @@
           currency: code,
           currencyDisplay: "narrowSymbol"
         }));
-      if (!DISPLAY_SYMBOLS[code]) return formatter.format(amount);
-      return formatter.formatToParts(amount).map(function (part) {
-        return part.type === "currency" ? DISPLAY_SYMBOLS[code] : part.value;
+      var value = amount;
+      var power = null;
+      if (!full && isFinite(amount) && Math.abs(amount) >= POWER_THRESHOLD) {
+        power = Math.floor(Math.log10(Math.abs(amount)));
+        value = amount / Math.pow(10, power);
+        // Rounding to three significant digits can push 9.996 to
+        // 10.0; renormalize so the mantissa stays below 10.
+        if (Math.abs(Number(value.toPrecision(3))) >= 10) {
+          value /= 10;
+          power += 1;
+        }
+      }
+      var mantissa = power === null ? null :
+        new Intl.NumberFormat(uiLocale(), {
+          minimumSignificantDigits: 3,
+          maximumSignificantDigits: 3
+        }).format(value);
+      var placed = false;
+      return formatter.formatToParts(value).map(function (part) {
+        if (part.type === "currency" && DISPLAY_SYMBOLS[code]) {
+          return DISPLAY_SYMBOLS[code];
+        }
+        if (power !== null &&
+            (part.type === "integer" || part.type === "group" ||
+             part.type === "decimal" || part.type === "fraction")) {
+          if (placed) return "";
+          placed = true;
+          return mantissa.replace(/^-/, "") + "\u00d710^" + power;
+        }
+        return part.value;
       }).join("");
     } catch (error) {
       return amount.toFixed(2) + " " + code;
