@@ -49,6 +49,11 @@ and never sent anywhere. There is no account, no analytics, and no data
 collection. The extension asks for no standing access to websites; it can
 draw its card on a page only when you invoke it there.
 
+Free and open source under the MIT licence. The full source code is on
+GitHub at https://github.com/dairong/highlight-currency-converter, where
+you can read exactly what the extension does, report a problem, or suggest
+an improvement.
+
 ## Category
 
 Productivity (alternatively Shopping).
