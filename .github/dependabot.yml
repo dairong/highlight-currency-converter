@@ -6,6 +6,10 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 3
     groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       actions-minor-patch:
         patterns:
           - "*"
