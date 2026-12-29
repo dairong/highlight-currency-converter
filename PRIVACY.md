@@ -27,7 +27,8 @@ tracking of any kind.
   necessarily carries your IP address and browser user agent.
   Frankfurter states that its API keeps no request logs. If you configure
   your own rate server in settings, that server is contacted first, and
-  its operator's practices apply to that request. If it cannot be
+  its operator's practices apply to that request, and you use it at
+your own risk. If it cannot be
   reached, the extension falls back to Frankfurter so conversions keep
   working.
 - **Page access is temporary and user-invoked.** The extension can draw its
