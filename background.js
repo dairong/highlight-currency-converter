@@ -160,14 +160,22 @@ function fetchJson(url) {
 }
 
 function validateTable(table) {
-  // Every supported currency must be present with a sane rate, so a
-  // partial table fails here and the other source or the stale cache
-  // can take over instead of one pair failing for 20 hours.
-  var ok = CurrencyLib.CODES.every(function (code) {
+  // Most supported currencies must be present with sane rates, so a
+  // broken or truncated table fails here and the other source or the
+  // stale cache can take over. Requiring every currency is too strict:
+  // when a currency retires (BGN left the ECB list when Bulgaria adopted
+  // the euro) one missing row must not break every conversion. A pair
+  // whose currency is missing fails on its own in getRate.
+  var present = 0;
+  var sane = CurrencyLib.CODES.every(function (code) {
     var rate = table.eurRates[code];
+    if (rate === undefined) return true;
+    present += 1;
     return typeof rate === "number" && isFinite(rate) &&
       rate > 0 && rate < 10000000;
   });
+  var ok = sane && table.eurRates.EUR === 1 &&
+    present >= CurrencyLib.CODES.length - 3;
   if (table.date !== null &&
       !/^\d{4}-\d{2}-\d{2}$/.test(table.date || "")) ok = false;
   if (!ok) throw new Error("Rate table did not contain the expected currencies");
