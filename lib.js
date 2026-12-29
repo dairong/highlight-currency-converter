@@ -12,7 +12,9 @@
   // UI locale from Chrome, so currency names and number formats follow
   // the same language as the localized strings. Falls back outside Chrome
   // (the parser tests run in Node).
+  var cachedLocale = null;
   function uiLocale() {
+    if (cachedLocale) return cachedLocale;
     try {
       if (typeof chrome !== "undefined" && chrome.i18n) {
         // localeTag is a message whose value is its own locale, so it
@@ -20,13 +22,14 @@
         // which can differ from the browser UI language.
         var resolved = chrome.i18n.getMessage &&
           chrome.i18n.getMessage("localeTag");
-        if (resolved) return resolved.replace(/_/g, "-");
+        if (resolved) return (cachedLocale = resolved.replace(/_/g, "-"));
         if (chrome.i18n.getUILanguage) {
-          return chrome.i18n.getUILanguage() || "en";
+          return (cachedLocale = chrome.i18n.getUILanguage() || "en");
         }
       }
     } catch (error) { /* fall through */ }
-    return (typeof navigator !== "undefined" && navigator.language) || "en";
+    return (cachedLocale =
+      (typeof navigator !== "undefined" && navigator.language) || "en");
   }
 
   // Localized string with an English fallback, so a missing message can
@@ -61,11 +64,13 @@
   }
 
   var displayNames = null;
+  var currencyNames = {};
   function currencyName(code) {
+    if (currencyNames[code]) return currencyNames[code];
     try {
       displayNames = displayNames ||
         new Intl.DisplayNames([uiLocale(), "en"], { type: "currency" });
-      return displayNames.of(code) || code;
+      return (currencyNames[code] = displayNames.of(code) || code);
     } catch (error) {
       return code;
     }
@@ -73,17 +78,23 @@
 
   // Fill a <select> with every currency, labelled "CAD - Canadian dollar"
   // or, with shortLabels, just "CAD" with the name as a tooltip.
+  var selectTemplates = {};
   function fillCurrencySelect(select, shortLabels) {
-    var fragment = document.createDocumentFragment();
-    CODES.forEach(function (code) {
-      var name = currencyName(code);
-      var option = document.createElement("option");
-      option.value = code;
-      option.textContent = shortLabels ? code : code + " - " + name;
-      if (shortLabels) option.title = name;
-      fragment.appendChild(option);
-    });
-    select.appendChild(fragment);
+    // Both selects on a surface share one built fragment, cloned.
+    var key = shortLabels ? "short" : "long";
+    if (!selectTemplates[key]) {
+      var fragment = document.createDocumentFragment();
+      CODES.forEach(function (code) {
+        var name = currencyName(code);
+        var option = document.createElement("option");
+        option.value = code;
+        option.textContent = shortLabels ? code : code + " - " + name;
+        if (shortLabels) option.title = name;
+        fragment.appendChild(option);
+      });
+      selectTemplates[key] = fragment;
+    }
+    select.appendChild(selectTemplates[key].cloneNode(true));
   }
 
   // Ordered so longer, more specific symbols win over a bare "$".
@@ -182,7 +193,12 @@
       amount + ")|" + amount, "g");
     var amounts = [];
     var match;
-    while ((match = pattern.exec(cleaned)) !== null && amounts.length < 8) {
+    // Bound matches examined, not just unique amounts kept: a huge
+    // selection full of duplicate prices would otherwise scan to the
+    // end (36 ms at 1 MB) without ever reaching eight unique amounts.
+    var examined = 0;
+    while ((match = pattern.exec(cleaned)) !== null &&
+        amounts.length < 8 && examined++ < 64) {
       var value = normalizeToken(match[0]);
       if (value === null || Math.abs(value) >= 1e12) continue;
       if (amounts.indexOf(value) === -1) amounts.push(value);
@@ -277,17 +293,28 @@
     ["(" + CODES.join("|") + ")", null] // code is the match itself
   ];
 
+  // Compiled once on first use: building 64 unicode regexes per call
+  // cost about 40 microseconds on a miss, most of it construction.
+  var adjacentPatterns = null;
+  var TRAILING_SPACE = new RegExp(ADJACENT_SPACE + "*$");
   function detectAdjacentCurrency(beforeText, afterText) {
     var before = typeof beforeText === "string" ? beforeText : "";
     var after = typeof afterText === "string" ? afterText : "";
     var i, match;
+    if (!adjacentPatterns) {
+      adjacentPatterns = MARKERS.map(function (marker) {
+        return [
+          new RegExp("(?:^|[^\\p{L}\\p{N}])(" + marker[0] + ")" +
+            ADJACENT_SPACE + "*$", "iu"),
+          new RegExp("^" + ADJACENT_SPACE + "*(" + marker[0] + ")" +
+            "(?![\\p{L}\\p{N}])", "iu")
+        ];
+      });
+    }
 
     // Marker before the number: "¥40,950", "JPY 20000", "C$ 450".
     for (i = 0; i < MARKERS.length; i++) {
-      var beforePattern = new RegExp(
-        "(?:^|[^\\p{L}\\p{N}])(" + MARKERS[i][0] + ")" +
-        ADJACENT_SPACE + "*$", "iu");
-      match = before.match(beforePattern);
+      match = before.match(adjacentPatterns[i][0]);
       if (!match) continue;
       // Codes are case-sensitive, as in detectCurrency: "450 cad"
       // next to a number is prose, not a currency code.
@@ -297,8 +324,7 @@
       if (MARKERS[i][0] === "Ft" && match[1] !== "Ft") continue;
       // A digit just before the marker means the marker is the suffix
       // of the previous price: "100 EUR 200" is not EUR for the 200.
-      var trailingSpace = before.match(
-        new RegExp(ADJACENT_SPACE + "*$"))[0].length;
+      var trailingSpace = before.match(TRAILING_SPACE)[0].length;
       var markerStart = before.length - trailingSpace - match[1].length;
       if (/\d[\s,;:]*$/.test(before.slice(0, markerStart))) continue;
       return {
@@ -310,10 +336,7 @@
 
     // Marker after the number: "20000 JPY", "20000 ¥", "525 EUR".
     for (i = 0; i < MARKERS.length; i++) {
-      var afterPattern = new RegExp(
-        "^" + ADJACENT_SPACE + "*(" + MARKERS[i][0] + ")" +
-        "(?![\\p{L}\\p{N}])", "iu");
-      match = after.match(afterPattern);
+      match = after.match(adjacentPatterns[i][1]);
       if (!match) continue;
       if (!MARKERS[i][1] && match[1] !== match[1].toUpperCase()) continue;
       if (MARKERS[i][0] === "Ft" && match[1] !== "Ft") continue;
@@ -347,6 +370,7 @@
   };
 
   var formatters = {};
+  var mantissaFormatter = null;
   // Display switches to power notation at 10^11: three significant
   // digits, so a converted amount can never overflow the card or
   // popup however large it is. Precision does not matter at that
@@ -373,10 +397,11 @@
         }
       }
       var mantissa = power === null ? null :
-        new Intl.NumberFormat(uiLocale(), {
-          minimumSignificantDigits: 3,
-          maximumSignificantDigits: 3
-        }).format(value);
+        (mantissaFormatter = mantissaFormatter ||
+          new Intl.NumberFormat(uiLocale(), {
+            minimumSignificantDigits: 3,
+            maximumSignificantDigits: 3
+          })).format(value);
       var placed = false;
       return formatter.formatToParts(value).map(function (part) {
         if (part.type === "currency" && DISPLAY_SYMBOLS[code]) {

@@ -159,7 +159,12 @@ button.action:hover { background: #e8eff3; }
         total += end - start;
       }
     }
-    while (total < 64 &&
+    // Bound nodes visited as well as characters collected: empty,
+    // hidden, and element nodes do not grow total, so a selection
+    // beside thousands of them would walk to the block boundary,
+    // with a visibility check per text node.
+    var visited = 0;
+    while (total < 64 && visited++ < 256 &&
         (node = side === "before" ? walker.previousNode()
                                   : walker.nextNode())) {
       if (node.nodeType === 1) {

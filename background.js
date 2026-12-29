@@ -22,14 +22,30 @@ var COMMON_CURRENCIES = [
 ];
 
 
+// Settings and the validated rate table are cached in memory for the
+// service worker's lifetime, so repeated conversions (changing the
+// card pair, reopening the popup) skip two storage reads and a table
+// validation each time. Storage change events invalidate the caches,
+// so a pair changed on another synced device is never served stale.
+// The worker restarts often, which bounds how long anything can live
+// here; the stored copies remain the source of truth.
+var settingsCache = null;
+var settingsInFlight = null;
+
 function getSettings() {
-  return chrome.storage.sync.get(DEFAULT_SETTINGS).then(function (stored) {
-    return {
-      from: CurrencyLib.CODES.indexOf(stored.from) !== -1 ? stored.from : "CAD",
-      to: CurrencyLib.CODES.indexOf(stored.to) !== -1 ? stored.to : "USD",
-      rateUrl: typeof stored.rateUrl === "string" ? stored.rateUrl : ""
-    };
-  });
+  if (settingsCache) return Promise.resolve(Object.assign({}, settingsCache));
+  if (settingsInFlight) return settingsInFlight;
+  settingsInFlight = chrome.storage.sync.get(DEFAULT_SETTINGS)
+    .then(function (stored) {
+      settingsCache = {
+        from: CurrencyLib.CODES.indexOf(stored.from) !== -1 ? stored.from : "CAD",
+        to: CurrencyLib.CODES.indexOf(stored.to) !== -1 ? stored.to : "USD",
+        rateUrl: typeof stored.rateUrl === "string" ? stored.rateUrl : ""
+      };
+      return Object.assign({}, settingsCache);
+    })
+    .finally(function () { settingsInFlight = null; });
+  return settingsInFlight;
 }
 
 /*
@@ -138,7 +154,25 @@ chrome.runtime.onInstalled.addListener(function () {
 // A pair changed on another synced device must not leave stale menu
 // labels behind.
 chrome.storage.onChanged.addListener(function (changes, area) {
+  if (area === "local" && changes[TABLE_CACHE_KEY]) {
+    // Our own cache write echoes back here; keep the in-memory copy
+    // when it is the same table we just stored.
+    var nextTable = changes[TABLE_CACHE_KEY].newValue;
+    if (!tableCache || !nextTable ||
+        nextTable.fetchedAt !== tableCache.fetchedAt ||
+        nextTable.rateUrl !== tableCache.rateUrl) {
+      tableCache = null;
+    }
+    return;
+  }
   if (area !== "sync") return;
+  if (!changes.from && !changes.to && !changes.rateUrl) return;
+  // Same echo guard for our own settings writes.
+  var ownWrite = settingsCache &&
+    (!changes.from || changes.from.newValue === settingsCache.from) &&
+    (!changes.to || changes.to.newValue === settingsCache.to) &&
+    (!changes.rateUrl || changes.rateUrl.newValue === settingsCache.rateUrl);
+  if (!ownWrite) settingsCache = null;
   if (!changes.from && !changes.to) return;
   getSettings().then(createMenus);
 });
@@ -318,19 +352,25 @@ function fetchRateTable(settings) {
 }
 
 var tableInFlight = null;
+var tableCache = null;
 
 function getRateTable() {
   if (tableInFlight) return tableInFlight;
   tableInFlight = Promise.all([
     getSettings(),
-    chrome.storage.local.get(TABLE_CACHE_KEY)
+    tableCache ? Promise.resolve(null)
+      : chrome.storage.local.get(TABLE_CACHE_KEY)
   ]).then(function (results) {
     var settings = results[0];
-    var cached = results[1][TABLE_CACHE_KEY];
-    try {
-      if (cached) validateTable(cached, true);
-    } catch (error) {
-      cached = null;
+    var cached = tableCache ||
+      (results[1] && results[1][TABLE_CACHE_KEY]);
+    if (cached && cached !== tableCache) {
+      try {
+        validateTable(cached, true);
+        tableCache = cached;
+      } catch (error) {
+        cached = null;
+      }
     }
     var cacheAge = cached ? Date.now() - cached.fetchedAt : Infinity;
     var cacheIsFresh = cached && cacheAge >= -300000 &&
@@ -343,6 +383,7 @@ function getRateTable() {
       .then(function (fresh) {
         fresh.fetchedAt = Date.now();
         fresh.rateUrl = settings.rateUrl;
+        tableCache = fresh;
         var toStore = {};
         toStore[TABLE_CACHE_KEY] = fresh;
         // A failed cache write must not fail the conversion.
@@ -625,6 +666,7 @@ function applySettings(message, sender, sendResponse) {
       var pairChanged = next.from !== current.from || next.to !== current.to;
       return chrome.storage.sync.set(next)
         .then(function () {
+          settingsCache = Object.assign({}, next);
           return pairChanged ? createMenus(next) : null;
         })
         .then(function () { sendResponse({ ok: true, settings: next }); });

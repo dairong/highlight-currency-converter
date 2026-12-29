@@ -44,21 +44,24 @@ function loadBackground(options = {}) {
     fetchCalls: [],
     menuUpdates: [],
     menuRefreshes: 0,
-    shownListener: null
+    shownListener: null,
+    storageListener: null,
+    syncGets: 0,
+    localGets: 0
   };
   const chrome = {
     storage: {
-      onChanged: { addListener: () => {} },
+      onChanged: { addListener: (fn) => { state.storageListener = fn; } },
       sync: {
-        get: (defaults) => Promise.resolve({ ...defaults, ...state.sync }),
+        get: (defaults) => { state.syncGets += 1; return Promise.resolve({ ...defaults, ...state.sync }); },
         set: (values) => {
           Object.assign(state.sync, values);
           return Promise.resolve();
         }
       },
       local: {
-        get: (key) => Promise.resolve(
-          state.local[key] ? { [key]: state.local[key] } : {}),
+        get: (key) => { state.localGets += 1; return Promise.resolve(
+          state.local[key] ? { [key]: state.local[key] } : {}); },
         set: (values) => {
           Object.assign(state.local, values);
           return Promise.resolve();
@@ -143,7 +146,7 @@ async function buildMenusFor(from, to) {
   const { state } = loadBackground({ sync: { from, to } });
   state.installedListener();
   // Menu building is chained on promises; let the microtasks settle.
-  for (let i = 0; i < 5; i++) await Promise.resolve();
+  for (let i = 0; i < 20; i++) await Promise.resolve();
   return state.menus;
 }
 
@@ -472,4 +475,31 @@ test("content script senders do not receive the rate server URL", async () => {
     { id: "test-extension-id", url: "https://example.com/",
       tab: { id: 1 } });
   assert.equal(response.settings.rateUrl, "");
+});
+
+test("repeated rate lookups reuse in-memory settings and table", async () => {
+  const { state } = loadBackground();
+  await sendMessage(state, { type: "getRate", from: "CAD", to: "USD" });
+  await sendMessage(state, { type: "getRate", from: "EUR", to: "GBP" });
+  await sendMessage(state, { type: "getSettings" });
+  assert.equal(state.syncGets, 1);
+  assert.equal(state.localGets, 1);
+  assert.equal(state.fetchCalls.length, 1);
+});
+
+test("external storage changes invalidate in-memory caches", async () => {
+  const { state } = loadBackground();
+  await sendMessage(state, { type: "getRate", from: "CAD", to: "USD" });
+  state.sync.from = "EUR";
+  state.storageListener(
+    { from: { oldValue: "CAD", newValue: "EUR" } }, "sync");
+  const settings = await sendMessage(state, { type: "getSettings" });
+  assert.equal(settings.settings.from, "EUR");
+  assert.equal(state.syncGets, 2);
+  state.storageListener(
+    { rateTableV2: { oldValue: state.local.rateTableV2,
+      newValue: undefined } }, "local");
+  delete state.local.rateTableV2;
+  await sendMessage(state, { type: "getRate", from: "CAD", to: "USD" });
+  assert.equal(state.localGets, 2);
 });

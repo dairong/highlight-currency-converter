@@ -228,3 +228,8 @@ test("adjacent detection rejects feet and spaced neighbor prices", () => {
   assert.equal(adj("\u00e9EUR ", ""), null);
   assert.equal(adj("", " EUR\u00e9"), null);
 });
+
+test("duplicate-heavy selections stop scanning after bounded matches", () => {
+  const text = "$120 ".repeat(5000) + "$999";
+  assert.deepEqual(lib.parseAmounts(text), [120]);
+});
