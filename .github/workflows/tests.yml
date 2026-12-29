@@ -16,4 +16,4 @@ jobs:
         with:
           node-version: 22
       - name: Run tests
-        run: node --test tests/parser.test.js tests/background.test.js tests/locales.test.js
+        run: node --test tests/parser.test.js tests/background.test.js tests/locales.test.js tests/popup-layout.test.js
