@@ -36,16 +36,20 @@ test("selects use a small custom chevron and tight padding", () => {
   assert.match(css, /html\[dir="rtl"\] select/);
 });
 
-test("converted text shrinks with the viewport and never breaks mid-word", () => {
+test("converted text never breaks mid-word", () => {
   const converted = css.match(/\.converted\s*\{([^}]*)\}/s)[1];
-  assert.match(converted, /font-size:\s*clamp\(/);
   assert.match(converted, /overflow-wrap:\s*normal;/);
   assert.match(converted, /word-break:\s*normal;/);
   assert.doesNotMatch(css, /\.converted[^{]*\{[^}]*break-word/s);
 });
 
-test("base font size scales with viewport width for zoomed popups", () => {
-  assert.match(css, /body\s*\{[^}]*font-size:\s*clamp\(12px,\s*4\.2vw,\s*14px\);/s);
+test("body declares a fixed comfortable width with no viewport cap", () => {
+  // Chrome sizes the popup window to the body. A viewport max-width
+  // cap collapsed a zoomed popup into a thin column (David, 1.4.2).
+  const body = css.match(/body\s*\{([^}]*)\}/s)[1];
+  assert.match(body, /width:\s*390px;/);
+  assert.doesNotMatch(body, /max-width/);
+  assert.doesNotMatch(css, /100vw/);
 });
 
 test("footer items do not wrap internally", () => {
