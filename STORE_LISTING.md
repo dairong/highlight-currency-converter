@@ -119,7 +119,9 @@ Tools, under the Productivity group, as selected in the dashboard.
   3. `03-context-menu.png`: right-click menu for a highlighted yen
      price, showing Convert to USD and the currency submenus.
      Privacy-safe crop.
-- [x] Small promo tile, 440x280, in `store/promo-440x280.png`.
+- [x] Small promo tile, 440x280, in `store/promo-440x280.png`,
+  refreshed with the real conversion card and ready for the next
+  submission.
 - [x] Privacy policy URL and support URL (GitHub, above).
 - [x] Support email for the developer dashboard: a dedicated alias on
   the publisher account, not a personal address.
