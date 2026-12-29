@@ -1,0 +1,450 @@
+/*
+ * Background service worker: context menus, keyboard command, rate fetching.
+ *
+ * Rates come from Frankfurter, a free keyless API whose FAQ allows
+ * commercial use, has no quotas, and encourages caching. One daily table
+ * is cached locally for 20 hours and every pair is derived from it, so
+ * each user causes roughly one small request per day. A self-hosted
+ * server (see server/) can replace it via the options page; it must
+ * return { "base": "EUR", "date": "...", "rates": { "USD": 1.068 } }.
+ */
+importScripts("lib.js");
+
+var DEFAULT_SETTINGS = { from: "CAD", to: "USD", rateUrl: "" };
+var CACHE_TTL_MS = 20 * 60 * 60 * 1000;
+var TABLE_CACHE_KEY = "rateTableV2";
+
+// Currencies offered directly in the right-click submenus. The card and the
+// popup offer the full list; the menu stays short enough to scan.
+var COMMON_CURRENCIES = [
+  "USD", "CAD", "EUR", "GBP", "JPY", "AUD", "NZD", "CHF",
+  "CNY", "HKD", "SGD", "MXN", "BRL", "INR", "KRW", "ZAR"
+];
+
+
+function getSettings() {
+  return chrome.storage.sync.get(DEFAULT_SETTINGS).then(function (stored) {
+    return {
+      from: CurrencyLib.CODES.indexOf(stored.from) !== -1 ? stored.from : "CAD",
+      to: CurrencyLib.CODES.indexOf(stored.to) !== -1 ? stored.to : "USD",
+      rateUrl: typeof stored.rateUrl === "string" ? stored.rateUrl : ""
+    };
+  });
+}
+
+/*
+ * Menu layout. Chrome collapses an extension's multiple top-level items
+ * into one submenu named after the extension, so the structure is:
+ *
+ *   Highlight Currency Converter
+ *     Convert CAD -> USD            (the user's default pair, one click)
+ *     From another currency -> USD  (submenu)
+ *     CAD -> another currency       (submenu)
+ *     Settings...
+ *
+ * The conversion card also has from/to dropdowns, so changing currencies
+ * after the card is open never needs a second right-click.
+ */
+var menuBuildChain = Promise.resolve();
+
+function createMenuItem(properties) {
+  chrome.contextMenus.create(properties, function () {
+    // Reading lastError marks it checked. A failure here means one menu
+    // item is missing, which the next rebuild repairs.
+    void chrome.runtime.lastError;
+  });
+}
+
+function createMenus(settings) {
+  menuBuildChain = menuBuildChain.then(function () {
+    return buildMenus(settings);
+  });
+  return menuBuildChain;
+}
+
+function buildMenus(settings) {
+  return chrome.contextMenus.removeAll().then(function () {
+    createMenuItem({
+      id: "convert-default",
+      title: "Convert " + settings.from + " \u2192 " + settings.to,
+      contexts: ["selection"]
+    });
+    createMenuItem({
+      id: "sep-1",
+      type: "separator",
+      contexts: ["selection"]
+    });
+
+    createMenuItem({
+      id: "convert-from-menu",
+      title: "From another currency \u2192 " + settings.to,
+      contexts: ["selection"]
+    });
+    COMMON_CURRENCIES.forEach(function (code) {
+      if (code === settings.from || code === settings.to) return;
+      createMenuItem({
+        id: "from-" + code + "-" + settings.to,
+        parentId: "convert-from-menu",
+        title: code + " \u2192 " + settings.to,
+        contexts: ["selection"]
+      });
+    });
+
+    createMenuItem({
+      id: "convert-to-menu",
+      title: settings.from + " \u2192 another currency",
+      contexts: ["selection"]
+    });
+    COMMON_CURRENCIES.forEach(function (code) {
+      if (code === settings.to || code === settings.from) return;
+      createMenuItem({
+        id: "to-" + settings.from + "-" + code,
+        parentId: "convert-to-menu",
+        title: settings.from + " \u2192 " + code,
+        contexts: ["selection"]
+      });
+    });
+
+    createMenuItem({
+      id: "sep-2",
+      type: "separator",
+      contexts: ["selection"]
+    });
+    createMenuItem({
+      id: "open-settings",
+      title: "Settings...",
+      contexts: ["selection", "action"]
+    });
+  });
+}
+
+chrome.runtime.onInstalled.addListener(function () {
+  getSettings().then(createMenus);
+});
+
+/* ---------------- Rate table fetching ---------------- */
+
+function fetchJson(url) {
+  var controller = new AbortController();
+  var timer = setTimeout(function () { controller.abort(); }, 6000);
+  return fetch(url, { signal: controller.signal })
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    })
+    .finally(function () { clearTimeout(timer); });
+}
+
+function validateTable(table) {
+  var required = ["USD", "CAD", "GBP", "JPY"];
+  var count = Object.keys(table.eurRates).length;
+  var ok = count >= 20 && required.every(function (code) {
+    var rate = table.eurRates[code];
+    return typeof rate === "number" && isFinite(rate) && rate > 0;
+  });
+  if (!ok) throw new Error("Rate table did not contain the expected currencies");
+  return table;
+}
+
+// Frankfurter v2: an array of { date, base, quote, rate } rows, base EUR.
+function tableFromFrankfurterV2(rows) {
+  if (!Array.isArray(rows)) throw new Error("Unexpected Frankfurter response");
+  var eurRates = { EUR: 1 };
+  var dates = {};
+  var latest = null;
+  rows.forEach(function (row) {
+    if (row && row.quote && typeof row.rate === "number" && row.rate > 0) {
+      eurRates[row.quote] = row.rate;
+      if (row.date) {
+        dates[row.quote] = row.date;
+        if (!latest || row.date > latest) latest = row.date;
+      }
+    }
+  });
+  return validateTable({
+    eurRates: eurRates,
+    dates: dates,
+    date: latest,
+    source: "Frankfurter daily reference rates"
+  });
+}
+
+// A self-hosted server returns { base: "EUR", date, rates: { CODE: rate } }.
+function tableFromRatesObject(data, source) {
+  if (!data || data.base !== "EUR" || !data.rates) {
+    throw new Error("Unexpected rate response");
+  }
+  var eurRates = { EUR: 1 };
+  Object.keys(data.rates).forEach(function (code) {
+    var rate = data.rates[code];
+    if (typeof rate === "number" && isFinite(rate) && rate > 0) {
+      eurRates[code] = rate;
+    }
+  });
+  return validateTable({
+    eurRates: eurRates,
+    dates: {},
+    date: data.date || null,
+    source: source
+  });
+}
+
+function fetchRateTable(settings) {
+  var symbols = CurrencyLib.CODES.filter(function (code) {
+    return code !== "EUR";
+  });
+  var attempts = [];
+
+  if (settings.rateUrl) {
+    var customUrl = settings.rateUrl;
+    if (customUrl.indexOf("base=") === -1) {
+      customUrl += (customUrl.indexOf("?") === -1 ? "?" : "&") +
+        "base=EUR&symbols=" + encodeURIComponent(symbols.join(","));
+    }
+    attempts.push(function () {
+      return fetchJson(customUrl).then(function (data) {
+        return tableFromRatesObject(data, "your rate server");
+      });
+    });
+  }
+
+  attempts.push(function () {
+    var url = "https://api.frankfurter.dev/v2/rates?base=eur&quotes=" +
+      symbols.map(function (code) { return code.toLowerCase(); }).join(",");
+    return fetchJson(url).then(tableFromFrankfurterV2);
+  });
+
+  return attempts.reduce(function (chain, attempt) {
+    return chain.catch(attempt);
+  }, Promise.reject(new Error("start")));
+}
+
+var tableInFlight = null;
+
+function getRateTable() {
+  if (tableInFlight) return tableInFlight;
+  tableInFlight = Promise.all([
+    getSettings(),
+    chrome.storage.local.get(TABLE_CACHE_KEY)
+  ]).then(function (results) {
+    var settings = results[0];
+    var cached = results[1][TABLE_CACHE_KEY];
+    try {
+      if (cached) validateTable(cached);
+    } catch (error) {
+      cached = null;
+    }
+    var cacheIsFresh = cached &&
+      Date.now() - cached.fetchedAt < CACHE_TTL_MS &&
+      cached.rateUrl === settings.rateUrl;
+
+    if (cacheIsFresh) return { table: cached, stale: false };
+
+    return fetchRateTable(settings)
+      .then(function (fresh) {
+        fresh.fetchedAt = Date.now();
+        fresh.rateUrl = settings.rateUrl;
+        var toStore = {};
+        toStore[TABLE_CACHE_KEY] = fresh;
+        return chrome.storage.local.set(toStore).then(function () {
+          return { table: fresh, stale: false };
+        });
+      })
+      .catch(function (error) {
+        if (cached) return { table: cached, stale: true };
+        throw error;
+      });
+  }).finally(function () {
+    tableInFlight = null;
+  });
+  return tableInFlight;
+}
+
+function getRate(from, to) {
+  if (CurrencyLib.CODES.indexOf(from) === -1 ||
+      CurrencyLib.CODES.indexOf(to) === -1) {
+    return Promise.reject(new Error("Unknown currency"));
+  }
+  if (from === to) {
+    return Promise.resolve({
+      rate: 1, date: null, source: "same currency", stale: false
+    });
+  }
+  return getRateTable().then(function (result) {
+    var table = result.table;
+    var fromRate = table.eurRates[from];
+    var toRate = table.eurRates[to];
+    if (!fromRate || !toRate) {
+      throw new Error("No rate available for " + from + " to " + to);
+    }
+    // Blended daily rates can carry slightly different dates per currency.
+    // Show the older of the two so the date never overstates freshness.
+    var dates = [table.dates[from], table.dates[to]].filter(Boolean).sort();
+    return {
+      rate: toRate / fromRate,
+      date: dates.length ? dates[0] : table.date,
+      source: table.source,
+      stale: result.stale
+    };
+  });
+}
+
+/* ---------------- Showing the result ---------------- */
+
+function openPopupWindow(amounts, from, to, error, showSettings) {
+  var params = new URLSearchParams({
+    from: from || "CAD",
+    to: to || "USD"
+  });
+  if (amounts && amounts.length) params.set("amount", String(amounts[0]));
+  if (error) params.set("error", error);
+  if (showSettings) params.set("settings", "1");
+  return chrome.windows.create({
+    url: chrome.runtime.getURL("popup.html?" + params.toString()),
+    type: "popup",
+    width: 380,
+    height: 580
+  });
+}
+
+/*
+ * The card script is injected on demand under activeTab, which the user's
+ * right-click or shortcut grants. The extension therefore asks for no
+ * standing access to websites at all, which matters for store review and
+ * for users reading the permission prompt.
+ */
+function showInTab(tabId, message, amounts, from, to) {
+  if (!tabId) return openPopupWindow(amounts, from, to);
+  return chrome.tabs.sendMessage(tabId, message).catch(function () {
+    return chrome.scripting.executeScript({
+      target: { tabId: tabId },
+      files: ["lib.js", "content.js"]
+    }).then(function () {
+      return chrome.tabs.sendMessage(tabId, message);
+    });
+  }).catch(function () {
+    // A page extensions cannot draw on: Chrome settings, the Web Store,
+    // the built-in PDF viewer. A small window still gives the answer.
+    return openPopupWindow(amounts, from, to, message.error || null);
+  });
+}
+
+function convertSelectionText(text, tab, from, to, useDetected, settings) {
+  var amounts = CurrencyLib.parseAmounts(text);
+  var detected = useDetected ? CurrencyLib.detectCurrency(text) : null;
+  var effectiveFrom = detected || from;
+
+  var ready = settings ? Promise.resolve(settings) : getSettings();
+  return ready.then(function (settings) {
+    if (!amounts.length) {
+      return showInTab(tab && tab.id, {
+        type: "showError",
+        error: "No number found in that selection. Highlight just the price and try again."
+      }, amounts, effectiveFrom, to);
+    }
+    return showInTab(tab && tab.id, {
+      type: "showConversion",
+      amounts: amounts,
+      from: effectiveFrom,
+      to: to,
+      detected: detected,
+      defaultFrom: settings.from,
+      defaultTo: settings.to
+    }, amounts, effectiveFrom, to);
+  });
+}
+
+chrome.contextMenus.onClicked.addListener(function (info, tab) {
+  var text = info.selectionText || "";
+  if (info.menuItemId === "open-settings") {
+    // The same popup as the toolbar icon, so settings live in one place.
+    var opened = chrome.action.openPopup
+      ? chrome.action.openPopup()
+      : Promise.reject(new Error("openPopup unavailable"));
+    opened.catch(function () {
+      getSettings().then(function (settings) {
+        openPopupWindow([], settings.from, settings.to, null, true);
+      });
+    });
+    return;
+  }
+  if (info.menuItemId === "convert-default") {
+    getSettings().then(function (settings) {
+      convertSelectionText(text, tab, settings.from, settings.to, true, settings);
+    });
+    return;
+  }
+  var match = /^(?:from|to)-([A-Z]{3})-([A-Z]{3})$/.exec(info.menuItemId);
+  if (match) {
+    convertSelectionText(text, tab, match[1], match[2], false);
+  }
+});
+
+chrome.commands.onCommand.addListener(function (command) {
+  if (command !== "convert-selection") return;
+  Promise.all([
+    getSettings(),
+    chrome.tabs.query({ active: true, currentWindow: true })
+  ]).then(function (results) {
+    var settings = results[0];
+    var tab = results[1][0];
+    if (!tab) return;
+    showInTab(tab.id, {
+      type: "convertCurrentSelection",
+      from: settings.from,
+      to: settings.to,
+      defaultFrom: settings.from,
+      defaultTo: settings.to
+    }, [], settings.from, settings.to);
+  });
+});
+
+/* ---------------- Messages from the card, popup, and options ---------------- */
+
+chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+  if (!message || !message.type) return false;
+
+  if (message.type === "getRate") {
+    getRate(message.from, message.to)
+      .then(function (result) { sendResponse({ ok: true, result: result }); })
+      .catch(function () {
+        sendResponse({
+          ok: false,
+          error: "Could not fetch an exchange rate. Check your connection and try again."
+        });
+      });
+    return true;
+  }
+
+  if (message.type === "getSettings") {
+    getSettings().then(function (settings) {
+      sendResponse({ ok: true, settings: settings });
+    });
+    return true;
+  }
+
+  if (message.type === "setSettings") {
+    // Partial updates are allowed: the card and popup send only the pair,
+    // the options page also sends the rate source. Anything omitted keeps
+    // its current value.
+    getSettings().then(function (current) {
+      var next = {
+        from: CurrencyLib.CODES.indexOf(message.from) !== -1
+          ? message.from : current.from,
+        to: CurrencyLib.CODES.indexOf(message.to) !== -1
+          ? message.to : current.to,
+        rateUrl: typeof message.rateUrl === "string"
+          ? message.rateUrl.trim() : current.rateUrl
+      };
+      var pairChanged = next.from !== current.from || next.to !== current.to;
+      return chrome.storage.sync.set(next)
+        .then(function () {
+          return pairChanged ? createMenus(next) : null;
+        })
+        .then(function () { sendResponse({ ok: true, settings: next }); });
+    }).catch(function () { sendResponse({ ok: false }); });
+    return true;
+  }
+
+  return false;
+});

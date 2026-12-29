@@ -1,0 +1,15 @@
+# Example config for the optional self-hosted rate server.
+# Create the KV namespace first, then paste its id below:
+#   npx wrangler kv namespace create RATES
+name = "currency-rates"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Weekdays at 15:30 UTC, after the ECB's roughly 16:00 CET daily fixing.
+[triggers]
+crons = ["30 15 * * 1-5"]
+
+[[kv_namespaces]]
+binding = "RATES"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

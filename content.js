@@ -1,0 +1,408 @@
+/*
+ * Content script: draws the conversion card next to the highlighted price.
+ * It does nothing at all until the context menu or keyboard shortcut asks
+ * it to, and it never modifies the page itself. The card lives in a shadow
+ * DOM so the site's styles cannot break it and its styles cannot leak out.
+ *
+ * The card skeleton is built once and updated in place, so changing
+ * currencies never reparses the stylesheet or rebuilds the dropdowns.
+ */
+(function () {
+  "use strict";
+
+  if (window.__highlightCurrencyConverterInjected) return;
+  window.__highlightCurrencyConverterInjected = true;
+
+  var HOST_ID = "highlight-currency-converter-host";
+  var state = null;
+  var els = null;
+  var loadSeq = 0;
+
+  var STYLES = `
+:host { all: initial; }
+.card {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #ffffff; color: #17202a;
+  border: 1px solid rgba(23, 32, 42, 0.14); border-radius: 14px;
+  box-shadow: 0 14px 44px rgba(10, 20, 35, 0.28), 0 2px 8px rgba(10, 20, 35, 0.16);
+  padding: 14px 16px 12px; width: 300px; box-sizing: border-box;
+  animation: pop 140ms ease-out;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.pair-row { display: flex; align-items: center; gap: 6px; }
+.pair-row select { font-family: inherit; font-size: 13px; font-weight: 700; color: #0f766e;
+  background: #eef7f5; border: 1px solid rgba(15, 118, 110, 0.35); border-radius: 8px;
+  padding: 3px 4px; cursor: pointer; }
+.pair-arrow { color: #7a8794; font-size: 13px; }
+.close { border: 0; background: transparent; color: #7a8794; font-size: 18px; line-height: 1;
+  cursor: pointer; padding: 0 2px; margin: -2px -4px 0 0; }
+.close:hover { color: #17202a; }
+.rows { margin-top: 6px; }
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.from { font-size: 14px; color: #5b6b7a; white-space: nowrap; }
+.arrow { color: #b3bec9; font-size: 13px; }
+.to { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.rows.many .to { font-size: 17px; }
+.meta { margin-top: 8px; font-size: 12px; line-height: 1.45; color: #7a8794; }
+.error { font-size: 14px; line-height: 1.5; padding: 4px 0 2px; }
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+button.action { flex: 1; border: 1px solid rgba(23, 32, 42, 0.16); background: #f4f7f9;
+  color: #17202a; border-radius: 9px; padding: 7px 10px; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: inherit; }
+button.action:hover { background: #e8eff3; }
+.spinner { width: 18px; height: 18px; margin: 10px 0 6px; border-radius: 50%;
+  border: 2.5px solid #dce6ec; border-top-color: #0f766e; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-color-scheme: dark) {
+  .card { background: #1c242e; color: #eef3f7; border-color: rgba(255,255,255,0.14);
+    box-shadow: 0 14px 44px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.4); }
+  .pair-row select { color: #2dd4bf; background: #17302c; border-color: rgba(45, 212, 191, 0.4); }
+  .from { color: #9fb0bf; }
+  .meta { color: #8b9bab; }
+  .close { color: #8b9bab; } .close:hover { color: #eef3f7; }
+  button.action { background: #28333f; color: #eef3f7; border-color: rgba(255,255,255,0.16); }
+  button.action:hover { background: #323f4d; }
+  .spinner { border-color: #33424f; border-top-color: #2dd4bf; }
+}`;
+
+  function selectionRect() {
+    var selection = window.getSelection();
+    if (selection && selection.rangeCount > 0 && !selection.isCollapsed) {
+      var rect = selection.getRangeAt(0).getBoundingClientRect();
+      if (rect && (rect.width > 0 || rect.height > 0)) return rect;
+    }
+    return null;
+  }
+
+  function removeCard() {
+    var host = document.getElementById(HOST_ID);
+    if (host) host.remove();
+    document.removeEventListener("mousedown", onOutsideClick, true);
+    document.removeEventListener("keydown", onKeydown, true);
+    state = null;
+    els = null;
+  }
+
+  function onOutsideClick(event) {
+    var host = document.getElementById(HOST_ID);
+    if (host && event.target !== host) removeCard();
+  }
+
+  function onKeydown(event) {
+    if (event.key === "Escape") removeCard();
+  }
+
+  function buildCard() {
+    var host = document.createElement("div");
+    host.id = HOST_ID;
+    host.style.cssText =
+      "position:absolute; z-index:2147483647; margin:0; padding:0; border:0;";
+    var root = host.attachShadow({ mode: "open" });
+    root.innerHTML =
+      "<style>" + STYLES + "</style>" +
+      '<div class="card" role="dialog" aria-live="polite" aria-label="Currency conversion">' +
+      '<div class="top"><div class="pair-row">' +
+      '<select data-role="from" aria-label="Convert from"></select>' +
+      '<span class="pair-arrow">\u2192</span>' +
+      '<select data-role="to" aria-label="Convert to"></select></div>' +
+      '<button class="close" data-action="close" aria-label="Close">\u00d7</button></div>' +
+      '<div class="spinner" aria-label="Loading"></div>' +
+      '<div class="error"></div>' +
+      '<div class="rows"></div>' +
+      '<div class="meta"></div>' +
+      '<div class="actions">' +
+      '<button class="action" data-action="copy">Copy</button>' +
+      '<button class="action" data-action="swap">Swap</button>' +
+      '<button class="action" data-action="make-default">Make default</button>' +
+      "</div></div>";
+    document.documentElement.appendChild(host);
+    document.addEventListener("mousedown", onOutsideClick, true);
+    document.addEventListener("keydown", onKeydown, true);
+
+    els = {
+      host: host,
+      card: root.querySelector(".card"),
+      pairRow: root.querySelector(".pair-row"),
+      fromSelect: root.querySelector('select[data-role="from"]'),
+      toSelect: root.querySelector('select[data-role="to"]'),
+      spinner: root.querySelector(".spinner"),
+      error: root.querySelector(".error"),
+      rows: root.querySelector(".rows"),
+      meta: root.querySelector(".meta"),
+      actions: root.querySelector(".actions"),
+      copyButton: root.querySelector('[data-action="copy"]'),
+      makeDefaultButton: root.querySelector('[data-action="make-default"]')
+    };
+    CurrencyLib.fillCurrencySelect(els.fromSelect, true);
+    CurrencyLib.fillCurrencySelect(els.toSelect, true);
+
+    root.addEventListener("click", function (event) {
+      var action = event.target.getAttribute &&
+        event.target.getAttribute("data-action");
+      if (action === "close") removeCard();
+      else if (action === "swap") swap();
+      else if (action === "copy") copyResult();
+      else if (action === "make-default") makeDefault();
+    });
+    root.addEventListener("change", function (event) {
+      if (!state) return;
+      var role = event.target.getAttribute &&
+        event.target.getAttribute("data-role");
+      if (role === "from") state.from = event.target.value;
+      else if (role === "to") state.to = event.target.value;
+      else return;
+      state.detected = null;
+      state.copied = null;
+      state.defaultSaved = null;
+      loadRate();
+    });
+    return els;
+  }
+
+  function position(rect) {
+    var cardWidth = 300;
+    var margin = 10;
+    var left;
+    var top;
+    if (rect) {
+      left = rect.left + window.scrollX;
+      // Flip above the selection if the measured card will not fit below.
+      var height = els.card.offsetHeight || 220;
+      if (rect.bottom + height + 16 > window.innerHeight && rect.top > height + 16) {
+        top = rect.top + window.scrollY - 8;
+        els.host.style.transform = "translateY(-100%)";
+      } else {
+        top = rect.bottom + window.scrollY + 8;
+        els.host.style.transform = "";
+      }
+    } else {
+      left = window.scrollX + Math.max(margin, (window.innerWidth - cardWidth) / 2);
+      top = window.scrollY + 80;
+      els.host.style.transform = "";
+    }
+    var maxLeft = window.scrollX + window.innerWidth - cardWidth - margin;
+    left = Math.max(window.scrollX + margin, Math.min(left, maxLeft));
+    els.host.style.left = left + "px";
+    els.host.style.top = top + "px";
+  }
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function render() {
+    if (!state) return;
+    if (!els || !document.getElementById(HOST_ID)) buildCard();
+
+    var hasPair = Boolean(state.from && state.to);
+    els.pairRow.style.display = hasPair ? "" : "none";
+    if (hasPair) {
+      els.fromSelect.value = state.from;
+      els.toSelect.value = state.to;
+    }
+    els.spinner.style.display = state.loading ? "" : "none";
+    els.error.style.display = state.error ? "" : "none";
+    els.error.textContent = state.error || "";
+
+    var showResult = !state.loading && !state.error && state.rate != null;
+    els.rows.style.display = showResult || (state.error && state.amounts.length)
+      ? "" : "none";
+    els.rows.className = "rows" + (state.amounts.length > 1 ? " many" : "");
+    els.rows.innerHTML = state.amounts.map(function (amount) {
+      var converted = showResult
+        ? '<span class="arrow">\u2192</span><span class="to">' +
+          escapeHtml(CurrencyLib.formatMoney(amount * state.rate, state.to)) +
+          "</span>"
+        : "";
+      return '<div class="row"><span class="from">' +
+        escapeHtml(CurrencyLib.formatMoney(amount, state.from)) +
+        "</span>" + converted + "</div>";
+    }).join("");
+
+    var meta = "";
+    if (state.loading) {
+      meta = "Fetching the daily rate...";
+    } else if (showResult) {
+      meta = "1 " + state.from + " = " + CurrencyLib.formatRate(state.rate) +
+        " " + state.to;
+      if (state.date) meta += " \u00b7 " + state.date;
+      if (state.stale) meta += " \u00b7 last saved rate, could not refresh";
+      if (state.detected && state.detected === state.from && state.from !== state.to) {
+        meta += "<br>Currency taken from your selection.";
+      }
+      if (state.from === state.to) {
+        meta += "<br>That price is already in " + state.to +
+          ". Swap to see it the other way.";
+      }
+    }
+    els.meta.innerHTML = meta;
+    els.meta.style.display = meta ? "" : "none";
+
+    els.actions.style.display = showResult ? "" : "none";
+    els.copyButton.textContent = state.copied || "Copy";
+    var isDefault = state.from === state.defaultFrom &&
+      state.to === state.defaultTo;
+    els.makeDefaultButton.style.display = isDefault ? "none" : "";
+    els.makeDefaultButton.textContent = state.defaultSaved || "Make default";
+
+    position(state.rect);
+  }
+
+  function makeDefault() {
+    if (!state) return;
+    var current = state;
+    chrome.runtime.sendMessage(
+      { type: "setSettings", from: current.from, to: current.to },
+      function (response) {
+        if (state !== current) return;
+        if (!chrome.runtime.lastError && response && response.ok) {
+          current.defaultFrom = current.from;
+          current.defaultTo = current.to;
+          current.defaultSaved = "Default saved";
+        } else {
+          current.defaultSaved = "Could not save";
+        }
+        render();
+      }
+    );
+  }
+
+  function loadRate() {
+    var current = state;
+    var seq = ++loadSeq;
+    current.loading = true;
+    current.error = null;
+    render();
+    chrome.runtime.sendMessage(
+      { type: "getRate", from: current.from, to: current.to },
+      function (response) {
+        // Ignore responses for a pair the user has already moved on from.
+        if (state !== current || seq !== loadSeq) return;
+        current.loading = false;
+        if (chrome.runtime.lastError || !response || !response.ok) {
+          current.error = (response && response.error) ||
+            "Could not fetch an exchange rate. Check your connection and try again.";
+        } else {
+          current.rate = response.result.rate;
+          current.date = response.result.date;
+          current.source = response.result.source;
+          current.stale = response.result.stale;
+        }
+        render();
+      }
+    );
+  }
+
+  function swap() {
+    if (!state) return;
+    var from = state.from;
+    state.from = state.to;
+    state.to = from;
+    state.detected = null;
+    state.copied = null;
+    loadRate();
+  }
+
+  function copyResult() {
+    if (!state || state.rate == null) return;
+    var current = state;
+    var text = current.amounts.map(function (amount) {
+      return CurrencyLib.formatMoney(amount * current.rate, current.to);
+    }).join("\n");
+    var done = function (label) {
+      if (state !== current) return;
+      current.copied = label;
+      render();
+      setTimeout(function () {
+        if (state === current) { current.copied = null; render(); }
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(function () { done("Copied"); })
+        .catch(function () { done("Copy failed"); });
+    } else {
+      done("Copy failed");
+    }
+  }
+
+  function showConversion(amounts, from, to, detected, defaultFrom, defaultTo) {
+    state = {
+      amounts: amounts,
+      from: from,
+      to: to,
+      defaultFrom: defaultFrom || from,
+      defaultTo: defaultTo || to,
+      defaultSaved: null,
+      detected: detected || null,
+      rect: selectionRect(),
+      loading: true,
+      error: null,
+      rate: null,
+      date: null,
+      source: null,
+      stale: false,
+      copied: null
+    };
+    loadRate();
+  }
+
+  function showError(error) {
+    state = {
+      amounts: [],
+      from: null,
+      to: null,
+      detected: null,
+      rect: selectionRect(),
+      loading: false,
+      error: error,
+      rate: null,
+      copied: null,
+      defaultSaved: null
+    };
+    render();
+  }
+
+  chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+    if (!message || !message.type) return false;
+
+    if (message.type === "showConversion") {
+      showConversion(message.amounts, message.from, message.to, message.detected,
+        message.defaultFrom, message.defaultTo);
+      sendResponse({ ok: true });
+      return false;
+    }
+
+    if (message.type === "showError") {
+      showError(message.error);
+      sendResponse({ ok: true });
+      return false;
+    }
+
+    if (message.type === "convertCurrentSelection") {
+      var text = String(window.getSelection() || "");
+      var amounts = CurrencyLib.parseAmounts(text);
+      if (!amounts.length) {
+        showError("Highlight a price first, then press the shortcut again.");
+      } else {
+        var detected = CurrencyLib.detectCurrency(text);
+        showConversion(amounts, detected || message.from, message.to, detected,
+          message.defaultFrom, message.defaultTo);
+      }
+      sendResponse({ ok: true });
+      return false;
+    }
+
+    if (message.type === "getSelection") {
+      sendResponse({ ok: true, text: String(window.getSelection() || "") });
+      return false;
+    }
+
+    return false;
+  });
+})();
