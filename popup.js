@@ -101,8 +101,12 @@
         }
         setStatus("");
         var result = response.result;
-        lastConvertedText = CurrencyLib.formatMoney(amount * result.rate, to);
-        convertedEl.textContent = lastConvertedText;
+        // Display may use power notation for very long amounts;
+        // Copy keeps the full precise value.
+        lastConvertedText =
+          CurrencyLib.formatMoney(amount * result.rate, to, true);
+        convertedEl.textContent =
+          CurrencyLib.formatMoney(amount * result.rate, to);
         rateLineEl.textContent = CurrencyLib.formatRateLine(
           from, to, result.rate, result.date,
           result.stale
