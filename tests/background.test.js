@@ -447,7 +447,7 @@ test("custom table missing the pair falls back to Frankfurter", async () => {
     sync: { rateUrl: "https://example.com/rates?base=CAD" },
     fetch: (url) => {
       state.fetchCalls.push(url);
-      const body = url.includes("example.com")
+      const body = new URL(url).hostname === "example.com"
         ? JSON.stringify({ base: "EUR", date: "2026-12-28",
             rates: customRates })
         : JSON.stringify(frankfurterRows());
