@@ -99,14 +99,16 @@ button.action:hover { background: #e8eff3; }
       }
     }
     var chosen = tight.length ? tight : usable;
-    var left = Infinity, top = Infinity, bottom = -Infinity;
+    var left = Infinity, right = -Infinity;
+    var top = Infinity, bottom = -Infinity;
     for (var j = 0; j < chosen.length; j++) {
       left = Math.min(left, chosen[j].left);
+      right = Math.max(right, chosen[j].right);
       top = Math.min(top, chosen[j].top);
       bottom = Math.max(bottom, chosen[j].bottom);
     }
     if (bottom === -Infinity) return null;
-    return { left: left, top: top, bottom: bottom };
+    return { left: left, right: right, top: top, bottom: bottom };
   }
 
   /*
@@ -415,9 +417,21 @@ button.action:hover { background: #e8eff3; }
       left = rect.left;
       // Below the highlighted text, flipping above when the measured
       // card will not fit below and there is room above.
-      if (rect.bottom + gap + height > window.innerHeight - margin &&
-          rect.top - gap - height >= margin) {
+      if (rect.bottom + gap + height <= window.innerHeight - margin) {
+        top = rect.bottom + gap;
+      } else if (rect.top - gap - height >= margin) {
         top = rect.top - gap - height;
+      } else if (typeof rect.right === "number" &&
+          rect.right + gap + cardWidth <= window.innerWidth - margin) {
+        // Neither below nor above fits, as in a short iframe where
+        // the card is nearly as tall as the frame. Clamping the
+        // below position would pull the card up over the amount, so
+        // sit beside it instead when there is horizontal room.
+        left = rect.right + gap;
+        top = rect.top;
+      } else if (rect.left - gap - cardWidth >= margin) {
+        left = rect.left - gap - cardWidth;
+        top = rect.top;
       } else {
         top = rect.bottom + gap;
       }

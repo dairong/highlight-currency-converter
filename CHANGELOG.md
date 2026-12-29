@@ -5,12 +5,21 @@
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
   2026, pending review with automatic publishing after approval. It is
   not live yet.
-- **Latest tagged version in this repo:** 1.4.13, not yet submitted.
+- **Latest tagged version in this repo:** 1.4.14, not yet submitted.
   The next store submission, once 1.3.2 clears review, should be the
   latest 1.4.x build.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
+
+## 1.4.14 (December 29, 2026)
+
+Card placement inside short iframes (issue #17). When the card fits
+neither below nor above the highlighted amount, as in a short iframe
+where the card is nearly as tall as the frame, it now sits beside
+the amount instead of clamping upward and covering it. Below and
+above placement on ordinary pages is unchanged. Awaiting David's
+local test before it joins the release checklist.
 
 ## 1.4.13 (December 29, 2026)
 
