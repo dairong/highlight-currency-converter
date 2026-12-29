@@ -72,19 +72,33 @@ button.action:hover { background: #e8eff3; }
     return CurrencyLib.t(key, substitutions, fallback);
   }
 
+  // Viewport rect of the highlighted text itself. getClientRects gives
+  // one rect per line fragment, so a price inside a tall padded row or
+  // a multi-line selection anchors to the text, not to a tall container
+  // or line box the bounding rect can include.
   function selectionRect() {
     var selection = window.getSelection();
-    if (selection && selection.rangeCount > 0 && !selection.isCollapsed) {
-      var rect = selection.getRangeAt(0).getBoundingClientRect();
-      if (rect && (rect.width > 0 || rect.height > 0)) return rect;
+    if (!selection || selection.rangeCount === 0 || selection.isCollapsed) {
+      return null;
     }
-    return null;
+    var rects = selection.getRangeAt(0).getClientRects();
+    var left = Infinity, top = Infinity, bottom = -Infinity;
+    for (var i = 0; i < rects.length; i++) {
+      if (rects[i].width === 0 && rects[i].height === 0) continue;
+      left = Math.min(left, rects[i].left);
+      top = Math.min(top, rects[i].top);
+      bottom = Math.max(bottom, rects[i].bottom);
+    }
+    if (bottom === -Infinity) return null;
+    return { left: left, top: top, bottom: bottom };
   }
 
   function removeCard() {
     if (els && els.host) els.host.remove();
     document.removeEventListener("mousedown", onOutsideClick, true);
     document.removeEventListener("keydown", onKeydown, true);
+    window.removeEventListener("scroll", onScrollOrResize, true);
+    window.removeEventListener("resize", onScrollOrResize);
     state = null;
     els = null;
   }
@@ -97,13 +111,30 @@ button.action:hover { background: #e8eff3; }
     if (event.key === "Escape") removeCard();
   }
 
+  // The card is fixed to the viewport, so on scroll or resize it must
+  // follow the highlighted text. Re-read the live selection when it is
+  // still there; otherwise keep the last anchor and let the card stay
+  // where it was on screen.
+  function onScrollOrResize() {
+    if (!state || !els) return;
+    var rect = selectionRect();
+    if (rect) state.rect = rect;
+    var liveRect = selectionRect();
+    if (liveRect) state.rect = liveRect;
+    position(state.rect);
+  }
+
   function buildCard() {
     var host = document.createElement("div");
     host.id = HOST_ID;
     // Critical positioning with !important, so page CSS cannot move or
     // hide the card. Closed shadow root, so page scripts cannot read
     // the amounts or click the card's buttons.
-    host.style.setProperty("position", "absolute", "important");
+    // Fixed, not absolute: absolute coordinates plus scroll offsets go
+    // stale when the page scrolls or shifts layout between capture and
+    // render, which left the card floating well below the price on
+    // real booking pages. Fixed uses viewport coordinates directly.
+    host.style.setProperty("position", "fixed", "important");
     host.style.setProperty("z-index", "2147483647", "important");
     host.style.setProperty("margin", "0", "important");
     host.style.setProperty("padding", "0", "important");
@@ -138,6 +169,8 @@ button.action:hover { background: #e8eff3; }
     document.documentElement.appendChild(host);
     document.addEventListener("mousedown", onOutsideClick, true);
     document.addEventListener("keydown", onKeydown, true);
+    window.addEventListener("scroll", onScrollOrResize, true);
+    window.addEventListener("resize", onScrollOrResize);
 
     els = {
       host: host,
@@ -181,29 +214,32 @@ button.action:hover { background: #e8eff3; }
 
   function position(rect) {
     var cardWidth = els.card.offsetWidth || 300;
+    var height = els.card.offsetHeight || 220;
     var margin = 10;
+    var gap = 8;
     var left;
     var top;
     if (rect) {
-      left = rect.left + window.scrollX;
-      // Flip above the selection if the measured card will not fit below.
-      var height = els.card.offsetHeight || 220;
-      if (rect.bottom + height + 16 > window.innerHeight && rect.top > height + 16) {
-        top = rect.top + window.scrollY - 8;
-        els.host.style.transform = "translateY(-100%)";
+      left = rect.left;
+      // Below the highlighted text, flipping above when the measured
+      // card will not fit below and there is room above.
+      if (rect.bottom + gap + height > window.innerHeight - margin &&
+          rect.top - gap - height >= margin) {
+        top = rect.top - gap - height;
       } else {
-        top = rect.bottom + window.scrollY + 8;
-        els.host.style.transform = "";
+        top = rect.bottom + gap;
       }
     } else {
-      left = window.scrollX + Math.max(margin, (window.innerWidth - cardWidth) / 2);
-      top = window.scrollY + 80;
-      els.host.style.transform = "";
+      left = Math.max(margin, (window.innerWidth - cardWidth) / 2);
+      top = 80;
     }
-    var maxLeft = window.scrollX + window.innerWidth - cardWidth - margin;
-    left = Math.max(window.scrollX + margin, Math.min(left, maxLeft));
-    els.host.style.left = left + "px";
-    els.host.style.top = top + "px";
+    left = Math.max(margin,
+      Math.min(left, window.innerWidth - cardWidth - margin));
+    top = Math.max(margin,
+      Math.min(top, window.innerHeight - height - margin));
+    els.host.style.setProperty("left", left + "px", "important");
+    els.host.style.setProperty("top", top + "px", "important");
+    els.host.style.setProperty("transform", "none", "important");
   }
 
   function escapeHtml(text) {
@@ -272,6 +308,8 @@ button.action:hover { background: #e8eff3; }
     els.makeDefaultButton.textContent = state.defaultSaved ||
       t("makeDefault", [], "Make default");
 
+    var liveRect = selectionRect();
+    if (liveRect) state.rect = liveRect;
     position(state.rect);
   }
 
