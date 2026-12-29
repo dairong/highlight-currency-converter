@@ -102,6 +102,10 @@ test("more explicit symbols and words are detected", () => {
   assert.equal(lib.detectCurrency("HK$80"), "HKD");
   assert.equal(lib.detectCurrency("R$80"), "BRL");
   assert.equal(lib.detectCurrency("¥15000"), "JPY");
+  assert.equal(lib.detectCurrency("\uFFE540,950"), "JPY");
+  assert.equal(lib.detectCurrency("JP¥40950"), "JPY");
+  assert.equal(lib.detectCurrency("CN¥100"), "CNY");
+  assert.equal(lib.detectCurrency("RMB 100"), "CNY");
   assert.equal(lib.detectCurrency("₹500"), "INR");
   assert.equal(lib.detectCurrency("100 Swiss francs"), "CHF");
   assert.equal(lib.detectCurrency("100 euros"), "EUR");
