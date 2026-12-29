@@ -72,7 +72,10 @@ the Web Store.
 ## How it decides the currency
 
 - If your selection names a currency (`C$450`, `450 CAD`, `€525.30`,
-  `£120`), that wins for that conversion.
+  `£120`), that wins for that conversion. Selecting only the number
+  works too: a currency marker touching the selection (`¥40,950`,
+  `20,000 JPY`, spaces allowed) is picked up and the highlight grows
+  to include it.
 - A bare `$450` is deliberately treated as unknown, because on a Canadian
   site it usually means CAD and on an Australian site AUD. Your configured
   default decides.
