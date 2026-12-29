@@ -6,8 +6,16 @@ right-click, and see it converted in a small card next to your selection.
 The page does not refresh, the site's currency setting does not change, and
 your place in the booking flow is untouched.
 
-It is built to be released publicly: no API key, no per-user API cost, no
-account, no analytics, and no standing access to the websites you visit.
+Free and open source under the [MIT licence](LICENSE). No API key, no
+per-user API cost, no account, no analytics, and no standing access to the
+websites you visit. Read the code, report a problem, or suggest an
+improvement on [GitHub](https://github.com/dairong/highlight-currency-converter).
+
+## Install
+
+Submitted to the Chrome Web Store on December 28, 2026 and pending review.
+Once published it will be at
+https://chromewebstore.google.com/detail/omifbadoogdlibdiloadpbphfpnhjncd
 
 ## Install for development (about a minute)
 
@@ -107,23 +115,22 @@ this repo deploys the Worker for you.
   you are looking at, only when you invoke the extension there. The
   extension asks for no standing access to websites, so there is no "read
   and change all your data on all websites" prompt.
-- **Access to the two rate services**: fetching the daily rate table.
+- **Access to api.frankfurter.dev**: fetching the daily rate table, the
+  extension's only network request unless you configure your own rate server.
 - The amount you highlight is converted locally and is never sent anywhere.
   There is no analytics, no account, and no data collection. See
   `PRIVACY.md`.
 
 ## Releasing it publicly
 
-- `STORE_LISTING.md` has the draft Chrome Web Store listing text, the
-  permission justifications reviewers ask for, and the privacy-practices
-  answers.
+- `STORE_LISTING.md` has the Chrome Web Store listing text, the permission
+  justifications reviewers ask for, and the privacy-practices answers.
 - The store upload package is a zip with `manifest.json` at its root and
   only the runtime files inside, which is a different shape from the source
-  zip. Screenshots still need to be taken in a real Chrome before
-  submitting; the listing draft lists the shots to capture.
-- A Chrome Web Store developer account and its one-time registration fee
-  are the only costs involved. Rate data costs nothing under the design
-  above.
+  zip. Screenshots and the promo tile live in `store/`.
+- Version 1.3.2 was submitted for review on December 28, 2026, with
+  automatic publishing after approval. Rate data costs nothing under the
+  design above.
 
 ## Files
 
