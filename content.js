@@ -583,7 +583,7 @@ button.action:hover { background: #e8eff3; }
     if (!state || state.rate == null) return;
     var current = state;
     var text = current.amounts.map(function (amount) {
-      return CurrencyLib.formatMoney(amount * current.rate, current.to);
+      return CurrencyLib.formatMoney(amount * current.rate, current.to, true);
     }).join("\n");
     var done = function (label) {
       if (state !== current) return;
