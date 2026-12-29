@@ -5,12 +5,22 @@
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
   2026, pending review with automatic publishing after approval. It is
   not live yet.
-- **Latest tagged version in this repo:** 1.4.11, not yet submitted.
+- **Latest tagged version in this repo:** 1.4.12, not yet submitted.
   The next store submission, once 1.3.2 clears review, should be the
   latest 1.4.x build.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
+
+## 1.4.12 (December 29, 2026)
+
+New diagonal icon for readability at toolbar size: euro at top left
+on yellow, dollar at bottom right on white, with a wider and shorter
+speech-bubble tail and thicker dividing and tail lines. Both symbols
+are larger and positioned with equal outer margins. Extension icons
+are regenerated at 16, 48, and 128 pixels and the store icon source
+is replaced (issue #15, awaiting David's local test before it is
+added to the release checklist).
 
 ## 1.4.11 (December 29, 2026)
 

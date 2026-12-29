@@ -4,7 +4,7 @@ Listing copy and reviewer answers for Highlight Currency Converter.
 Version 1.3.2 was submitted on December 28, 2026 and is pending review,
 so the extension is not on the Chrome Web Store yet. Localized summaries
 and descriptions for 54 locales are prepared in `store/locales/`, ready to
-paste into the dashboard after the first release is published. The latest tagged build, 1.4.11, has not been submitted. The localized
+paste into the dashboard after the first release is published. The latest tagged build, 1.4.12, has not been submitted. The localized
 store copy in `store/locales/` predates the current menu label and
 adjacent-currency detection and should be refreshed before it is applied.
 Refreshing and applying the localized listings is tracked in issue #10,
@@ -107,7 +107,8 @@ Tools, under the Productivity group, as selected in the dashboard.
 
 ## Assets checklist
 
-- [x] Store icon, 128x128 (`icons/icon128.png`).
+- [x] Store icon, 128x128 (`icons/icon128.png`), diagonal euro and
+  dollar redesign; dashboard icon updates at the next submission.
 - [x] Screenshots, 1280x800, in `store/screenshots/`, refreshed from
   real captures and ready for the next submission:
   1. `01-conversion-card.png`: yen price highlighted on a booking page,
