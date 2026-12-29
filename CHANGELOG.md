@@ -18,8 +18,10 @@ Card placement inside short iframes (issue #17). When the card fits
 neither below nor above the highlighted amount, as in a short iframe
 where the card is nearly as tall as the frame, it now sits beside
 the amount instead of clamping upward and covering it. Below and
-above placement on ordinary pages is unchanged. Awaiting David's
-local test before it joins the release checklist.
+above placement on ordinary pages is unchanged (issue #13, with
+selection extension and the keyboard shortcut inside the iframe also
+confirmed in David's Chrome on December 29, 2026; beside placement
+accepted when below does not fit).
 
 ## 1.4.13 (December 29, 2026)
 
@@ -33,8 +35,8 @@ power-notation formatter, and currency dropdown options are cached
 instead of rebuilt. Scanning a huge selection is bounded (matches
 examined and adjacent-context nodes visited), so duplicate-heavy
 highlights cannot stall conversion. The test workflow cancels
-superseded runs. No
-behavior, permission, or privacy change.
+superseded runs. No behavior, permission, or privacy change
+(confirmed in David's Chrome on December 29, 2026).
 
 ## 1.4.12 (December 29, 2026)
 
@@ -56,7 +58,8 @@ rate servers already worked. The extension now requests no site access
 permission at all, which also removes the Chrome Web Store in-depth
 review trigger the host permission caused. Caching and the stale-table
 fallback are unchanged. A manifest test guards against the permission
-creeping back.
+creeping back (issue #14, confirmed with a fresh Chrome profile and a
+real rate fetch on December 29, 2026).
 
 ## 1.4.10 (December 29, 2026)
 
@@ -65,8 +68,8 @@ assigned, with a **Change shortcut** button that opens Chrome's
 shortcut settings. If Chrome blocks that page, the address is copied
 so it can be pasted into Chrome. The popup re-reads the shortcut when
 it regains focus, so reopening it after a change shows the new value.
-New strings are localized in all 54 locales (issue #9, awaiting local
-test before it is added to the release checklist).
+New strings are localized in all 54 locales (issue #9, confirmed in
+David's Chrome on December 29, 2026).
 
 ## 1.4.9 (December 29, 2026)
 
