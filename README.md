@@ -115,7 +115,9 @@ An optional custom rate server can be set in the popup settings. The
 `server/` folder contains a ready-made Cloudflare Worker that pulls the
 European Central Bank's daily feed and serves it as JSON. If a custom
 server cannot be reached or does not have the pair, the extension
-falls back to Frankfurter.
+falls back to Frankfurter. A custom rate server is optional and used
+at your own risk: only point the extension at a server you trust,
+since its rates are what you will see.
 
 ## Privacy
 
