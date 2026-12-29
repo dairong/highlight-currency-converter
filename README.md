@@ -1,5 +1,7 @@
 # Highlight Currency Converter
 
+[![Tests](https://github.com/dairong/highlight-currency-converter/actions/workflows/tests.yml/badge.svg)](https://github.com/dairong/highlight-currency-converter/actions/workflows/tests.yml)
+
 Highlight a price, right-click, and see it converted in a small card next
 to your selection. The page does not refresh, the site's currency setting
 does not change, and your place in a booking flow is untouched.
