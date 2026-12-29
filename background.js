@@ -37,7 +37,7 @@ function getSettings() {
  * into one submenu named after the extension, so the structure is:
  *
  *   Highlight Currency Converter
- *     Convert CAD -> USD            (the user's default pair, one click)
+ *     Convert to USD                (detected currency, else default)
  *     From another currency -> USD  (submenu)
  *     CAD -> another currency       (submenu)
  *     Settings...
@@ -70,8 +70,11 @@ function buildMenus(settings) {
   return chrome.contextMenus.removeAll().then(function () {
     createMenuItem({
       id: "convert-default",
-      title: t("menuConvert", [settings.from, settings.to],
-        "Convert $1 \u2192 $2"),
+      // Chrome has no onShown event, so this label cannot know the
+      // selection yet. It must not name the default from-currency: a
+      // yen price converts from JPY on click, and "Convert CAD" would
+      // be a lie. Name only the target, which is always true.
+      title: t("convertTo", [], "Convert to") + " " + settings.to,
       contexts: ["selection"]
     });
     createMenuItem({
@@ -135,6 +138,32 @@ chrome.storage.onChanged.addListener(function (changes, area) {
   if (!changes.from && !changes.to) return;
   getSettings().then(createMenus);
 });
+
+/*
+ * The menu label must reflect what a click will actually do. The
+ * convert-default click detects an explicit currency in the selection
+ * (a yen price converts from JPY even when the default pair is
+ * CAD to USD), so onShown retitles the item to match before the user
+ * reads it. Without this the label says CAD and looks broken.
+ */
+if (chrome.contextMenus.onShown) {
+  chrome.contextMenus.onShown.addListener(function (info) {
+    if (!info || !info.selectionText) return;
+    getSettings().then(function (settings) {
+      var detected = CurrencyLib.detectCurrency(info.selectionText);
+      var from = detected || settings.from;
+      chrome.contextMenus.update("convert-default", {
+        title: t("menuConvert", [from, settings.to], "Convert $1 \u2192 $2")
+      }, function () {
+        void chrome.runtime.lastError;
+        if (chrome.contextMenus.refresh) chrome.contextMenus.refresh();
+      });
+      chrome.contextMenus.update("convert-to-menu", {
+        title: t("menuToAnother", [from], "$1 \u2192 another currency")
+      }, function () { void chrome.runtime.lastError; });
+    });
+  });
+}
 
 /* ---------------- Rate table fetching ---------------- */
 
