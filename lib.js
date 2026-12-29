@@ -6,7 +6,7 @@
   "use strict";
 
   var CODES = ("CAD USD EUR GBP AUD NZD JPY CHF CNY HKD SGD MXN BRL INR " +
-    "KRW ZAR SEK NOK DKK PLN CZK HUF ILS TRY THB MYR IDR PHP ISK RON BGN")
+    "KRW ZAR SEK NOK DKK PLN CZK HUF ILS TRY THB MYR IDR PHP ISK RON")
     .split(" ");
 
   // UI locale from Chrome, so currency names and number formats follow
