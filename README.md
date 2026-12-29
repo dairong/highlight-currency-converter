@@ -177,6 +177,18 @@ Main files: `background.js` (menus, shortcut, rates), `content.js`
 popup and settings), `lib.js` (parsing, detection, formatting),
 `_locales/` (UI strings), and `server/` (optional rate server).
 
+## How this was built
+
+This extension is almost 100% vibe coded. It was developed with
+Muse, Meta's personal AI agent, as a contributor, under human
+direction. The human side set the requirements, made the product
+and privacy decisions, reviewed the changes, and tested in real
+Chrome. Muse wrote most of the code, tests, and documentation.
+
+The code is open so anyone can inspect exactly what the extension
+does. Issues and contributions are welcome, especially careful
+reviews, edge cases, and fixes with tests.
+
 ## Licence
 
 [MIT](LICENSE).
