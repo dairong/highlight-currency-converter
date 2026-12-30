@@ -3,11 +3,10 @@
 ## Release status
 
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
-  2026, pending review with automatic publishing after approval. It is
-  not live yet.
+  2026 and published December 29, 2026.
 - **Latest tagged version in this repo:** 1.5.0, not yet submitted.
-  The next store submission, once 1.3.2 clears review, should be the
-  latest tagged build.
+  The next store submission is 1.4.14, prepared separately so the
+  whole-page prototype in 1.5.0 can be tested before it ships.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
