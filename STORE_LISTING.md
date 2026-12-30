@@ -1,14 +1,15 @@
 # Chrome Web Store listing draft
 
 Listing copy and reviewer answers for Highlight Currency Converter.
-Version 1.3.2 was submitted on December 28, 2026 and is pending review,
-so the extension is not on the Chrome Web Store yet. Localized summaries
-and descriptions for 54 locales are prepared in `store/locales/`, ready to
-paste into the dashboard after the first release is published. The latest tagged build, 1.5.0, has not been submitted. The localized
-store copy in `store/locales/` predates the current menu label and
-adjacent-currency detection and should be refreshed before it is applied.
-Refreshing and applying the localized listings is tracked in issue #10,
-the v1.4.x release issue.
+Version 1.3.2 was submitted on December 28, 2026 and published on
+December 29, 2026. The next submission is 1.4.14, prepared in
+`store/SUBMISSION_1.4.14.md` from its tag so the whole-page prototype in
+1.5.0 is not included. This file describes the latest tagged build,
+1.5.0, which has not been submitted. Localized summaries and descriptions
+for 54 locales in `store/locales/` are refreshed for the 1.4.14 menu
+label and adjacent-currency detection, ready to apply after 1.4.14
+publishes. Applying them is tracked in issue #10, the v1.4.x release
+issue.
 
 ## Name
 
@@ -134,10 +135,10 @@ Tools, under the Productivity group, as selected in the dashboard.
 - [x] Privacy policy URL and support URL (GitHub, above).
 - [x] Support email for the developer dashboard: a dedicated alias on
   the publisher account, not a personal address.
-- [x] Developer account set up and version 1.3.2 submitted.
+- [x] Developer account set up and version 1.3.2 published.
 - [x] Screenshots refreshed and ready for the next submission.
-- [ ] Refresh `store/locales/` copy before applying localized listings
-  (tracked in issue #10, the v1.4.x release issue).
+- [x] `store/locales/` copy refreshed for 1.4.14; apply localized
+  listings after 1.4.14 publishes (tracked in issue #10).
 
 ## Package
 
