@@ -1,9 +1,8 @@
 # Chrome Web Store submission: 1.4.14
 
 Submitted December 29, 2026 after version 1.3.2 was verified live on
-the Chrome Web Store. The submission is pending review with automatic
-publishing after approval. The developer Official URL is the verified
-https://dairong.org/. This package is built from tag `v1.4.14` only.
+the Chrome Web Store, and published December 30, 2026. The developer
+Official URL is the verified https://dairong.org/. This package is built from tag `v1.4.14` only.
 Whole-page conversion from 1.5.0 and PR #19 are not included.
 
 ## Package
@@ -97,9 +96,10 @@ or policy finding.
 - [x] Clear the stale host-permission justification. Version 1.4.14 has
   no host permission.
 - [x] Apply the permission justifications and privacy answers below.
-- [ ] After 1.4.14 publishes, apply refreshed localized listings from
-  `store/locales/` for the dashboard locales. Keep English variants
-  consistent with the English copy above.
+- [ ] Apply refreshed localized listings from `store/locales/` for the
+  dashboard locales. Still pending dashboard application after
+  publication. Keep English variants consistent with the English copy
+  above.
 - [x] After submission, create the GitHub Release for v1.4.14 with
   CHANGELOG notes, submission status, and the exact submitted zip.
 
@@ -152,8 +152,7 @@ restricted-page fallback, number formats, the optional custom rate
 server, Copy diagnostics, and 20-hour rate caching with stale-table
 labeling. The localized listings and `STORE_LISTING.md` have been
 refreshed to cover those 1.4.14 capabilities, with no whole-page
-(1.5.0) claims, ready to apply after 1.4.14 publishes. Recommendation:
-do not cancel and resubmit the pending review for listing copy alone;
-apply the refreshed listings after publication. The pre-submission
+(1.5.0) claims. They remain pending dashboard application after the
+December 30, 2026 publication. The pre-submission
 store listing audit is now a standing gate in `AGENTS.md`, enforced
 by locale tests and the codified checks registry.
