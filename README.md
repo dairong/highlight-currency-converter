@@ -20,6 +20,13 @@ Version history and release status live in [CHANGELOG.md](CHANGELOG.md).
 Install it from the
 [Chrome Web Store](https://chromewebstore.google.com/detail/omifbadoogdlibdiloadpbphfpnhjncd).
 
+If you use Chrome's Enhanced protection, Chrome may say this extension is
+not trusted by Enhanced Safe Browsing. That is Google's standard notice for
+a new Chrome Web Store developer, and Google says trust generally takes a
+few months to establish. It is not a malware or policy finding. The full
+source code is in this repository if you want to inspect it before
+installing.
+
 ### Install from source
 
 1. Download or clone this repository and unzip it somewhere permanent,
