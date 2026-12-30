@@ -2,11 +2,11 @@
 
 ## Release status
 
-- **At the Chrome Web Store:** version 1.3.2, submitted December 28,
-  2026 and published December 29, 2026. Version 1.4.14 was submitted
-  December 29, 2026 and is pending review, with automatic publishing
-  after approval. The developer Official URL is the verified
-  https://dairong.org/.
+- **At the Chrome Web Store:** version 1.4.14, submitted December 29,
+  2026 and published December 30, 2026. The developer Official URL
+  is the verified https://dairong.org/. Refreshed localized store
+  listings are prepared in `store/locales/` and still pending dashboard
+  application, tracked in issue #10.
 - **Latest tagged version in this repo:** 1.5.0, not yet submitted.
   Version 1.4.14 was submitted from its tag, separately from the
   whole-page prototype in 1.5.0, which can be tested before it ships.
@@ -41,8 +41,7 @@ above placement on ordinary pages is unchanged (issue #13, with
 selection extension and the keyboard shortcut inside the iframe also
 confirmed in David's Chrome on December 29, 2026; beside placement
 accepted when below does not fit). Submitted to the Chrome Web Store
-on December 29, 2026, pending review with automatic publishing after
-approval.
+on December 29, 2026 and published on December 30, 2026.
 
 ## 1.4.13 (December 29, 2026)
 
