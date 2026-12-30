@@ -3,10 +3,13 @@
 ## Release status
 
 - **At the Chrome Web Store:** version 1.3.2, submitted December 28,
-  2026 and published December 29, 2026.
+  2026 and published December 29, 2026. Version 1.4.14 was submitted
+  December 29, 2026 and is pending review, with automatic publishing
+  after approval. The developer Official URL is the verified
+  https://dairong.org/.
 - **Latest tagged version in this repo:** 1.5.0, not yet submitted.
-  The next store submission is 1.4.14, prepared separately so the
-  whole-page prototype in 1.5.0 can be tested before it ships.
+  Version 1.4.14 was submitted from its tag, separately from the
+  whole-page prototype in 1.5.0, which can be tested before it ships.
 - Releases are marked with annotated git tags on the single main
   development line, not release branches. Versions before 1.3.2 were
   pre-release builds and were not tagged.
@@ -37,7 +40,9 @@ the amount instead of clamping upward and covering it. Below and
 above placement on ordinary pages is unchanged (issue #13, with
 selection extension and the keyboard shortcut inside the iframe also
 confirmed in David's Chrome on December 29, 2026; beside placement
-accepted when below does not fit).
+accepted when below does not fit). Submitted to the Chrome Web Store
+on December 29, 2026, pending review with automatic publishing after
+approval.
 
 ## 1.4.13 (December 29, 2026)
 
@@ -94,7 +99,7 @@ significant digits (for example $7.12×10^11) in the card and popup, so
 they can never overflow. Copy still copies the full precise value.
 Custom rate server wording now says plainly that it is optional and
 used at your own risk. Owner decisions from issue #8 recorded there;
-next submission tracked in issue #10.
+submission tracked in issue #10.
 
 ## 1.4.8 (December 29, 2026)
 

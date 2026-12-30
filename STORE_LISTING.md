@@ -2,9 +2,11 @@
 
 Listing copy and reviewer answers for Highlight Currency Converter.
 Version 1.3.2 was submitted on December 28, 2026 and published on
-December 29, 2026. The next submission is 1.4.14, prepared in
-`store/SUBMISSION_1.4.14.md` from its tag so the whole-page prototype in
-1.5.0 is not included. This file describes the latest tagged build,
+December 29, 2026. Version 1.4.14 was submitted on December 29, 2026
+from its tag, as recorded in `store/SUBMISSION_1.4.14.md`, so the
+whole-page prototype in 1.5.0 is not included. It is pending review
+with automatic publishing after approval. The developer Official URL
+is the verified https://dairong.org/. This file describes the latest tagged build,
 1.5.0, which has not been submitted. Localized summaries and descriptions
 for 54 locales in `store/locales/` are refreshed for the 1.4.14 menu
 label and adjacent-currency detection, ready to apply after 1.4.14
@@ -117,9 +119,9 @@ Tools, under the Productivity group, as selected in the dashboard.
 ## Assets checklist
 
 - [x] Store icon, 128x128 (`icons/icon128.png`), diagonal euro and
-  dollar redesign; dashboard icon updates at the next submission.
+  dollar redesign; uploaded to the dashboard with the 1.4.14 submission.
 - [x] Screenshots, 1280x800, in `store/screenshots/`, refreshed from
-  real captures and ready for the next submission:
+  real captures and uploaded with the 1.4.14 submission:
   1. `01-conversion-card.png`: yen price highlighted on a booking page,
      USD conversion card open next to it. Privacy-safe crop, no travel
      dates, property, or account details.
@@ -130,13 +132,13 @@ Tools, under the Productivity group, as selected in the dashboard.
      price, showing Convert to USD and the currency submenus.
      Privacy-safe crop.
 - [x] Small promo tile, 440x280, in `store/promo-440x280.png`,
-  refreshed with the real conversion card and ready for the next
-  submission.
+  refreshed with the real conversion card and uploaded with the
+  1.4.14 submission.
 - [x] Privacy policy URL and support URL (GitHub, above).
 - [x] Support email for the developer dashboard: a dedicated alias on
   the publisher account, not a personal address.
 - [x] Developer account set up and version 1.3.2 published.
-- [x] Screenshots refreshed and ready for the next submission.
+- [x] Screenshots refreshed and uploaded with the 1.4.14 submission.
 - [x] `store/locales/` copy refreshed for 1.4.14; apply localized
   listings after 1.4.14 publishes (tracked in issue #10).
 

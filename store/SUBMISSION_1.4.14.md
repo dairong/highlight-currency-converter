@@ -1,9 +1,10 @@
 # Chrome Web Store submission: 1.4.14
 
-Prepared December 29, 2026 after version 1.3.2 was verified live on the
-Chrome Web Store. Do not submit without David's explicit go. This package
-is built from tag `v1.4.14` only. Whole-page conversion from 1.5.0 and
-PR #19 are not included.
+Submitted December 29, 2026 after version 1.3.2 was verified live on
+the Chrome Web Store. The submission is pending review with automatic
+publishing after approval. The developer Official URL is the verified
+https://dairong.org/. This package is built from tag `v1.4.14` only.
+Whole-page conversion from 1.5.0 and PR #19 are not included.
 
 ## Package
 
@@ -77,25 +78,25 @@ or policy finding.
 
 ## Dashboard checklist
 
-- [ ] Upload the exact 1.4.14 store zip above. Do not upload a package
+- [x] Upload the exact 1.4.14 store zip above. Do not upload a package
   built from main.
-- [ ] Replace screenshots with `store/screenshots/01-conversion-card.png`,
+- [x] Replace screenshots with `store/screenshots/01-conversion-card.png`,
   `02-popup-settings.png`, and `03-context-menu.png` (all 1280x800).
-- [ ] Replace the small promo tile with `store/promo-440x280.png`
+- [x] Replace the small promo tile with `store/promo-440x280.png`
   (440x280).
-- [ ] Replace the store icon with the diagonal icon in
+- [x] Replace the store icon with the diagonal icon in
   `icons/icon128.png` (128x128; source artwork
   `store/icon-final-1024.png`).
-- [ ] Category: Tools, under Productivity.
-- [ ] Support URL:
+- [x] Category: Tools, under Productivity.
+- [x] Support URL:
   https://github.com/dairong/highlight-currency-converter/issues
-- [ ] Privacy policy URL for this submission:
+- [x] Privacy policy URL for this submission:
   https://github.com/dairong/highlight-currency-converter/blob/v1.4.14/PRIVACY.md
   Use the tagged policy so the reviewer does not see whole-page wording
   from the unsubmitted 1.5.0 line.
-- [ ] Clear the stale host-permission justification. Version 1.4.14 has
+- [x] Clear the stale host-permission justification. Version 1.4.14 has
   no host permission.
-- [ ] Apply the permission justifications and privacy answers below.
+- [x] Apply the permission justifications and privacy answers below.
 - [ ] After 1.4.14 publishes, apply refreshed localized listings from
   `store/locales/` for the dashboard locales. Keep English variants
   consistent with the English copy above.
