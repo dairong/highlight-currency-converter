@@ -1,6 +1,6 @@
 # sw
 
-Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabilities, menu label, adjacent-currency detection, and changeable shortcut. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -16,7 +16,7 @@ Jinsi inavyofanya kazi:
 
 - Angazia bei yoyote na ubofye kulia. Kipengee cha kwanza cha menyu hubadilisha hadi sarafu yako lengwa chaguo-msingi kwa kubofya mara moja, huku kikigundua sarafu ya bei inapoitaja.
 - Menyu ndogo hutoa sarafu nyingine kwa pande zote mbili, na kadi yenyewe ina orodha zinazoshuka kwa orodha kamili, kwa hivyo kubadilisha sarafu hakuhitaji kamwe kubofya kulia mara ya pili.
-- Weka sarafu zako chaguo-msingi za kutoka na kwenda mara moja, katika dirisha la upau wa zana au kutoka kwenye kadi. Ndizo huendesha menyu na njia ya mkato ya kibodi Ctrl+Shift+Y.
+- Weka sarafu zako chaguo-msingi za kutoka na kwenda mara moja, katika dirisha la upau wa zana au kutoka kwenye kadi. Ndizo huendesha menyu na njia ya mkato ya kibodi Ctrl+Shift+Y (inaweza kubadilishwa katika Mipangilio).
 - Ikiwa bei inataja sarafu yake, kama C$450 au €525, hiyo hutumiwa kiotomatiki. $450 pekee hutumia chaguo-msingi lako, kwa sababu katika tovuti ya Kanada inamaanisha dola za Kanada.
 - Kuangazia nambari pekee pia hufanya kazi: alama ya sarafu inayogusa uteuzi, nafasi zinaruhusiwa, huchukuliwa na uangaziaji hupanuka kuijumuisha.
 - Angazia sehemu nzima ya bei, kama “$120 per night, $840 total”, na kila nambari hubadilishwa.
@@ -25,5 +25,11 @@ Jinsi inavyofanya kazi:
 Viwango ni viwango vya marejeo vya kila siku kutoka benki kuu kupitia Frankfurter (frankfurter.dev), vinavyoonyeshwa na tarehe yake kwenye kila kadi. Ni bora kwa kulinganisha bei unapoweka nafasi. Kiwango cha mtoaji wa kadi yako kitatofautiana kidogo.
 
 Faragha kwanza: kiasi unachoangazia hubadilishwa kwenye kompyuta yako mwenyewe na hakitumwi popote kamwe. Hakuna akaunti, hakuna uchanganuzi, na hakuna ukusanyaji wa data. Kiendelezi hakiombi ufikiaji wa kudumu wa tovuti; kinaweza kuchora kadi yake kwenye ukurasa tu unapokiita hapo.
+
+- Dirisha la upau wa zana pia hubadilisha kiasi unachoandika, na hukijaza mapema kutoka uteuzi wako wa sasa ikiwa upo. Mipangilio huonyesha njia ya mkato iliyopewa na Chrome, na Badili njia ya mkato hukuruhusu kuihariri au kuifuta.
+
+- Inaunga mkono sarafu 30 na husoma miundo ya nambari ya Amerika Kaskazini na Ulaya. Kiolesura kipo katika lugha 54, ikiwemo Kiarabu, Kiajemi na Kiebrania cha kulia-kwenda-kushoto, na hufuata hali angavu au nyeusi. Hufanya kazi katika iframe; kwenye kurasa ambapo viendelezi haviwezi kuchora, ubadilishaji hufunguka katika dirisha dogo.
+
+- Viwango huhifadhiwa kwa saa 20. Ikiwa kuonyesha upya kutashindikana, jedwali la mwisho lililohifadhiwa hutumika na kadi husema limepitwa na wakati. Katika Mipangilio unaweza kuweka seva ya viwango maalum ya hiari, Frankfurter ikiwa mbadala. Nakili uchunguzi dirishani husaidia ripoti za hitilafu na haina maandishi yaliyochaguliwa wala kiasi.
 
 Bure na chanzo wazi chini ya leseni ya MIT. Msimbo kamili wa chanzo uko GitHub katika https://github.com/dairong/highlight-currency-converter, ambapo unaweza kusoma hasa kiendelezi hufanya nini, kuripoti tatizo, au kupendekeza uboreshaji.

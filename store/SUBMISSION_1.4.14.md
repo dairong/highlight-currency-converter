@@ -139,3 +139,21 @@ in place next to the selection.
   exchange-rate tables, which are data, not code.
 - Certifications: data is not sold, not used for unrelated purposes, and
   not used for creditworthiness or lending.
+
+## Post-submission listing audit (December 29, 2026)
+
+David noticed the live store description named Ctrl+Shift+Y without
+saying it can be changed. The English copy submitted above does say
+"which can be changed from Settings", but all 54 localized listings in
+`store/locales/` omitted it, and the submitted English description
+also omitted popup direct conversion and selection prefill, the
+30-currency count, 54 locales and RTL, light/dark mode, iframe and
+restricted-page fallback, number formats, the optional custom rate
+server, Copy diagnostics, and 20-hour rate caching with stale-table
+labeling. The localized listings and `STORE_LISTING.md` have been
+refreshed to cover those 1.4.14 capabilities, with no whole-page
+(1.5.0) claims, ready to apply after 1.4.14 publishes. Recommendation:
+do not cancel and resubmit the pending review for listing copy alone;
+apply the refreshed listings after publication. The pre-submission
+store listing audit is now a standing gate in `AGENTS.md`, enforced
+by locale tests and the codified checks registry.

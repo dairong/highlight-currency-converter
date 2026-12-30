@@ -1,6 +1,6 @@
 # ko
 
-Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabilities, menu label, adjacent-currency detection, and changeable shortcut. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -16,7 +16,7 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu l
 
 - 가격을 강조 표시하고 마우스 오른쪽 버튼을 클릭하세요. 첫 번째 메뉴 항목이 한 번의 클릭으로 기본 대상 통화로 변환하며, 가격에 통화가 표시되어 있으면 이를 감지합니다.
 - 하위 메뉴에서는 양방향으로 다른 통화를 선택할 수 있고 카드 자체에도 전체 목록 드롭다운이 있어, 통화를 바꿀 때 두 번째 오른쪽 클릭이 필요 없습니다.
-- 기본 변환 전 및 변환 후 통화를 도구 모음 팝업이나 카드에서 한 번 설정하세요. 이 설정이 메뉴와 Ctrl+Shift+Y 키보드 단축키를 구동합니다.
+- 기본 변환 전 및 변환 후 통화를 도구 모음 팝업이나 카드에서 한 번 설정하세요. 이 설정이 메뉴와 Ctrl+Shift+Y 키보드 단축키를 구동합니다 (설정에서 변경할 수 있습니다).
 - C$450이나 €525처럼 가격에 통화가 표시되어 있으면 자동으로 사용됩니다. $450만 있으면 기본값이 사용됩니다. 캐나다 사이트에서는 캐나다 달러를 뜻하기 때문입니다.
 - 숫자만 강조 표시해도 됩니다. 선택 영역에 붙어 있는 통화 표시가 사이에 공백이 있어도 인식되고, 강조 표시가 이를 포함하도록 넓어집니다.
 - "$120(1박), 합계 $840" 같은 가격 블록 전체를 강조 표시하면 모든 숫자가 변환됩니다.
@@ -25,5 +25,11 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu l
 환율은 Frankfurter (frankfurter.dev)를 통한 중앙은행의 일일 기준 환율로, 모든 카드에 날짜와 함께 표시됩니다. 예약할 때 가격을 비교하기에 이상적입니다. 카드 발급사의 환율은 조금 다를 수 있습니다.
 
 개인정보가 우선입니다. 강조 표시한 금액은 내 컴퓨터에서 변환되며 어디에도 전송되지 않습니다. 계정도, 분석도, 데이터 수집도 없습니다. 확장 프로그램은 웹사이트에 대한 상시 액세스를 요청하지 않으며, 해당 페이지에서 호출할 때만 카드를 그릴 수 있습니다.
+
+- 도구 모음 팝업에서 금액을 직접 입력해 변환할 수도 있으며, 현재 선택 항목이 있으면 자동으로 채워집니다. 설정에는 Chrome이 할당한 단축키가 표시되고, 단축키 변경에서 편집하거나 지울 수 있습니다.
+
+- 30개 통화를 지원하고 북미식과 유럽식 숫자 형식을 읽습니다. 인터페이스는 오른쪽에서 왼쪽으로 쓰는 아랍어, 페르시아어, 히브리어를 포함해 54개 로캘로 제공되며 밝은/어두운 모드를 따릅니다. iframe에서도 작동하고, 확장 프로그램이 그릴 수 없는 페이지에서는 작은 팝업 창으로 변환이 열립니다.
+
+- 환율은 20시간 캐시됩니다. 새로고침에 실패하면 마지막으로 저장된 표를 사용하고 카드에 오래된 정보임을 표시합니다. 설정에서 선택적 사용자 지정 환율 서버를 지정할 수 있으며 Frankfurter로 대체됩니다. 팝업의 진단 복사 기능은 오류 보고에 도움이 되며 선택한 텍스트나 금액은 포함되지 않습니다.
 
 MIT 라이선스에 따라 무료이며 오픈 소스입니다. 전체 소스 코드는 GitHub의 https://github.com/dairong/highlight-currency-converter에 있으며, 확장 프로그램이 정확히 무엇을 하는지 읽거나, 문제를 신고하거나, 개선을 제안할 수 있습니다.

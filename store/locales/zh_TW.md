@@ -1,6 +1,6 @@
 # zh_TW
 
-Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabilities, menu label, adjacent-currency detection, and changeable shortcut. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -16,7 +16,7 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu l
 
 - 反白任意價格並按右鍵。第一個選單項目會一鍵換算為您的預設目標貨幣，並在價格標明貨幣時偵測該貨幣。
 - 子選單提供雙向的其他貨幣，卡片本身也有完整清單的下拉選單，因此更改貨幣無需第二次按右鍵。
-- 在工具列彈出視窗或卡片中一次性設定預設的換算自和換算為貨幣。它們驅動選單和 Ctrl+Shift+Y 鍵盤快速鍵。
+- 在工具列彈出視窗或卡片中一次性設定預設的換算自和換算為貨幣。它們驅動選單和 Ctrl+Shift+Y 鍵盤快速鍵 （可在設定中變更）。
 - 如果價格標明了貨幣，如 C$450 或 €525，將自動使用該貨幣。單獨的 $450 使用您的預設貨幣，因為在加拿大網站上它表示加幣。
 - 只反白數字也可以：與選擇內容相鄰的貨幣標記（允許有空格）會被辨識，反白範圍會擴展以包含它。
 - 反白整個價格區塊，如「$120 每晚，$840 總計」，每個數字都會被換算。
@@ -25,5 +25,11 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu l
 匯率是經 Frankfurter (frankfurter.dev) 提供的中央銀行每日參考匯率，每張卡片上都顯示日期。它們非常適合在預訂時比較價格。您的發卡機構匯率會略有不同。
 
 隱私優先：您反白的金額在您自己的電腦上換算，絕不會傳送到任何地方。沒有帳戶，沒有分析，也沒有資料收集。擴充功能不要求對網站的常駐存取權；只有當您在某頁面上呼叫它時，它才能在該頁面繪製卡片。
+
+- 工具列彈出視窗也可以轉換您輸入的金額；如果目前有選取內容，會自動預填。設定中會顯示 Chrome 指派的快速鍵，「變更快速鍵」可編輯或清除它。
+
+- 支援 30 種貨幣，可讀取北美和歐洲數字格式。介面提供 54 種語言環境，包括由右至左的阿拉伯語、波斯語和希伯來語，並遵循淺色或深色模式。可在 iframe 中運作；在擴充功能無法繪製的頁面上，轉換會在一個小彈出視窗中開啟。
+
+- 匯率快取 20 小時。如果重新整理失敗，將使用上次儲存的表，卡片會標明已過期。可在設定中指定選用的自訂匯率伺服器，並以 Frankfurter 作為後備。彈出視窗中的「複製診斷資訊」有助於回報問題，其中不包含選取的文字或金額。
 
 在 MIT 授權下免費且開放原始碼。完整原始碼位於 GitHub 的 https://github.com/dairong/highlight-currency-converter，您可以在那裡準確了解擴充功能的功能、回報問題或提出改進建議。

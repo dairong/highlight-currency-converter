@@ -1,6 +1,6 @@
 # zh_CN
 
-Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabilities, menu label, adjacent-currency detection, and changeable shortcut. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -16,7 +16,7 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu l
 
 - 高亮任意价格并右键点击。第一个菜单项会一键换算为您的默认目标货币，并在价格标明货币时检测该货币。
 - 子菜单提供双向的其他货币，卡片本身也有完整列表的下拉菜单，因此更改货币无需第二次右键点击。
-- 在工具栏弹出窗口或卡片中一次性设置默认的换算自和换算为货币。它们驱动菜单和 Ctrl+Shift+Y 键盘快捷键。
+- 在工具栏弹出窗口或卡片中一次性设置默认的换算自和换算为货币。它们驱动菜单和 Ctrl+Shift+Y 键盘快捷键 （可在设置中更改）。
 - 如果价格标明了货币，如 C$450 或 €525，将自动使用该货币。单独的 $450 使用您的默认货币，因为在加拿大网站上它表示加元。
 - 只高亮数字也可以：与选择内容相邻的货币标记（允许有空格）会被识别，高亮范围会扩展以包含它。
 - 高亮整个价格块，如“$120 每晚，$840 总计”，每个数字都会被换算。
@@ -25,5 +25,11 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu l
 汇率是经 Frankfurter (frankfurter.dev) 提供的中央银行每日参考汇率，每张卡片上都显示日期。它们非常适合在预订时比较价格。您的发卡机构汇率会略有不同。
 
 隐私优先：您高亮的金额在您自己的电脑上换算，绝不会发送到任何地方。没有账户，没有分析，也没有数据收集。扩展程序不要求对网站的常驻访问权限；只有当您在某页面上调用它时，它才能在该页面绘制卡片。
+
+- 工具栏弹出窗口也可以转换您输入的金额；如果当前有选中的内容，会自动预填。设置中会显示 Chrome 分配的快捷键，“更改快捷键”可编辑或清除它。
+
+- 支持 30 种货币，可读取北美和欧洲数字格式。界面提供 54 种语言环境，包括从右到左的阿拉伯语、波斯语和希伯来语，并遵循浅色或深色模式。可在 iframe 中工作；在扩展程序无法绘制的页面上，转换会在一个小弹出窗口中打开。
+
+- 汇率缓存 20 小时。如果刷新失败，将使用上次保存的表，卡片会标明已过期。可在设置中指定可选的自定义汇率服务器，并以 Frankfurter 作为后备。弹出窗口中的“复制诊断信息”有助于报告问题，其中不包含选中的文本或金额。
 
 在 MIT 许可下免费且开源。完整源代码位于 GitHub 的 https://github.com/dairong/highlight-currency-converter，您可以在那里准确了解扩展程序的功能、报告问题或提出改进建议。

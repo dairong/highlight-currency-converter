@@ -8,9 +8,9 @@ whole-page prototype in 1.5.0 is not included. It is pending review
 with automatic publishing after approval. The developer Official URL
 is the verified https://dairong.org/. This file describes the latest tagged build,
 1.5.0, which has not been submitted. Localized summaries and descriptions
-for 54 locales in `store/locales/` are refreshed for the 1.4.14 menu
-label and adjacent-currency detection, ready to apply after 1.4.14
-publishes. Applying them is tracked in issue #10, the v1.4.x release
+for 54 locales in `store/locales/` are refreshed for 1.4.14
+capabilities, menu label, adjacent-currency detection, and the
+changeable shortcut, ready to apply after 1.4.14 publishes. Applying them is tracked in issue #10, the v1.4.x release
 issue.
 
 ## Name
@@ -42,7 +42,9 @@ How it works:
   second right-click.
 - Set your default convert-from and convert-to currencies once, in the
   toolbar popup or from the card. They drive the menu and the
-  Ctrl+Shift+Y keyboard shortcut.
+  Ctrl+Shift+Y keyboard shortcut, which can be changed from Settings.
+  Settings shows the shortcut Chrome actually assigned, and Change
+  shortcut lets you edit or clear it.
 - If the price names its currency, like C$450 or €525, that is used
   automatically. Highlighting only the number works too: a currency
   marker touching the selection, spaces allowed, is picked up and the
@@ -51,6 +53,18 @@ How it works:
 - Highlight a whole price block, like "$120 per night, $840 total", and
   every figure is converted.
 - Copy the result, or swap the pair, without leaving the page.
+- The toolbar popup also converts an amount you type, and prefills it
+  from your current selection when there is one.
+- Supports 30 currencies and reads North American and European number
+  formats. The interface is available in 54 locales, including
+  right-to-left Arabic, Persian, and Hebrew, and follows light or dark
+  mode. It works in iframes; on pages where extensions cannot draw,
+  the conversion opens in a small popup window.
+- Rates are cached for 20 hours. If a refresh fails, the last saved
+  table is used and the card says it is stale. An optional custom rate
+  server can be set in Settings, with Frankfurter as fallback. Copy
+  diagnostics in the popup helps with bug reports and contains no
+  highlighted text or amounts.
 - Or convert the whole page at once: one click in the popup annotates
   every explicitly marked price with a chip beside it showing the
   converted value and its unit. The site's prices stay untouched, and

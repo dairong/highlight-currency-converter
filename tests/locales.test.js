@@ -89,6 +89,41 @@ test("prepared store listings exist for every locale", () => {
   }
 });
 
+test("store listings reflect submitted capabilities, no future features", () => {
+  // Pre-submission store listing audit markers (AGENTS.md gate): every
+  // localized listing must carry the capability facts that are
+  // language-independent tokens, and must not claim unsubmitted
+  // whole-page conversion.
+  for (const locale of LOCALES) {
+    const text = fs.readFileSync(
+      path.join(ROOT, "store", "locales", `${locale}.md`), "utf8");
+    for (const marker of ["Ctrl+Shift+Y", "30", "54", "20",
+                          "Frankfurter", "iframe"]) {
+      assert.ok(text.toLowerCase().includes(marker.toLowerCase()), `${locale} missing ${marker}`);
+    }
+    assert.doesNotMatch(text, /whole page|Convert prices on this page/i,
+      `${locale} claims unsubmitted whole-page conversion`);
+  }
+  for (const locale of ["en", "en_GB", "en_US"]) {
+    const text = fs.readFileSync(
+      path.join(ROOT, "store", "locales", `${locale}.md`), "utf8");
+    assert.match(text, /you can change it in Settings/, locale);
+    assert.match(text, /Change shortcut/, locale);
+    assert.match(text, /prefills it from your current selection/, locale);
+    assert.match(text, /right-to-left/, locale);
+    assert.match(text, /light or dark mode/, locale);
+    assert.match(text, /custom rate server/, locale);
+    assert.match(text, /Copy diagnostics/, locale);
+    assert.match(text, /cached for 20 hours/, locale);
+    assert.match(text, /stale/, locale);
+  }
+  const listing = fs.readFileSync(
+    path.join(ROOT, "STORE_LISTING.md"), "utf8");
+  assert.match(listing, /which can be changed from Settings/);
+  const agents = fs.readFileSync(path.join(ROOT, "AGENTS.md"), "utf8");
+  assert.match(agents, /Pre-submission store listing audit/);
+});
+
 test("no em dashes in localized strings or store copy", () => {
   for (const locale of LOCALES) {
     const messages = readMessages(locale);
