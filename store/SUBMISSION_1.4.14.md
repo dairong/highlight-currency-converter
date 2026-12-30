@@ -8,6 +8,8 @@ PR #19 are not included.
 ## Package
 
 - File: `highlight-currency-converter-1.4.14-store.zip`
+- Size: 127,908 bytes. SHA-256:
+  `aa206097b921665d5f397c732103fb4061aae527fad2d9f9d9ea76defe7c420a`.
 - Manifest at zip root, version 1.4.14.
 - Permissions: `contextMenus`, `storage`, `activeTab`, `scripting`.
 - No host permissions, no standing content script, no externally
