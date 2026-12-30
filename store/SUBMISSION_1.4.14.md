@@ -67,6 +67,12 @@ GitHub at https://github.com/dairong/highlight-currency-converter, where
 you can read exactly what the extension does, report a problem, or suggest
 an improvement.
 
+A note on Chrome's install warning: if you use Enhanced protection, Chrome
+may say this extension is not trusted by Enhanced Safe Browsing. That is
+Google's standard notice for a new Chrome Web Store developer, and Google
+says trust generally takes a few months to establish. It is not a malware
+or policy finding.
+
 ## Dashboard checklist
 
 - [ ] Upload the exact 1.4.14 store zip above. Do not upload a package
