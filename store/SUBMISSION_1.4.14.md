@@ -100,7 +100,7 @@ or policy finding.
 - [ ] After 1.4.14 publishes, apply refreshed localized listings from
   `store/locales/` for the dashboard locales. Keep English variants
   consistent with the English copy above.
-- [ ] After submission, create the GitHub Release for v1.4.14 with
+- [x] After submission, create the GitHub Release for v1.4.14 with
   CHANGELOG notes, submission status, and the exact submitted zip.
 
 ## Single purpose
