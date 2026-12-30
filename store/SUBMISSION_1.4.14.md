@@ -168,4 +168,12 @@ update also tried https://dairong.org/highlight-currency-converter/ as
 the Official URL. That path is live as a redirect to the GitHub
 repository, but the dashboard rejected it because the path itself is
 not verified in Google Search Console, so the verified
-https://dairong.org/ root remains the Official URL.
+https://dairong.org/ root remains the Official URL for now.
+https://converter.dairong.org/ was then set up as a 302 redirect to
+the GitHub repository, and its Search Console URL-prefix property was
+verified on December 30, 2026 by HTML file. That verification file
+must remain in place, and the root site is unchanged. After the
+current listing-description review publishes, submit an Official URL
+change to https://converter.dairong.org/, confirming David's go for
+that submission at that time unless his setup choice is treated as
+covering it.

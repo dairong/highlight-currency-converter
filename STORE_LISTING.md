@@ -10,7 +10,16 @@ verified https://dairong.org/. On December 30, 2026,
 https://dairong.org/highlight-currency-converter/ went live as a 302
 redirect to the GitHub repository. The dashboard rejected that path as
 the Official URL because it is not itself verified in Google Search
-Console, so the verified root URL remains the Official URL. This file
+Console, so the verified root URL remains the Official URL.
+https://converter.dairong.org/ also returns a 302 redirect to the
+GitHub repository. Its Search Console URL-prefix property was verified
+on December 30, 2026 by HTML file; that verification file is served as
+the sole exception to the redirect and must remain in place. The root
+https://dairong.org/ site is unchanged. After the current
+listing-description review publishes, the pending follow-up is to
+submit an Official URL change to https://converter.dairong.org/.
+Confirm David's go for that submission at that time unless his setup
+choice is treated as covering it. This file
 describes the latest tagged build, 1.5.0, which has not been submitted.
 Localized summaries and descriptions for 54 locales in `store/locales/`
 are refreshed for 1.4.14 capabilities, menu label, adjacent-currency

@@ -9,6 +9,12 @@
   as a listing-only update on December 30, 2026; that update is pending
   review with automatic publishing after approval, while 1.4.14 remains
   public. Tracked in issue #10 until the listing update publishes.
+  https://converter.dairong.org/ now 302-redirects to the GitHub
+  repository and was verified in Search Console on December 30, 2026
+  by HTML file, which must remain in place; the root site is unchanged.
+  After the description review publishes, changing the Official URL to
+  the converter subdomain is the pending follow-up, with David's go to
+  confirm for that submission.
 - **Latest tagged version in this repo:** 1.5.0, not yet submitted.
   Version 1.4.14 was submitted from its tag, separately from the
   whole-page prototype in 1.5.0, which can be tested before it ships.
