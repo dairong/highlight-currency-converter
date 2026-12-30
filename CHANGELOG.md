@@ -4,9 +4,11 @@
 
 - **At the Chrome Web Store:** version 1.4.14, submitted December 29,
   2026 and published December 30, 2026. The developer Official URL
-  is the verified https://dairong.org/. Refreshed localized store
-  listings are prepared in `store/locales/` and still pending dashboard
-  application, tracked in issue #10.
+  is the verified https://dairong.org/. All 54 refreshed detailed
+  descriptions from `store/locales/` were applied exactly and submitted
+  as a listing-only update on December 30, 2026; that update is pending
+  review with automatic publishing after approval, while 1.4.14 remains
+  public. Tracked in issue #10 until the listing update publishes.
 - **Latest tagged version in this repo:** 1.5.0, not yet submitted.
   Version 1.4.14 was submitted from its tag, separately from the
   whole-page prototype in 1.5.0, which can be tested before it ships.

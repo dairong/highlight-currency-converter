@@ -96,10 +96,12 @@ or policy finding.
 - [x] Clear the stale host-permission justification. Version 1.4.14 has
   no host permission.
 - [x] Apply the permission justifications and privacy answers below.
-- [ ] Apply refreshed localized listings from `store/locales/` for the
-  dashboard locales. Still pending dashboard application after
-  publication. Keep English variants consistent with the English copy
-  above.
+- [x] Apply refreshed localized listings from `store/locales/` for the
+  dashboard locales. All 54 detailed descriptions were applied exactly,
+  including the English variants, and submitted as a listing-only update
+  on December 30, 2026. The update is pending review with automatic
+  publishing after approval, while the published 1.4.14 package remains
+  public.
 - [x] After submission, create the GitHub Release for v1.4.14 with
   CHANGELOG notes, submission status, and the exact submitted zip.
 
@@ -152,11 +154,18 @@ restricted-page fallback, number formats, the optional custom rate
 server, Copy diagnostics, and 20-hour rate caching with stale-table
 labeling. The localized listings and `STORE_LISTING.md` have been
 refreshed to cover those 1.4.14 capabilities, with no whole-page
-(1.5.0) claims. They remain pending dashboard application after the
-December 30, 2026 publication. The pre-submission
+(1.5.0) claims. All 54 detailed descriptions were applied exactly in
+the dashboard and submitted as a listing-only update on December 30,
+2026, pending review with automatic publishing after approval. The
+pre-submission
 store listing audit is now a standing gate in `AGENTS.md`, enforced
 by locale tests and the codified checks registry. A December 30, 2026
 pre-dashboard audit also found the refreshed localized listings omitted
 the Enhanced Safe Browsing new-developer note present in the submitted
 English copy; a localized equivalent was added to all 54 listings and
-the mechanical audit now requires that marker.
+the mechanical audit now requires that marker. The December 30 listing
+update also tried https://dairong.org/highlight-currency-converter/ as
+the Official URL. That path is live as a redirect to the GitHub
+repository, but the dashboard rejected it because the path itself is
+not verified in Google Search Console, so the verified
+https://dairong.org/ root remains the Official URL.

@@ -5,14 +5,21 @@ Version 1.3.2 was submitted on December 28, 2026 and published on
 December 29, 2026. Version 1.4.14 was submitted on December 29, 2026
 from its tag and published on December 30, 2026, as recorded in
 `store/SUBMISSION_1.4.14.md`, so the whole-page prototype in 1.5.0 is
-not included. The developer Official URL is the verified
-https://dairong.org/. This file describes the latest tagged build,
-1.5.0, which has not been submitted. Localized summaries and descriptions
-for 54 locales in `store/locales/` are refreshed for 1.4.14
-capabilities, menu label, adjacent-currency detection, and the
-changeable shortcut, and the Enhanced Safe Browsing new-developer note,
-still pending dashboard application. Applying them is tracked in issue #10, the v1.4.x release
-issue.
+not included. The developer Official URL submitted with 1.4.14 was the
+verified https://dairong.org/. On December 30, 2026,
+https://dairong.org/highlight-currency-converter/ went live as a 302
+redirect to the GitHub repository. The dashboard rejected that path as
+the Official URL because it is not itself verified in Google Search
+Console, so the verified root URL remains the Official URL. This file
+describes the latest tagged build, 1.5.0, which has not been submitted.
+Localized summaries and descriptions for 54 locales in `store/locales/`
+are refreshed for 1.4.14 capabilities, menu label, adjacent-currency
+detection, the changeable shortcut, and the Enhanced Safe Browsing
+new-developer note. All 54 detailed descriptions were applied exactly
+in the dashboard and submitted as a listing-only update on December 30,
+2026. That update is pending review with automatic publishing after
+approval, while the published 1.4.14 package remains public. Tracking
+is in issue #10, the v1.4.x release issue.
 
 ## Name
 
@@ -160,9 +167,11 @@ Tools, under the Productivity group, as selected in the dashboard.
   the publisher account, not a personal address.
 - [x] Developer account set up and version 1.3.2 published.
 - [x] Screenshots refreshed and uploaded with the 1.4.14 submission.
-- [ ] Apply refreshed localized listings from `store/locales/` in the
-  dashboard; still pending application after 1.4.14 publication
-  (tracked in issue #10).
+- [x] Apply refreshed localized listings from `store/locales/` in the
+  dashboard. All 54 detailed descriptions were applied exactly and
+  submitted as a listing-only update on December 30, 2026, pending
+  review with automatic publishing after approval (tracked in issue
+  #10 until it publishes).
 
 ## Package
 
