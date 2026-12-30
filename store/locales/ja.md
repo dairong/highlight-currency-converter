@@ -1,6 +1,6 @@
 # ja
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 使い方:
 
-- 価格をハイライトして右クリックします。最初のメニュー項目で、既定の通貨、たとえば CAD から USD へ、ワンクリックで換算できます。
+- 価格をハイライトして右クリックします。最初のメニュー項目で、ワンクリックで既定の換算先通貨に換算でき、価格に通貨が示されていればそれを検出します。
 - サブメニューではどちらの方向でも他の通貨を選べ、カード自体にも全リストのドロップダウンがあるため、通貨の変更に2回目の右クリックは不要です。
 - 既定の換算元と換算先の通貨を、ツールバーのポップアップまたはカードから一度設定します。これらがメニューと Ctrl+Shift+Y キーボードショートカットを駆動します。
 - C$450 や €525 のように価格に通貨が示されていれば、自動的に使われます。$450 だけの場合は既定値が使われます。カナダのサイトではカナダドルを意味するからです。
+- 数字だけをハイライトしても使えます。選択範囲に接する通貨記号は、間にスペースがあっても読み取られ、ハイライトがそれを含むよう広がります。
 - 「$120（1泊）、合計 $840」のような価格ブロック全体をハイライトすると、すべての数字が換算されます。
 - ページを離れずに結果をコピーしたり、ペアを入れ替えたりできます。
 

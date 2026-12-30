@@ -1,6 +1,6 @@
 # id
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Tanpa memuat ulang halaman. Tanpa mengganti setelan mata uang situs dan kehilang
 
 Cara kerjanya:
 
-- Sorot harga apa pun dan klik kanan. Item menu pertama mengonversi dengan mata uang default Anda, misalnya CAD ke USD, dalam satu klik.
+- Sorot harga apa pun dan klik kanan. Item menu pertama mengonversi ke mata uang tujuan default Anda dalam satu klik, sambil mendeteksi mata uang harga jika disebutkan.
 - Submenu menawarkan mata uang lain di kedua arah, dan kartunya sendiri memiliki dropdown untuk daftar lengkap, jadi mengganti mata uang tidak pernah perlu klik kanan kedua.
 - Atur mata uang konversi dari dan ke default Anda sekali, di popup toolbar atau dari kartu. Keduanya menggerakkan menu dan pintasan keyboard Ctrl+Shift+Y.
 - Jika harga menyebut mata uangnya, seperti C$450 atau €525, mata uang itu dipakai otomatis. $450 saja memakai default Anda, karena di situs Kanada itu berarti dolar Kanada.
+- Menyorot angkanya saja juga bisa: penanda mata uang yang menempel pada pilihan, spasi di antaranya pun boleh, akan terdeteksi dan sorotan meluas untuk menyertakannya.
 - Sorot seluruh blok harga, seperti "$120 per malam, $840 total", dan setiap angka dikonversi.
 - Salin hasilnya, atau tukar pasangannya, tanpa meninggalkan halaman.
 

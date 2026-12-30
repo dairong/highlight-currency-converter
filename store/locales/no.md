@@ -1,6 +1,6 @@
 # no
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Ingen omlasting av siden. Ingen endring av sidens valutainnstilling, så du mist
 
 Slik fungerer det:
 
-- Marker en pris, og høyreklikk. Det første menypunktet regner om med standardvalutaene dine, for eksempel CAD til USD, med ett klikk.
+- Marker en pris, og høyreklikk. Det første menypunktet regner om til standardmålvalutaen din med ett klikk og gjenkjenner prisens valuta når den er oppgitt.
 - Undermenyer tilbyr andre valutaer i begge retninger, og selve kortet har rullegardinmenyer med alle valutaer, så du aldri trenger å høyreklikke igjen for å bytte valuta.
 - Velg én gang standardvalutaene dine for omregning fra og til, i verktøylinjens popup eller fra kortet. De styrer menyen og tastatursnarveien Ctrl+Shift+Y.
 - Hvis prisen oppgir valutaen sin, som C$450 eller €525, brukes den automatisk. Et enkelt $450 bruker standarden din, fordi det på en canadisk side betyr canadiske dollar.
+- Det fungerer også å markere bare tallet: et valutamerke inntil markeringen, selv med mellomrom imellom, fanges opp, og markeringen utvides til å omfatte det.
 - Marker en hel prisblokk, som "$120 per natt, $840 totalt", så blir alle beløp regnet om.
 - Kopier resultatet, eller bytt om paret, uten å forlate siden.
 

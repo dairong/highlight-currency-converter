@@ -1,6 +1,6 @@
 # ro
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Fără reîncărcarea paginii. Fără schimbarea setării de valută a site-ului
 
 Cum funcționează:
 
-- Selectați un preț și faceți clic dreapta. Primul element din meniu convertește cu valutele implicite, de exemplu CAD în USD, cu un singur clic.
+- Selectați un preț și faceți clic dreapta. Primul element din meniu convertește într-un singur clic în valuta dvs. țintă implicită, detectând valuta prețului atunci când acesta o numește.
 - Submeniurile oferă alte valute în ambele direcții, iar cardul are liste derulante pentru lista completă, astfel încât schimbarea valutelor nu necesită niciodată un al doilea clic dreapta.
 - Setați o dată valutele implicite din care și în care convertiți, în fereastra pop-up a barei de instrumente sau din card. Ele controlează meniul și scurtătura Ctrl+Shift+Y.
 - Dacă prețul își numește valuta, cum ar fi C$450 sau €525, aceasta este folosită automat. Un simplu $450 folosește valuta implicită, deoarece pe un site canadian înseamnă dolari canadieni.
+- Funcționează și dacă selectați doar numărul: un marcaj de valută lipit de selecție, spații permise, este preluat, iar selecția se extinde pentru a-l include.
 - Selectați un întreg bloc de preț, cum ar fi "$120 pe noapte, $840 total", și fiecare sumă este convertită.
 - Copiați rezultatul sau inversați perechea fără a părăsi pagina.
 

@@ -1,6 +1,6 @@
 # bn
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 কীভাবে কাজ করে:
 
-- যেকোনো দাম নির্বাচন করে ডান-ক্লিক করুন। মেনুর প্রথম আইটেম আপনার ডিফল্ট মুদ্রা দিয়ে, যেমন CAD থেকে USD, এক ক্লিকে রূপান্তর করে।
+- যেকোনো দাম নির্বাচন করে ডান-ক্লিক করুন। মেনুর প্রথম আইটেম এক ক্লিকে আপনার ডিফল্ট লক্ষ্য মুদ্রায় রূপান্তর করে, আর দামে মুদ্রার নাম থাকলে তা শনাক্ত করে।
 - সাবমেনু দুই দিকেই অন্য মুদ্রা দেয়, এবং কার্ডেই পুরো তালিকার ড্রপডাউন আছে, তাই মুদ্রা বদলাতে কখনো দ্বিতীয় ডান-ক্লিক লাগে না।
 - আপনার ডিফল্ট থেকে এবং তে মুদ্রা একবার ঠিক করুন, টুলবার পপআপে বা কার্ড থেকে। সেগুলো মেনু এবং Ctrl+Shift+Y কীবোর্ড শর্টকাট চালায়।
 - দামটি তার মুদ্রার নাম বললে, যেমন C$450 বা €525, সেটি স্বয়ংক্রিয়ভাবে ব্যবহৃত হয়। শুধু $450 আপনার ডিফল্ট ব্যবহার করে, কারণ কানাডিয়ান সাইটে এর মানে কানাডিয়ান ডলার।
+- শুধু সংখ্যাটি নির্বাচন করলেও চলবে: নির্বাচনের গায়ে লাগানো মুদ্রার চিহ্ন, মাঝে ফাঁক থাকলেও, ধরা পড়ে এবং নির্বাচন বেড়ে সেটিকেও অন্তর্ভুক্ত করে।
 - পুরো দামের ব্লক নির্বাচন করুন, যেমন “$120 per night, $840 total”, এবং প্রতিটি সংখ্যা রূপান্তরিত হবে।
 - পৃষ্ঠা না ছেড়ে ফলাফল কপি করুন, বা জোড়া অদলবদল করুন।
 

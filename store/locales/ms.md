@@ -1,6 +1,6 @@
 # ms
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Tanpa menyegarkan halaman. Tanpa menukar tetapan mata wang tapak dan kehilangan 
 
 Cara ia berfungsi:
 
-- Serlahkan sebarang harga dan klik kanan. Item menu pertama menukar dengan mata wang lalai anda, contohnya CAD kepada USD, dalam satu klik.
+- Serlahkan sebarang harga dan klik kanan. Item menu pertama menukar kepada mata wang sasaran lalai anda dalam satu klik, sambil mengesan mata wang harga jika ia dinyatakan.
 - Submenu menawarkan mata wang lain dalam kedua-dua arah, dan kad itu sendiri mempunyai lungsur turun untuk senarai penuh, jadi menukar mata wang tidak memerlukan klik kanan kedua.
 - Tetapkan mata wang tukar dari dan tukar kepada lalai anda sekali, dalam pop timbul bar alat atau daripada kad. Ia menggerakkan menu dan pintasan papan kekunci Ctrl+Shift+Y.
 - Jika harga menyebut mata wangnya, seperti C$450 atau €525, mata wang itu digunakan secara automatik. $450 sahaja menggunakan lalai anda, kerana di tapak Kanada ia bermaksud dolar Kanada.
+- Menyerlahkan nombor sahaja pun boleh: penanda mata wang yang bersebelahan dengan pilihan, walaupun ada ruang di antaranya, akan dikesan dan serlahan meluas untuk menyertakannya.
 - Serlahkan keseluruhan blok harga, seperti "$120 semalam, $840 jumlah", dan setiap angka ditukar.
 - Salin hasilnya, atau tukar pasangan, tanpa meninggalkan halaman.
 

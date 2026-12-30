@@ -1,6 +1,6 @@
 # pl
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Bez odświeżania strony. Bez zmiany ustawienia waluty w witrynie i utraty miejs
 
 Jak to działa:
 
-- Zaznacz dowolną cenę i kliknij prawym przyciskiem. Pierwsza pozycja menu jednym kliknięciem przelicza przy użyciu walut domyślnych, na przykład z CAD na USD.
+- Zaznacz dowolną cenę i kliknij prawym przyciskiem. Pierwsza pozycja menu jednym kliknięciem przelicza na Twoją domyślną walutę docelową, rozpoznając walutę ceny, gdy jest podana.
 - Podmenu oferują inne waluty w obu kierunkach, a sama karta ma listy rozwijane z pełną listą, więc zmiana waluty nigdy nie wymaga drugiego kliknięcia prawym przyciskiem.
 - Raz ustaw domyślne waluty przeliczania z i na, w wyskakującym oknie paska narzędzi lub na karcie. Sterują one menu i skrótem klawiaturowym Ctrl+Shift+Y.
 - Jeśli cena podaje swoją walutę, na przykład C$450 lub €525, jest ona używana automatycznie. Samo $450 używa ustawienia domyślnego, ponieważ w kanadyjskiej witrynie oznacza dolary kanadyjskie.
+- Działa też zaznaczenie samej liczby: oznaczenie waluty stykające się z zaznaczeniem, także z odstępami, jest wykrywane, a zaznaczenie rozszerza się, aby je objąć.
 - Zaznacz cały blok cenowy, na przykład "$120 za noc, $840 łącznie", a każda kwota zostanie przeliczona.
 - Kopiuj wynik lub zamień parę bez opuszczania strony.
 

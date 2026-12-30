@@ -1,6 +1,6 @@
 # am
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 እንዴት እንደሚሠራ፦
 
-- ማንኛውንም ዋጋ ምረጥ እና በቀኝ ጠቅ አድርግ። የመጀመሪያው የምናሌ ንጥል በነባሪ ምንዛሪዎችህ፣ ለምሳሌ CAD ወደ USD፣ በአንድ ጠቅታ ይለውጣል።
+- ማንኛውንም ዋጋ ምረጥ እና በቀኝ ጠቅ አድርግ። የመጀመሪያው የምናሌ ንጥል ዋጋው ምንዛሪውን ሲሰይም በመለየት በአንድ ጠቅታ ወደ ነባሪ መድረሻ ምንዛሪህ ይለውጣል።
 - ንዑስ ምናሌዎች በሁለቱም አቅጣጫ ሌሎች ምንዛሪዎችን ይሰጣሉ፣ ካርዱ ራሱም ለሙሉ ዝርዝሩ ተቆልቋይ ዝርዝሮች አሉት፣ ስለዚህ ምንዛሪ መቀየር ሁለተኛ የቀኝ ጠቅታ ፈጽሞ አይፈልግም።
 - ነባሪ ከምንዛሪ እና ወደ ምንዛሪዎችህን አንድ ጊዜ፣ በመሣሪያ አሞሌ ብቅ-ባይ ወይም ከካርዱ አዘጋጅ። ምናሌውን እና የCtrl+Shift+Y የቁልፍ ሰሌዳ አቋራጭን ያንቀሳቅሳሉ።
 - ዋጋው ምንዛሪውን ከሰየመ፣ እንደ C$450 ወይም €525፣ በራስ-ሰር ይጠቀማል። ብቻውን $450 ነባሪህን ይጠቀማል፣ ምክንያቱም በካናዳ ጣቢያ ላይ የካናዳ ዶላር ማለት ነው።
+- ቁጥሩን ብቻ መምረጥም ይሠራል፦ ምርጫውን የሚነካ የምንዛሪ ምልክት፣ ክፍተቶች ቢኖሩም፣ ይወሰዳል እና ምርጫው እሱንም እንዲያካትት ይሰፋል።
 - ሙሉ የዋጋ ብሎክ ምረጥ፣ እንደ “$120 per night, $840 total”፣ እና እያንዳንዱ ቁጥር ይለወጣል።
 - ውጤቱን ገልብጥ፣ ወይም ጥንዱን ቀይር፣ ገጹን ሳትለቅ።
 

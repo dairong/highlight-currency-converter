@@ -1,6 +1,6 @@
 # en_GB
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,13 @@ No refreshing the page. No switching the site's currency setting and losing your
 
 How it works:
 
-- Highlight any price and right-click. The first menu item converts with your default currencies, for example CAD to USD, in one click.
+- Highlight any price and right-click. The first menu item converts to your default target currency in one click, detecting the price's currency when it names one.
+
 - Submenus offer other currencies in either direction, and the card itself has dropdowns for the full list, so changing currencies never needs a second right-click.
 - Set your default convert-from and convert-to currencies once, in the toolbar popup or from the card. They drive the menu and the Ctrl+Shift+Y keyboard shortcut.
 - If the price names its currency, like C$450 or €525, that is used automatically. A bare $450 uses your default, because on a Canadian site it means Canadian dollars.
+- Highlighting only the number works too: a currency marker touching the selection, spaces allowed, is picked up and the highlight grows to include it.
+
 - Highlight a whole price block, like "$120 per night, $840 total", and every figure is converted.
 - Copy the result, or swap the pair, without leaving the page.
 

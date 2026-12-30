@@ -1,6 +1,6 @@
 # ca
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Sense recarregar la pàgina. Sense canviar la moneda del lloc i perdre el lloc e
 
 Com funciona:
 
-- Ressalta qualsevol preu i fes clic dret. La primera opció del menú converteix amb les teves monedes per defecte, per exemple CAD a USD, amb un clic.
+- Ressalta qualsevol preu i fes clic dret. La primera opció del menú converteix amb un clic a la teva moneda de destí per defecte, detectant la moneda del preu quan l'indica.
 - Els submenús ofereixen altres monedes en ambdues direccions, i la targeta té desplegables amb la llista completa, de manera que canviar de moneda mai exigeix un segon clic dret.
 - Defineix una vegada les teves monedes per defecte d'origen i destí, a la finestra de la barra d'eines o des de la targeta. Controlen el menú i la drecera de teclat Ctrl+Shift+Y.
 - Si el preu indica la moneda, com C$450 o €525, s'usa automàticament. Un $450 sense més usa la teva moneda per defecte, perquè en un lloc canadenc significa dòlars canadencs.
+- Ressaltar només el número també funciona: un símbol de moneda que toca la selecció, encara que hi hagi espais, es detecta i el ressaltat s'amplia per incloure'l.
 - Ressalta un bloc de preu sencer, com «$120 per nit, $840 en total», i es converteix cada xifra.
 - Copia el resultat o intercanvia la parella sense sortir de la pàgina.
 

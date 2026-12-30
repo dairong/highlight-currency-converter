@@ -1,6 +1,6 @@
 # hi
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 यह कैसे काम करता है:
 
-- कोई भी कीमत चुनें और राइट-क्लिक करें। मेनू का पहला विकल्प आपकी डिफ़ॉल्ट मुद्राओं से, जैसे CAD से USD, एक क्लिक में बदलता है।
+- कोई भी कीमत चुनें और राइट-क्लिक करें। मेनू का पहला विकल्प एक क्लिक में आपकी डिफ़ॉल्ट लक्ष्य मुद्रा में बदलता है और कीमत में मुद्रा बताई गई हो तो उसे पहचान लेता है।
 - सबमेनू दोनों दिशाओं में अन्य मुद्राएँ देते हैं, और कार्ड में ही पूरी सूची के लिए ड्रॉपडाउन हैं, इसलिए मुद्रा बदलने के लिए कभी दूसरा राइट-क्लिक नहीं चाहिए।
 - अपनी डिफ़ॉल्ट बदलें-से और बदलें-तक मुद्राएँ एक बार, टूलबार पॉपअप में या कार्ड से, तय करें। वे मेनू और Ctrl+Shift+Y कीबोर्ड शॉर्टकट चलाती हैं।
 - यदि कीमत अपनी मुद्रा बताती है, जैसे C$450 या €525, तो वह अपने आप उपयोग होती है। अकेला $450 आपकी डिफ़ॉल्ट मुद्रा उपयोग करता है, क्योंकि कनाडाई साइट पर इसका मतलब कनाडाई डॉलर है।
+- केवल संख्या चुनना भी काम करता है: चयन से सटा मुद्रा चिह्न, बीच में खाली जगह हो तो भी, पकड़ लिया जाता है और चयन उसे शामिल करने के लिए बढ़ जाता है।
 - पूरा कीमत ब्लॉक चुनें, जैसे “$120 per night, $840 total”, और हर आंकड़ा बदल जाएगा।
 - पेज छोड़े बिना परिणाम कॉपी करें, या जोड़ी बदलें।
 

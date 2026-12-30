@@ -1,6 +1,6 @@
 # zh_TW
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 運作方式：
 
-- 反白任意價格並按右鍵。第一個選單項目會使用您的預設貨幣一鍵換算，例如 CAD 到 USD。
+- 反白任意價格並按右鍵。第一個選單項目會一鍵換算為您的預設目標貨幣，並在價格標明貨幣時偵測該貨幣。
 - 子選單提供雙向的其他貨幣，卡片本身也有完整清單的下拉選單，因此更改貨幣無需第二次按右鍵。
 - 在工具列彈出視窗或卡片中一次性設定預設的換算自和換算為貨幣。它們驅動選單和 Ctrl+Shift+Y 鍵盤快速鍵。
 - 如果價格標明了貨幣，如 C$450 或 €525，將自動使用該貨幣。單獨的 $450 使用您的預設貨幣，因為在加拿大網站上它表示加幣。
+- 只反白數字也可以：與選擇內容相鄰的貨幣標記（允許有空格）會被辨識，反白範圍會擴展以包含它。
 - 反白整個價格區塊，如「$120 每晚，$840 總計」，每個數字都會被換算。
 - 無需離開頁面即可複製結果或交換貨幣對。
 

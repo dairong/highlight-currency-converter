@@ -1,6 +1,6 @@
 # pt_BR
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Sem recarregar a página. Sem trocar a moeda do site e perder seu lugar no fluxo
 
 Como funciona:
 
-- Destaque qualquer preço e clique com o botão direito. O primeiro item do menu converte com suas moedas padrão, por exemplo CAD para USD, em um clique.
+- Destaque qualquer preço e clique com o botão direito. O primeiro item do menu converte para sua moeda de destino padrão em um clique, detectando a moeda do preço quando ele a indica.
 - Submenus oferecem outras moedas nas duas direções, e o próprio cartão tem listas suspensas com a lista completa, então trocar de moeda nunca exige um segundo clique direito.
 - Defina uma vez suas moedas padrão de origem e destino, na janela da barra de ferramentas ou pelo cartão. Elas comandam o menu e o atalho de teclado Ctrl+Shift+Y.
 - Se o preço indica a moeda, como C$450 ou €525, ela é usada automaticamente. Um $450 sozinho usa seu padrão, porque em um site canadense significa dólares canadenses.
+- Destacar só o número também funciona: um marcador de moeda encostado na seleção, com espaços permitidos, é detectado e o destaque se expande para incluí-lo.
 - Destaque um bloco de preço inteiro, como "$120 por noite, $840 no total", e cada valor é convertido.
 - Copie o resultado ou troque o par sem sair da página.
 

@@ -1,6 +1,6 @@
 # lt
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Puslapio nereikia įkelti iš naujo. Nereikia keisti svetainės valiutos nustaty
 
 Kaip tai veikia:
 
-- Pažymėkite bet kurią kainą ir spustelėkite dešinįjį pelės mygtuką. Pirmasis meniu punktas vienu spustelėjimu konvertuoja naudojant jūsų numatytąsias valiutas, pavyzdžiui, iš CAD į USD.
+- Pažymėkite bet kurią kainą ir spustelėkite dešinįjį pelės mygtuką. Pirmasis meniu punktas vienu spustelėjimu konvertuoja į jūsų numatytąją tikslinę valiutą, atpažindamas kainos valiutą, kai ji nurodyta.
 - Submeniu siūlo kitas valiutas abiem kryptimis, o pačioje kortelėje yra viso sąrašo išskleidžiamieji meniu, todėl keičiant valiutą niekada nereikia antro dešiniojo mygtuko spustelėjimo.
 - Vieną kartą pasirinkite numatytąsias valiutas, iš kurios ir į kurią konvertuoti, įrankių juostos iškylančiajame lange arba kortelėje. Jos valdo meniu ir klaviatūros spartųjį klavišą Ctrl+Shift+Y.
 - Jei kaina nurodo savo valiutą, pavyzdžiui, C$450 arba €525, ji naudojama automatiškai. Paprastas $450 naudoja jūsų numatytąją valiutą, nes Kanados svetainėje tai reiškia Kanados dolerius.
+- Veikia ir pažymėjus tik skaičių: prie pasirinkimo esantis valiutos ženklas, net ir su tarpais tarp jų, atpažįstamas, o pažymėjimas išplečiamas, kad jį apimtų.
 - Pažymėkite visą kainos bloką, pavyzdžiui, "$120 už naktį, $840 iš viso", ir kiekvienas skaičius bus konvertuotas.
 - Nukopijuokite rezultatą arba sukeiskite porą nepalikdami puslapio.
 

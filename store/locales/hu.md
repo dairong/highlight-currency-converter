@@ -1,6 +1,6 @@
 # hu
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Nincs oldalfrissítés. Nem kell megváltoztatnia a webhely pénznembeállítás
 
 Így működik:
 
-- Jelöljön ki egy árat, és kattintson jobb gombbal. A menü első eleme egy kattintással átvált az alapértelmezett pénznemekkel, például CAD-ről USD-re.
+- Jelöljön ki egy árat, és kattintson jobb gombbal. A menü első eleme egy kattintással az alapértelmezett célpénznemre vált át, és felismeri az ár pénznemét, ha az fel van tüntetve.
 - Az almenük más pénznemeket kínálnak mindkét irányban, magán a kártyán pedig legördülő listák vannak a teljes listához, így a pénznemváltáshoz soha nincs szükség második jobb kattintásra.
 - Állítsa be egyszer az alapértelmezett forrás- és célpénznemet az eszköztár előugró ablakában vagy a kártyáról. Ezek vezérlik a menüt és a Ctrl+Shift+Y gyorsbillentyűt.
 - Ha az ár megnevezi a pénznemét, például C$450 vagy €525, az automatikusan használatba kerül. A puszta $450 az alapértelmezett pénznemet használja, mert egy kanadai webhelyen kanadai dollárt jelent.
+- Csak a szám kijelölése is működik: a kijelölés mellett álló pénznemjel, akkor is, ha szóköz van köztük, bekerül, és a kijelölés kibővül, hogy magában foglalja.
 - Jelöljön ki egy teljes árblokkot, például "$120 éjszakánként, összesen $840", és minden összeg átváltódik.
 - Másolja az eredményt, vagy cserélje fel a párt anélkül, hogy elhagyná az oldalt.
 

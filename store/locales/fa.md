@@ -1,6 +1,6 @@
 # fa
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 روش کار:
 
-- هر قیمتی را انتخاب کنید و راست‌کلیک کنید. اولین گزینه منو با ارزهای پیش‌فرض شما، مثلاً CAD به USD، با یک کلیک تبدیل می‌کند.
+- هر قیمتی را انتخاب کنید و راست‌کلیک کنید. اولین گزینه منو با یک کلیک به ارز مقصد پیش‌فرض شما تبدیل می‌کند و اگر قیمت ارز خود را نام برده باشد، آن را تشخیص می‌دهد.
 - زیرمنوها ارزهای دیگر را در هر دو جهت ارائه می‌دهند و خود کارت فهرست‌های کشویی برای فهرست کامل دارد، پس تغییر ارز هرگز به راست‌کلیک دوم نیاز ندارد.
 - ارزهای پیش‌فرض تبدیل از و تبدیل به را یک‌بار، در پنجره بازشوی نوار ابزار یا از کارت، تنظیم کنید. آن‌ها منو و میان‌بر صفحه‌کلید Ctrl+Shift+Y را تعیین می‌کنند.
 - اگر قیمت ارز خود را نام ببرد، مثل C$450 یا €525، به‌طور خودکار از آن استفاده می‌شود. $450 تنها از پیش‌فرض شما استفاده می‌کند، چون در سایتی کانادایی یعنی دلار کانادا.
+- انتخاب فقط عدد هم کار می‌کند: نشان ارز چسبیده به انتخاب، حتی با فاصله، برداشته می‌شود و انتخاب گسترش می‌یابد تا آن را هم در بر بگیرد.
 - یک بلوک قیمت کامل را انتخاب کنید، مثل «$120 per night, $840 total»، و هر عدد تبدیل می‌شود.
 - نتیجه را کپی کنید، یا جفت را جابه‌جا کنید، بدون ترک صفحه.
 

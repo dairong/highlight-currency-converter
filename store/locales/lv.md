@@ -1,6 +1,6 @@
 # lv
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Lapa nav jāielādē no jauna. Nav jāmaina vietnes valūtas iestatījums un jā
 
 Kā tas darbojas:
 
-- Iezīmējiet jebkuru cenu un noklikšķiniet ar labo pogu. Pirmais izvēlnes vienums ar vienu klikšķi pārrēķina ar jūsu noklusējuma valūtām, piemēram, no CAD uz USD.
+- Iezīmējiet jebkuru cenu un noklikšķiniet ar labo pogu. Pirmais izvēlnes vienums ar vienu klikšķi pārrēķina uz jūsu noklusējuma mērķa valūtu, atpazīstot cenas valūtu, ja tā ir norādīta.
 - Apakšizvēlnes piedāvā citas valūtas abos virzienos, un pašā kartītē ir nolaižamie saraksti ar visām valūtām, tāpēc valūtas maiņai nekad nav vajadzīgs otrs labās pogas klikšķis.
 - Vienreiz izvēlieties noklusējuma valūtas, no kuras un uz kuru pārrēķināt, rīkjoslas uznirstošajā logā vai kartītē. Tās nosaka izvēlni un tastatūras īsinājumtaustiņu Ctrl+Shift+Y.
 - Ja cenā ir norādīta tās valūta, piemēram, C$450 vai €525, tā tiek izmantota automātiski. Vienkāršs $450 izmanto jūsu noklusējumu, jo Kanādas vietnē tas nozīmē Kanādas dolārus.
+- Darbojas arī tikai skaitļa iezīmēšana: valūtas apzīmējums blakus atlasei, arī ar atstarpēm starpā, tiek atpazīts, un iezīmējums paplašinās, lai to iekļautu.
 - Iezīmējiet visu cenas bloku, piemēram, "$120 par nakti, $840 kopā", un katrs skaitlis tiks pārrēķināts.
 - Nokopējiet rezultātu vai apmainiet pāri, nepametot lapu.
 

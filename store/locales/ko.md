@@ -1,6 +1,6 @@
 # ko
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 작동 방식:
 
-- 가격을 강조 표시하고 마우스 오른쪽 버튼을 클릭하세요. 첫 번째 메뉴 항목이 기본 통화, 예를 들어 CAD에서 USD로, 한 번의 클릭으로 변환합니다.
+- 가격을 강조 표시하고 마우스 오른쪽 버튼을 클릭하세요. 첫 번째 메뉴 항목이 한 번의 클릭으로 기본 대상 통화로 변환하며, 가격에 통화가 표시되어 있으면 이를 감지합니다.
 - 하위 메뉴에서는 양방향으로 다른 통화를 선택할 수 있고 카드 자체에도 전체 목록 드롭다운이 있어, 통화를 바꿀 때 두 번째 오른쪽 클릭이 필요 없습니다.
 - 기본 변환 전 및 변환 후 통화를 도구 모음 팝업이나 카드에서 한 번 설정하세요. 이 설정이 메뉴와 Ctrl+Shift+Y 키보드 단축키를 구동합니다.
 - C$450이나 €525처럼 가격에 통화가 표시되어 있으면 자동으로 사용됩니다. $450만 있으면 기본값이 사용됩니다. 캐나다 사이트에서는 캐나다 달러를 뜻하기 때문입니다.
+- 숫자만 강조 표시해도 됩니다. 선택 영역에 붙어 있는 통화 표시가 사이에 공백이 있어도 인식되고, 강조 표시가 이를 포함하도록 넓어집니다.
 - "$120(1박), 합계 $840" 같은 가격 블록 전체를 강조 표시하면 모든 숫자가 변환됩니다.
 - 페이지를 떠나지 않고 결과를 복사하거나 쌍을 바꿀 수 있습니다.
 

@@ -1,6 +1,6 @@
 # he
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 איך זה עובד:
 
-- סמנו כל מחיר ולחצו לחיצה ימנית. הפריט הראשון בתפריט ממיר במטבעות ברירת המחדל שלכם, למשל CAD ל־USD, בלחיצה אחת.
+- סמנו כל מחיר ולחצו לחיצה ימנית. הפריט הראשון בתפריט ממיר בלחיצה אחת למטבע היעד המוגדר כברירת מחדל, ומזהה את מטבע המחיר כאשר הוא מצוין בו.
 - תפריטי המשנה מציעים מטבעות אחרים בכל כיוון, ובכרטיס עצמו יש רשימות נפתחות לרשימה המלאה, כך ששינוי מטבעות לעולם לא דורש לחיצה ימנית שנייה.
 - הגדירו את מטבעות ברירת המחדל להמרה מ ואל פעם אחת, בחלונית סרגל הכלים או מהכרטיס. הם מפעילים את התפריט ואת קיצור המקלדת Ctrl+Shift+Y.
 - אם המחיר מציין את המטבע שלו, כמו C$450 או €525, הוא משמש אוטומטית. $450 לבדו משתמש בברירת המחדל שלכם, כי באתר קנדי פירושו דולרים קנדיים.
+- גם סימון המספר בלבד עובד: סימן מטבע הנוגע בבחירה, גם עם רווחים ביניהם, נקלט והסימון מתרחב כדי לכלול אותו.
 - סמנו בלוק מחיר שלם, כמו “$120 per night, $840 total”, וכל מספר יומר.
 - העתיקו את התוצאה, או החליפו את הזוג, בלי לעזוב את הדף.
 

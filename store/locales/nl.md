@@ -1,6 +1,6 @@
 # nl
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Geen pagina vernieuwen. Geen valutainstelling van de site wijzigen en uw plek in
 
 Zo werkt het:
 
-- Markeer een willekeurige prijs en klik met de rechtermuisknop. Het eerste menu-item rekent om met uw standaardvaluta's, bijvoorbeeld CAD naar USD, met een klik.
+- Markeer een willekeurige prijs en klik met de rechtermuisknop. Het eerste menu-item rekent met één klik om naar uw standaarddoelvaluta en herkent de valuta van de prijs als die wordt vermeld.
 - Submenu's bieden andere valuta's in beide richtingen, en de kaart zelf heeft keuzelijsten voor de volledige lijst, dus van valuta wisselen vraagt nooit een tweede rechterklik.
 - Stel uw standaardvaluta's voor van en naar een keer in, in het werkbalkvenster of via de kaart. Ze sturen het menu en de sneltoets Ctrl+Shift+Y aan.
 - Als de prijs zijn valuta noemt, zoals C$450 of €525, wordt die automatisch gebruikt. Een kaal $450 gebruikt uw standaard, want op een Canadese site betekent het Canadese dollars.
+- Alleen het getal markeren werkt ook: een valutateken tegen de selectie aan, spaties ertussen mogen, wordt opgepikt en de markering groeit om het te omvatten.
 - Markeer een heel prijsblok, zoals "$120 per nacht, $840 totaal", en elk bedrag wordt omgerekend.
 - Kopieer het resultaat of wissel het paar zonder de pagina te verlaten.
 

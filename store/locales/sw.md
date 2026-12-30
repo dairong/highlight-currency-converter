@@ -1,6 +1,6 @@
 # sw
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Hakuna kuonyesha ukurasa upya. Hakuna kubadilisha mpangilio wa sarafu wa tovuti 
 
 Jinsi inavyofanya kazi:
 
-- Angazia bei yoyote na ubofye kulia. Kipengee cha kwanza cha menyu hubadilisha kwa sarafu zako chaguo-msingi, kwa mfano CAD kwenda USD, kwa kubofya mara moja.
+- Angazia bei yoyote na ubofye kulia. Kipengee cha kwanza cha menyu hubadilisha hadi sarafu yako lengwa chaguo-msingi kwa kubofya mara moja, huku kikigundua sarafu ya bei inapoitaja.
 - Menyu ndogo hutoa sarafu nyingine kwa pande zote mbili, na kadi yenyewe ina orodha zinazoshuka kwa orodha kamili, kwa hivyo kubadilisha sarafu hakuhitaji kamwe kubofya kulia mara ya pili.
 - Weka sarafu zako chaguo-msingi za kutoka na kwenda mara moja, katika dirisha la upau wa zana au kutoka kwenye kadi. Ndizo huendesha menyu na njia ya mkato ya kibodi Ctrl+Shift+Y.
 - Ikiwa bei inataja sarafu yake, kama C$450 au €525, hiyo hutumiwa kiotomatiki. $450 pekee hutumia chaguo-msingi lako, kwa sababu katika tovuti ya Kanada inamaanisha dola za Kanada.
+- Kuangazia nambari pekee pia hufanya kazi: alama ya sarafu inayogusa uteuzi, nafasi zinaruhusiwa, huchukuliwa na uangaziaji hupanuka kuijumuisha.
 - Angazia sehemu nzima ya bei, kama “$120 per night, $840 total”, na kila nambari hubadilishwa.
 - Nakili matokeo, au badilisha jozi, bila kuondoka ukurasani.
 

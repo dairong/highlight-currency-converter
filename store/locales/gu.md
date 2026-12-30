@@ -1,6 +1,6 @@
 # gu
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 કેવી રીતે કામ કરે છે:
 
-- કોઈ પણ કિંમત પસંદ કરો અને જમણું ક્લિક કરો. મેનુની પહેલી આઇટમ તમારા ડિફોલ્ટ ચલણોથી, જેમ કે CAD થી USD, એક ક્લિકમાં બદલે છે.
+- કોઈ પણ કિંમત પસંદ કરો અને જમણું ક્લિક કરો. મેનુની પહેલી આઇટમ એક ક્લિકમાં તમારા ડિફોલ્ટ લક્ષ્ય ચલણમાં બદલે છે, અને કિંમતમાં ચલણ જણાવ્યું હોય તો તેને ઓળખી લે છે.
 - સબમેનુ બંને દિશામાં બીજા ચલણો આપે છે, અને કાર્ડમાં જ આખી યાદી માટે ડ્રોપડાઉન છે, તેથી ચલણ બદલવા ક્યારેય બીજું જમણું ક્લિક જોઈતું નથી.
 - તમારા ડિફોલ્ટ થી અને સુધીના ચલણો એક વાર, ટૂલબાર પોપઅપમાં કે કાર્ડમાંથી, નક્કી કરો. તે મેનુ અને Ctrl+Shift+Y કીબોર્ડ શૉર્ટકટ ચલાવે છે.
 - કિંમત તેનું ચલણ જણાવે, જેમ કે C$450 કે €525, તો તે આપમેળે વપરાય છે. એકલું $450 તમારું ડિફોલ્ટ વાપરે છે, કારણ કે કેનેડિયન સાઇટ પર તેનો અર્થ કેનેડિયન ડૉલર થાય છે.
+- ફક્ત આંકડો પસંદ કરવાથી પણ ચાલશે: પસંદગીને અડતું ચલણનું ચિહ્ન, વચ્ચે જગ્યા હોય તો પણ, પકડાઈ જાય છે અને પસંદગી તેને સમાવવા વિસ્તરે છે.
 - આખો કિંમત બ્લોક પસંદ કરો, જેમ કે “$120 per night, $840 total”, અને દરેક આંકડો બદલાશે.
 - પેજ છોડ્યા વગર પરિણામ કૉપિ કરો, અથવા જોડી બદલો.
 

@@ -1,6 +1,6 @@
 # ar
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was 
 
 كيف يعمل:
 
-- ظلّل أي سعر وانقر بزر الماوس الأيمن. يحوّل أول عنصر في القائمة بعملتيك الافتراضيتين، مثل CAD إلى USD، بنقرة واحدة.
+- ظلّل أي سعر وانقر بزر الماوس الأيمن. يحوّل أول عنصر في القائمة إلى عملتك المستهدفة الافتراضية بنقرة واحدة، مع اكتشاف عملة السعر عندما يذكرها.
 - توفر القوائم الفرعية عملات أخرى في أي اتجاه، وتحتوي البطاقة نفسها على قوائم منسدلة للقائمة الكاملة، فلا يحتاج تغيير العملات أبدًا إلى نقرة ثانية بزر الماوس الأيمن.
 - عيّن عملتي التحويل من وإلى الافتراضيتين مرة واحدة، في نافذة شريط الأدوات المنبثقة أو من البطاقة. وهما تحددان القائمة واختصار لوحة المفاتيح Ctrl+Shift+Y.
 - إذا ذكر السعر عملته، مثل C$450 أو €525، تُستخدم تلقائيًا. أما $450 وحده فيستخدم إعدادك الافتراضي، لأنه في موقع كندي يعني الدولار الكندي.
+- يعمل تظليل الرقم وحده أيضًا: يتم التقاط علامة عملة تلامس التحديد، حتى مع وجود مسافات، ويتوسع التظليل ليشملها.
 - ظلّل كتلة سعر كاملة، مثل “$120 per night, $840 total”، وسيتم تحويل كل رقم فيها.
 - انسخ النتيجة، أو بدّل الزوج، دون مغادرة الصفحة.
 

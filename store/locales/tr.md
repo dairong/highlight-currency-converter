@@ -1,6 +1,6 @@
 # tr
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Sayfayı yenilemek yok. Sitenin para birimi ayarını değiştirip rezervasyon a
 
 Nasıl çalışır:
 
-- Bir fiyatı vurgulayın ve sağ tıklayın. Menünün ilk öğesi, varsayılan para birimlerinizle, örneğin CAD ile USD arasında, tek tıklamayla dönüştürür.
+- Bir fiyatı vurgulayın ve sağ tıklayın. Menünün ilk öğesi tek tıklamayla varsayılan hedef para biriminize dönüştürür; fiyat para birimini belirtiyorsa onu algılar.
 - Alt menüler her iki yönde de başka para birimleri sunar ve kartın kendisinde tam liste için açılır listeler vardır, bu yüzden para birimlerini değiştirmek asla ikinci bir sağ tıklama gerektirmez.
 - Varsayılan kaynak ve hedef para birimlerinizi bir kez, araç çubuğu açılır penceresinde veya karttan ayarlayın. Bunlar menüyü ve Ctrl+Shift+Y klavye kısayolunu yönetir.
 - Fiyat para birimini belirtiyorsa, örneğin C$450 veya €525, bu otomatik olarak kullanılır. Yalın bir $450 varsayılanınızı kullanır, çünkü Kanada sitesinde Kanada doları anlamına gelir.
+- Yalnızca sayıyı vurgulamak da işe yarar: seçime değen bir para birimi işareti, boşluklara izin verilir, alınır ve vurgulama onu içerecek şekilde genişler.
 - "$120 gecelik, toplam $840" gibi bütün bir fiyat bloğunu vurgulayın, her tutar dönüştürülür.
 - Sayfadan ayrılmadan sonucu kopyalayın veya çifti değiştirin.
 

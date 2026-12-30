@@ -1,6 +1,6 @@
 # fil
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Walang pag-refresh ng page. Walang pagpapalit ng currency setting ng site at pag
 
 Paano ito gumagana:
 
-- I-highlight ang anumang presyo at i-right-click. Ang unang item sa menu ay nagko-convert gamit ang default mong currency, halimbawa CAD sa USD, sa isang click.
+- I-highlight ang anumang presyo at i-right-click. Ang unang item sa menu ay nagko-convert sa isang click papunta sa default mong target na currency, at tinutukoy nito ang currency ng presyo kapag binanggit ito.
 - Nag-aalok ang mga submenu ng ibang currency sa alinmang direksyon, at may dropdown ang card mismo para sa buong listahan, kaya hindi kailanman kailangan ng pangalawang right-click para magpalit ng currency.
 - Itakda nang minsan ang default mong convert-from at convert-to na currency, sa toolbar popup o mula sa card. Sila ang nagpapatakbo sa menu at sa Ctrl+Shift+Y keyboard shortcut.
 - Kung binanggit ng presyo ang currency nito, tulad ng C$450 o €525, awtomatiko itong ginagamit. Ang $450 lang ay gumagamit ng default mo, dahil sa Canadian site ibig sabihin nito ay Canadian dollars.
+- Gumagana rin kung numero lang ang i-highlight: ang currency marker na dumidikit sa selection, kahit may espasyo, ay napupulot at lumalawak ang highlight para isama ito.
 - I-highlight ang buong bloke ng presyo, tulad ng "$120 bawat gabi, $840 kabuuan", at bawat numero ay mako-convert.
 - Kopyahin ang resulta, o ipalit ang pares, nang hindi umaalis sa page.
 

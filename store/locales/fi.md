@@ -1,6 +1,6 @@
 # fi
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Sivua ei tarvitse ladata uudelleen. Sivun valuutta-asetusta ei tarvitse vaihtaa 
 
 Näin se toimii:
 
-- Korosta mikä tahansa hinta ja napsauta hiiren kakkospainikkeella. Ensimmäinen valikkokohta muuntaa oletusvaluutoillasi, esimerkiksi CAD valuuttaan USD, yhdellä napsautuksella.
+- Korosta mikä tahansa hinta ja napsauta hiiren kakkospainikkeella. Ensimmäinen valikkokohta muuntaa yhdellä napsautuksella oletuskohdevaluuttaasi ja tunnistaa hinnan valuutan, kun se on ilmoitettu.
 - Alivalikot tarjoavat muita valuuttoja molempiin suuntiin, ja itse kortissa on pudotusvalikot koko luettelolle, joten valuutan vaihtaminen ei koskaan vaadi toista kakkospainikkeen napsautusta.
 - Valitse kerran oletusvaluuttasi muunnokselle mistä ja mihin, työkalupalkin ponnahdusikkunassa tai kortista. Ne ohjaavat valikkoa ja näppäimistön pikanäppäintä Ctrl+Shift+Y.
 - Jos hinta ilmoittaa valuuttansa, kuten C$450 tai €525, sitä käytetään automaattisesti. Pelkkä $450 käyttää oletustasi, koska kanadalaisella sivustolla se tarkoittaa Kanadan dollareita.
+- Pelkän luvun korostaminenkin toimii: valintaa koskettava valuuttamerkki, välilyönnitkin sallien, poimitaan mukaan ja korostus laajenee kattamaan sen.
 - Korosta kokonainen hintalohko, kuten "$120 per yö, $840 yhteensä", niin jokainen luku muunnetaan.
 - Kopioi tulos tai vaihda pari keskenään poistumatta sivulta.
 

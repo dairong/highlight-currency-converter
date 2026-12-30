@@ -1,6 +1,6 @@
 # vi
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Không tải lại trang. Không đổi cài đặt tiền tệ của trang web 
 
 Cách hoạt động:
 
-- Bôi đen bất kỳ giá nào và nhấp chuột phải. Mục menu đầu tiên quy đổi bằng tiền tệ mặc định của bạn, ví dụ CAD sang USD, chỉ với một cú nhấp.
+- Bôi đen bất kỳ giá nào và nhấp chuột phải. Mục menu đầu tiên quy đổi sang tiền tệ đích mặc định của bạn chỉ với một cú nhấp, đồng thời nhận diện tiền tệ của giá khi giá nêu rõ.
 - Menu phụ có các tiền tệ khác ở cả hai chiều, và chính thẻ có danh sách thả xuống cho toàn bộ danh sách, nên đổi tiền tệ không cần nhấp chuột phải lần thứ hai.
 - Đặt tiền tệ quy đổi từ và quy đổi sang mặc định một lần, trong cửa sổ bật lên trên thanh công cụ hoặc từ thẻ. Chúng điều khiển menu và phím tắt Ctrl+Shift+Y.
 - Nếu giá nêu rõ tiền tệ, như C$450 hay €525, tiền tệ đó được dùng tự động. $450 trống dùng mặc định của bạn, vì trên trang Canada nó nghĩa là đô la Canada.
+- Chỉ bôi đen con số cũng được: dấu hiệu tiền tệ chạm vào phần đã chọn, được phép có khoảng trắng, sẽ được nhận lấy và phần bôi đen mở rộng để bao gồm nó.
 - Bôi đen cả khối giá, như "$120 mỗi đêm, $840 tổng cộng", và mọi con số đều được quy đổi.
 - Sao chép kết quả hoặc hoán đổi cặp mà không rời trang.
 

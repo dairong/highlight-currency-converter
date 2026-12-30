@@ -1,6 +1,6 @@
 # et
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Lehte ei pea uuesti laadima. Saidi valuutaseadet ei pea vahetama ja broneerimise
 
 Kuidas see toimib:
 
-- Tõsta ükskõik milline hind esile ja tee paremklõps. Esimene menüüvalik teisendab vaikevaluutadega, näiteks CAD valuutasse USD, ühe klõpsuga.
+- Tõsta ükskõik milline hind esile ja tee paremklõps. Esimene menüüvalik teisendab ühe klõpsuga sinu vaikimisi sihtvaluutasse, tuvastades hinna valuuta, kui see on nimetatud.
 - Alammenüüd pakuvad teisi valuutasid mõlemas suunas ja kaardil endal on kogu loendi rippmenüüd, nii et valuuta vahetamiseks pole kunagi vaja teist paremklõpsu.
 - Vali vaikevaluutad, millest ja millisesse teisendada, ühe korra tööriistariba hüpikaknas või kaardilt. Need juhivad menüüd ja klaviatuuri kiirklahvi Ctrl+Shift+Y.
 - Kui hind nimetab oma valuuta, näiteks C$450 või €525, kasutatakse seda automaatselt. Lihtne $450 kasutab sinu vaikevalikut, sest Kanada saidil tähendab see Kanada dollareid.
+- Ka ainult numbri esiletõstmine toimib: valuutamärk, mis puudutab valikut, ka tühikute korral, võetakse kaasa ja esiletõst laieneb seda hõlmama.
 - Tõsta esile terve hinnaplokk, näiteks "$120 öö kohta, $840 kokku", ja iga arv teisendatakse.
 - Kopeeri tulemus või vaheta paar lehelt lahkumata.
 

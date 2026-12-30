@@ -1,6 +1,6 @@
 # sk
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Rezervujete hotel s cenami v kanadských dolároch, cestovný lístok na vlak v 
 
 Ako to funguje:
 
-- Zvýraznite ľubovoľnú cenu a kliknite pravým tlačidlom. Prvá položka ponuky prepočíta jedným kliknutím pomocou vašich predvolených mien, napríklad z CAD na USD.
+- Zvýraznite ľubovoľnú cenu a kliknite pravým tlačidlom. Prvá položka ponuky jedným kliknutím prepočíta na vašu predvolenú cieľovú menu a zistí menu ceny, ak ju cena uvádza.
 - Podponuky ponúkajú iné meny v oboch smeroch a samotná karta má rozbaľovacie zoznamy s úplnou ponukou, takže zmena meny nikdy nevyžaduje druhé kliknutie pravým tlačidlom.
 - Raz nastavte predvolené meny pre prepočet z a na, vo vyskakovacom okne panela nástrojov alebo na karte. Riadi ponuku aj klávesovú skratku Ctrl+Shift+Y.
 - Ak cena uvádza svoju menu, napríklad C$450 alebo €525, použije sa automaticky. Samotné $450 použije vaše predvolené nastavenie, pretože na kanadskom webe znamená kanadské doláre.
+- Funguje aj zvýraznenie len čísla: značka meny dotýkajúca sa výberu, medzery sú povolené, sa prevezme a zvýraznenie sa rozšíri tak, aby ju zahrnulo.
 - Zvýraznite celý cenový blok, napríklad "$120 za noc, $840 celkom", a každá suma sa prepočíta.
 - Skopírujte výsledok alebo vymeňte pár bez opustenia stránky.
 

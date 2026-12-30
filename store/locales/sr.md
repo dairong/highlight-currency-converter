@@ -1,6 +1,6 @@
 # sr
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Bez osvežavanja stranice. Bez menjanja podešavanja valute na sajtu i gubitka m
 
 Kako radi:
 
-- Označite cenu i kliknite desnim tasterom. Prva stavka menija jednim klikom pretvara sa vašim podrazumevanim valutama, na primer CAD u USD.
+- Označite cenu i kliknite desnim tasterom. Prva stavka menija jednim klikom pretvara u vašu podrazumevanu ciljnu valutu, otkrivajući valutu cene kada je cena navodi.
 - Podmeniji nude druge valute u oba smera, a kartica ima padajuće liste za celu listu, pa za promenu valuta nikada ne treba drugi desni klik.
 - Podrazumevane valute za pretvaranje iz i u postavite jednom, u iskačućem prozoru trake sa alatkama ili sa kartice. One upravljaju menijem i prečicom Ctrl+Shift+Y.
 - Ako cena navodi valutu, na primer C$450 ili €525, ona se koristi automatski. Sam $450 koristi vašu podrazumevanu valutu jer na kanadskom sajtu znači kanadske dolare.
+- Radi i ako označite samo broj: oznaka valute koja dodiruje izbor, razmaci su dozvoljeni, preuzima se, a označavanje se širi da je uključi.
 - Označite ceo blok sa cenom, na primer "$120 po noći, ukupno $840", i svaki iznos će biti pretvoren.
 - Kopirajte rezultat ili zamenite par bez napuštanja stranice.
 

@@ -1,6 +1,6 @@
 # fr
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Pas de rechargement de la page. Pas de changement de devise sur le site qui vous
 
 Comment ça marche :
 
-- Surlignez n'importe quel prix et faites un clic droit. Le premier élément du menu convertit avec vos devises par défaut, par exemple CAD en USD, en un clic.
+- Surlignez n'importe quel prix et faites un clic droit. Le premier élément du menu convertit en un clic vers votre devise cible par défaut, en détectant la devise du prix lorsqu'elle est indiquée.
 - Des sous-menus proposent d'autres devises dans les deux sens, et la carte elle-même a des listes déroulantes pour la liste complète, donc changer de devise ne demande jamais un second clic droit.
 - Définissez une fois vos devises par défaut, de départ et d'arrivée, dans la fenêtre de la barre d'outils ou depuis la carte. Elles commandent le menu et le raccourci clavier Ctrl+Shift+Y.
 - Si le prix nomme sa devise, comme C$450 ou €525, elle est utilisée automatiquement. Un simple $450 utilise votre devise par défaut, car sur un site canadien, il signifie des dollars canadiens.
+- Surligner uniquement le nombre fonctionne aussi : un symbole de devise qui touche la sélection, espaces compris, est repéré et le surlignage s'étend pour l'inclure.
 - Surlignez tout un bloc de prix, comme « $120 par nuit, $840 au total », et chaque montant est converti.
 - Copiez le résultat ou inversez la paire sans quitter la page.
 

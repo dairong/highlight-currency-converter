@@ -1,6 +1,6 @@
 # de
 
-Prepared for the Chrome Web Store dashboard. Not yet applied: the extension was submitted as version 1.3.2 on December 28, 2026 and is pending review, so it is not on the Chrome Web Store yet. Paste these after the first release is published.
+Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 menu label and adjacent-currency detection. Paste after 1.4.14 publishes.
 
 ## Summary
 
@@ -14,10 +14,11 @@ Kein Neuladen der Seite. Kein Umschalten der Währungseinstellung der Website, b
 
 So funktioniert es:
 
-- Markieren Sie einen beliebigen Preis und klicken Sie mit der rechten Maustaste. Der erste Menüpunkt rechnet mit Ihren Standardwährungen um, zum Beispiel CAD in USD, mit einem Klick.
+- Markieren Sie einen beliebigen Preis und klicken Sie mit der rechten Maustaste. Der erste Menüpunkt rechnet mit einem Klick in Ihre Standardzielwährung um und erkennt die Währung des Preises, wenn sie angegeben ist.
 - Untermenüs bieten andere Währungen in beiden Richtungen, und die Karte selbst hat Dropdowns für die vollständige Liste, sodass ein Währungswechsel nie einen zweiten Rechtsklick braucht.
 - Legen Sie Ihre Standardwährungen für Von und Nach einmal fest, im Toolbar-Popup oder auf der Karte. Sie steuern das Menü und die Tastenkombination Ctrl+Shift+Y.
 - Wenn der Preis seine Währung nennt, wie C$450 oder €525, wird sie automatisch verwendet. Ein bloßes $450 nutzt Ihren Standard, denn auf einer kanadischen Website bedeutet es kanadische Dollar.
+- Es genügt auch, nur die Zahl zu markieren: Ein Währungszeichen, das die Markierung berührt, Leerzeichen dazwischen sind erlaubt, wird aufgegriffen, und die Markierung erweitert sich, um es einzuschließen.
 - Markieren Sie einen ganzen Preisblock, wie "$120 pro Nacht, $840 gesamt", und jeder Betrag wird umgerechnet.
 - Kopieren Sie das Ergebnis oder tauschen Sie das Paar, ohne die Seite zu verlassen.
 
