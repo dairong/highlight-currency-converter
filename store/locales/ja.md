@@ -33,3 +33,5 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabi
 - レートは 20 時間キャッシュされます。更新に失敗すると最後に保存された表が使われ、カードに古いことが表示されます。設定で任意のカスタムレートサーバーを指定でき、失敗時は Frankfurter に戻ります。ポップアップの「診断情報をコピー」は不具合報告に役立ち、選択テキストや金額は含まれません。
 
 MIT ライセンスの下で無料かつオープンソースです。ソースコード全体は GitHub の https://github.com/dairong/highlight-currency-converter にあり、拡張機能が何をするか正確に読んだり、問題を報告したり、改善を提案したりできます。
+
+Chrome のインストール警告について: 保護強化機能を使用している場合、この拡張機能は Enhanced Safe Browsing に信頼されていないと Chrome が表示することがあります。これは Chrome Web Store の新規デベロッパーに対する Google の通常の通知で、Google によると信頼が確立されるまで通常数か月かかります。マルウェアやポリシーに関する判定ではありません。

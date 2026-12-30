@@ -33,3 +33,5 @@ Privacy prima di tutto: l'importo evidenziato viene convertito sul tuo computer 
 - I tassi sono memorizzati per 20 ore. Se l’aggiornamento fallisce, viene usata l’ultima tabella salvata e la scheda indica che è datata. Nelle Impostazioni puoi impostare un server dei tassi personalizzato facoltativo, con Frankfurter come riserva. Copia diagnostica nel popup aiuta nelle segnalazioni e non contiene testo selezionato né importi.
 
 Gratuita e open source con licenza MIT. Il codice sorgente completo è su GitHub all'indirizzo https://github.com/dairong/highlight-currency-converter, dove puoi leggere esattamente cosa fa l'estensione, segnalare un problema o suggerire un miglioramento.
+
+Una nota sull'avviso di installazione di Chrome: se usi la protezione avanzata, Chrome potrebbe dire che questa estensione non è considerata attendibile da Enhanced Safe Browsing. È l'avviso standard di Google per un nuovo sviluppatore del Chrome Web Store e Google afferma che la fiducia richiede in genere alcuni mesi per consolidarsi. Non si tratta di una rilevazione di malware o di una violazione delle norme.

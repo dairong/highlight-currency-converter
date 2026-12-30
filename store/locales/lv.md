@@ -33,3 +33,5 @@ Privātums pirmajā vietā: iezīmētā summa tiek pārrēķināta jūsu datorā
 - Kursi tiek kešoti 20 stundas. Ja atsvaidzināšana neizdodas, tiek izmantota pēdējā saglabātā tabula un karte norāda, ka tā ir novecojusi. Iestatījumos var norādīt neobligātu pielāgotu kursu serveri, ar Frankfurter kā rezerves variantu. Kopēt diagnostiku logā palīdz kļūdu ziņojumos un nesatur atlasītu tekstu vai summas.
 
 Bezmaksas un ar atvērtu pirmkodu saskaņā ar MIT licenci. Viss pirmkods ir pieejams GitHub vietnē https://github.com/dairong/highlight-currency-converter, kur varat precīzi izlasīt, ko paplašinājums dara, ziņot par problēmu vai ierosināt uzlabojumu.
+
+Piezīme par Chrome instalēšanas brīdinājumu: ja izmantojat uzlabotu aizsardzību, Chrome var pateikt, ka Enhanced Safe Browsing neuzticas šim paplašinājumam. Tas ir Google parastais paziņojums par jaunu Chrome interneta veikala izstrādātāju, un Google norāda, ka uzticības izveide parasti prasa dažus mēnešus. Tas nav konstatējums par ļaunprogrammatūru vai noteikumu pārkāpumu.

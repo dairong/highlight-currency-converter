@@ -155,4 +155,8 @@ refreshed to cover those 1.4.14 capabilities, with no whole-page
 (1.5.0) claims. They remain pending dashboard application after the
 December 30, 2026 publication. The pre-submission
 store listing audit is now a standing gate in `AGENTS.md`, enforced
-by locale tests and the codified checks registry.
+by locale tests and the codified checks registry. A December 30, 2026
+pre-dashboard audit also found the refreshed localized listings omitted
+the Enhanced Safe Browsing new-developer note present in the submitted
+English copy; a localized equivalent was added to all 54 listings and
+the mechanical audit now requires that marker.

@@ -33,3 +33,5 @@ Privasi diutamakan: jumlah yang anda serlahkan ditukar pada komputer anda sendir
 - Kadar dicache selama 20 jam. Jika penyegaran gagal, jadual terakhir yang disimpan digunakan dan kad menyatakan ia lapuk. Pelayan kadar tersuai pilihan boleh ditetapkan dalam Tetapan, dengan Frankfurter sebagai sandaran. Salin diagnostik dalam popup membantu laporan pepijat dan tidak mengandungi teks pilihan atau jumlah.
 
 Percuma dan sumber terbuka di bawah lesen MIT. Kod sumber penuh ada di GitHub di https://github.com/dairong/highlight-currency-converter, tempat anda boleh membaca tepat apa yang dilakukan sambungan, melaporkan masalah atau mencadangkan penambahbaikan.
+
+Nota tentang amaran pemasangan Chrome: jika anda menggunakan perlindungan dipertingkat, Chrome mungkin mengatakan sambungan ini tidak dipercayai oleh Enhanced Safe Browsing. Itu ialah notis biasa Google untuk pembangun Chrome Web Store baharu, dan Google menyatakan kepercayaan biasanya mengambil masa beberapa bulan untuk terbentuk. Ini bukan penemuan perisian hasad atau dasar.

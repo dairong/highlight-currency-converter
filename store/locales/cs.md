@@ -33,3 +33,5 @@ Soukromí na prvním místě: zvýrazněná částka se přepočítává na vaš
 - Kurzy se ukládají do mezipaměti na 20 hodin. Pokud obnovení selže, použije se poslední uložená tabulka a karta označí, že je zastaralá. V Nastavení lze zadat volitelný vlastní server kurzů, se zálohou Frankfurter. Kopírovat diagnostiku v okně pomáhá při hlášení chyb a neobsahuje vybraný text ani částky.
 
 Zdarma a s otevřeným zdrojovým kódem pod licencí MIT. Úplný zdrojový kód je na GitHubu na adrese https://github.com/dairong/highlight-currency-converter, kde si můžete přesně přečíst, co rozšíření dělá, nahlásit problém nebo navrhnout vylepšení.
+
+Poznámka k upozornění Chromu při instalaci: pokud používáte vylepšenou ochranu, Chrome může uvést, že toto rozšíření není důvěryhodné pro Enhanced Safe Browsing. Jde o standardní oznámení Googlu pro nového vývojáře v Chrome Web Store a Google uvádí, že vybudování důvěry obvykle trvá několik měsíců. Nejde o zjištění malwaru ani porušení zásad.

@@ -33,3 +33,5 @@ Prywatność przede wszystkim: zaznaczona kwota jest przeliczana na Twoim komput
 - Kursy są buforowane przez 20 godzin. Jeśli odświeżenie się nie powiedzie, używana jest ostatnio zapisana tabela, a karta oznacza ją jako nieaktualną. W Ustawieniach można podać opcjonalny własny serwer kursów, z Frankfurter jako zapasem. Kopiuj diagnostykę w oknie pomaga w zgłoszeniach błędów i nie zawiera zaznaczonego tekstu ani kwot.
 
 Bezpłatne i otwarte oprogramowanie na licencji MIT. Pełny kod źródłowy jest dostępny w serwisie GitHub pod adresem https://github.com/dairong/highlight-currency-converter, gdzie możesz dokładnie przeczytać, co robi rozszerzenie, zgłosić problem lub zaproponować ulepszenie.
+
+Uwaga o ostrzeżeniu Chrome podczas instalacji: jeśli używasz ochrony rozszerzonej, Chrome może poinformować, że to rozszerzenie nie jest zaufane przez Enhanced Safe Browsing. Jest to standardowe powiadomienie Google o nowym deweloperze w Chrome Web Store, a Google podaje, że budowanie zaufania zwykle zajmuje kilka miesięcy. Nie jest to ustalenie dotyczące złośliwego oprogramowania ani zasad.

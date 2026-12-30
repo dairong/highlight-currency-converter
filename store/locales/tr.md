@@ -33,3 +33,5 @@ Kurlar, Frankfurter (frankfurter.dev) üzerinden merkez bankalarının günlük 
 - Kurlar 20 saat önbelleğe alınır. Yenileme başarısız olursa son kaydedilen tablo kullanılır ve kart eski olduğunu belirtir. Ayarlar’da isteğe bağlı özel kur sunucusu belirtilebilir, yedek olarak Frankfurter kullanılır. Penceredeki Tanılamayı kopyala hata raporlarına yardımcı olur; seçili metin veya tutar içermez.
 
 MIT lisansı altında ücretsiz ve açık kaynaklıdır. Tam kaynak kodu GitHub üzerinde https://github.com/dairong/highlight-currency-converter adresindedir; burada uzantının tam olarak ne yaptığını okuyabilir, sorun bildirebilir veya iyileştirme önerebilirsiniz.
+
+Chrome'un yükleme uyarısı hakkında bir not: Gelişmiş korumayı kullanıyorsanız Chrome, bu uzantının Enhanced Safe Browsing tarafından güvenilir bulunmadığını söyleyebilir. Bu, Chrome Web Mağazası'ndaki yeni bir geliştirici için Google'ın standart bildirimidir ve Google, güvenin oluşmasının genellikle birkaç ay sürdüğünü belirtir. Bu, kötü amaçlı yazılım veya politika bulgusu değildir.

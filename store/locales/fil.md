@@ -33,3 +33,5 @@ Privacy muna: ang halagang i-highlight mo ay kino-convert sa sarili mong compute
 - Naka-cache ang mga rate nang 20 oras. Kung mabigo ang refresh, ginagamit ang huling na-save na talahanayan at sinasabi ng card na luma na ito. Maaaring magtakda ng opsyonal na custom rate server sa Mga Setting, na may Frankfurter bilang fallback. Nakakatulong ang Kopyahin ang diagnostics sa popup sa mga bug report at walang seleksyong teksto o halaga.
 
 Libre at open source sa ilalim ng MIT licence. Ang buong source code ay nasa GitHub sa https://github.com/dairong/highlight-currency-converter, kung saan mababasa mo kung ano talaga ang ginagawa ng extension, makapag-uulat ng problema, o makapagmumungkahi ng pagpapabuti.
+
+Isang paalala tungkol sa babala ng Chrome sa pag-install: kung gumagamit ka ng Enhanced protection, maaaring sabihin ng Chrome na hindi pinagkakatiwalaan ng Enhanced Safe Browsing ang extension na ito. Iyon ang karaniwang abiso ng Google para sa bagong developer sa Chrome Web Store, at ayon sa Google, karaniwang ilang buwan ang kailangan para maitatag ang tiwala. Hindi ito pagtuklas ng malware o paglabag sa patakaran.

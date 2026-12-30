@@ -33,3 +33,5 @@ Privacy eerst: het bedrag dat u markeert wordt op uw eigen computer omgerekend e
 - Koersen worden 20 uur in cache bewaard. Als vernieuwen mislukt, wordt de laatst opgeslagen tabel gebruikt en zegt de kaart dat die verouderd is. In Instellingen kun je een optionele eigen koersserver instellen, met Frankfurter als terugval. Diagnostiek kopiëren in de popup helpt bij foutrapporten en bevat geen gemarkeerde tekst of bedragen.
 
 Gratis en open source onder de MIT-licentie. De volledige broncode staat op GitHub op https://github.com/dairong/highlight-currency-converter, waar u precies kunt lezen wat de extensie doet, een probleem kunt melden of een verbetering kunt voorstellen.
+
+Een opmerking over de installatiewaarschuwing van Chrome: als u verbeterde beveiliging gebruikt, kan Chrome zeggen dat deze extensie niet wordt vertrouwd door Enhanced Safe Browsing. Dat is de standaardmelding van Google voor een nieuwe ontwikkelaar in de Chrome Web Store, en Google zegt dat het opbouwen van vertrouwen meestal enkele maanden duurt. Het is geen bevinding over malware of beleid.

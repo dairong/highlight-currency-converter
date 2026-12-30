@@ -33,3 +33,5 @@ Faragha kwanza: kiasi unachoangazia hubadilishwa kwenye kompyuta yako mwenyewe n
 - Viwango huhifadhiwa kwa saa 20. Ikiwa kuonyesha upya kutashindikana, jedwali la mwisho lililohifadhiwa hutumika na kadi husema limepitwa na wakati. Katika Mipangilio unaweza kuweka seva ya viwango maalum ya hiari, Frankfurter ikiwa mbadala. Nakili uchunguzi dirishani husaidia ripoti za hitilafu na haina maandishi yaliyochaguliwa wala kiasi.
 
 Bure na chanzo wazi chini ya leseni ya MIT. Msimbo kamili wa chanzo uko GitHub katika https://github.com/dairong/highlight-currency-converter, ambapo unaweza kusoma hasa kiendelezi hufanya nini, kuripoti tatizo, au kupendekeza uboreshaji.
+
+Dokezo kuhusu onyo la usakinishaji la Chrome: ukitumia ulinzi ulioimarishwa, Chrome inaweza kusema kiendelezi hiki hakiaminiwi na Enhanced Safe Browsing. Hilo ni tangazo la kawaida la Google kwa msanidi mpya katika Chrome Web Store, na Google husema uaminifu kwa kawaida huchukua miezi michache kujengeka. Si uamuzi kuhusu programu hasidi au sera.

@@ -33,3 +33,5 @@ Privacidad ante todo: el importe que resaltas se convierte en tu propio ordenado
 - Las tasas se guardan en caché 20 horas. Si la actualización falla, se usa la última tabla guardada y la tarjeta indica que está desactualizada. En Ajustes puedes definir un servidor de tasas personalizado opcional, con Frankfurter como respaldo. Copiar diagnósticos en la ventana ayuda en informes de errores y no contiene texto seleccionado ni cantidades.
 
 Gratis y de código abierto con licencia MIT. El código fuente completo está en GitHub en https://github.com/dairong/highlight-currency-converter, donde puedes leer exactamente qué hace la extensión, informar de un problema o sugerir una mejora.
+
+Una nota sobre la advertencia de instalación de Chrome: si usas la protección mejorada, Chrome puede decir que Enhanced Safe Browsing no confía en esta extensión. Es el aviso habitual de Google para un desarrollador nuevo de Chrome Web Store, y Google dice que la confianza suele tardar unos meses en establecerse. No es una detección de malware ni de políticas.

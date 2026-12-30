@@ -33,3 +33,5 @@ Az adatvédelem az első: a kijelölt összeg a saját számítógépén váltó
 - Az árfolyamok 20 óráig gyorsítótárazódnak. Ha a frissítés sikertelen, az utoljára mentett táblázatot használja, és a kártya jelzi, hogy elavult. A Beállításokban opcionális egyéni árfolyamszerver adható meg, tartaléknak a Frankfurterrel. A Diagnosztika másolása az ablakban segít a hibajelentésekben, és nem tartalmaz kijelölt szöveget vagy összegeket.
 
 Ingyenes és nyílt forráskódú az MIT licenc alatt. A teljes forráskód a GitHub oldalon található: https://github.com/dairong/highlight-currency-converter, ahol elolvashatja, pontosan mit csinál a bővítmény, problémát jelenthet, vagy fejlesztést javasolhat.
+
+Megjegyzés a Chrome telepítési figyelmeztetéséről: ha fokozott védelmet használ, a Chrome azt mondhatja, hogy az Enhanced Safe Browsing nem tartja megbízhatónak ezt a bővítményt. Ez a Google szokásos értesítése egy új Chrome Web Store-fejlesztőről, és a Google szerint a bizalom kialakulása általában néhány hónapot vesz igénybe. Ez nem rosszindulatú szoftverre vagy szabályzatra vonatkozó megállapítás.

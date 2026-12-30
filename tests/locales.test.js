@@ -98,7 +98,7 @@ test("store listings reflect submitted capabilities, no future features", () => 
     const text = fs.readFileSync(
       path.join(ROOT, "store", "locales", `${locale}.md`), "utf8");
     for (const marker of ["Ctrl+Shift+Y", "30", "54", "20",
-                          "Frankfurter", "iframe"]) {
+                          "Frankfurter", "iframe", "Enhanced Safe Browsing"]) {
       assert.ok(text.toLowerCase().includes(marker.toLowerCase()), `${locale} missing ${marker}`);
     }
     assert.doesNotMatch(text, /whole page|Convert prices on this page/i,
@@ -120,6 +120,7 @@ test("store listings reflect submitted capabilities, no future features", () => 
   const listing = fs.readFileSync(
     path.join(ROOT, "STORE_LISTING.md"), "utf8");
   assert.match(listing, /which can be changed from Settings/);
+  assert.match(listing, /not trusted by Enhanced Safe Browsing/);
   const agents = fs.readFileSync(path.join(ROOT, "AGENTS.md"), "utf8");
   assert.match(agents, /Pre-submission store listing audit/);
 });

@@ -33,3 +33,5 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabi
 - 汇率缓存 20 小时。如果刷新失败，将使用上次保存的表，卡片会标明已过期。可在设置中指定可选的自定义汇率服务器，并以 Frankfurter 作为后备。弹出窗口中的“复制诊断信息”有助于报告问题，其中不包含选中的文本或金额。
 
 在 MIT 许可下免费且开源。完整源代码位于 GitHub 的 https://github.com/dairong/highlight-currency-converter，您可以在那里准确了解扩展程序的功能、报告问题或提出改进建议。
+
+关于 Chrome 安装警告的说明：如果您使用增强型保护，Chrome 可能会提示此扩展程序未获得 Enhanced Safe Browsing 的信任。这是 Google 对 Chrome 网上应用店新开发者的标准通知，Google 表示建立信任通常需要几个月。这并不表示发现了恶意软件或政策问题。

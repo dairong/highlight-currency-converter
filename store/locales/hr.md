@@ -33,3 +33,5 @@ Privatnost je na prvom mjestu: označeni iznos pretvara se na vašem računalu i
 - Tečajevi se predmemoriraju 20 sati. Ako osvježavanje ne uspije, koristi se zadnja spremljena tablica i kartica kaže da je zastarjela. U Postavkama možete postaviti neobavezni prilagođeni poslužitelj tečajeva, s Frankfurterom kao rezervom. Kopiraj dijagnostiku u prozoru pomaže u prijavama pogrešaka i ne sadrži odabrani tekst ni iznose.
 
 Besplatno i otvorenog koda pod licencom MIT. Cijeli izvorni kod je na GitHub na https://github.com/dairong/highlight-currency-converter, gdje možete pročitati što proširenje radi, prijaviti problem ili predložiti poboljšanje.
+
+Napomena o Chromeovu upozorenju pri instalaciji: ako upotrebljavate pojačanu zaštitu, Chrome može reći da Enhanced Safe Browsing ne vjeruje ovom proširenju. To je uobičajena Googleova obavijest za novog razvojnog programera u Chrome Web Storeu, a Google kaže da uspostava povjerenja općenito traje nekoliko mjeseci. To nije nalaz o zlonamjernom softveru ili pravilima.

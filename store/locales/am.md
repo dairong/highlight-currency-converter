@@ -33,3 +33,5 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabi
 - ተመኖች ለ20 ሰዓታት ይቀመጣሉ። ማደስ ካልተሳካ፣ በመጨረሻ የተቀመጠው ሰንጠረዥ ጥቅም ላይ ይውላል፣ ካርዱም ያረጀ መሆኑን ይናገራል። በቅንብሮች ውስጥ አማራጭ የራስዎ የተመን አገልጋይ ማስቀመጥ ይችላሉ፣ Frankfurter መጠባበቂያ ይሆናል። በብቅ-ባዩ ውስጥ ምርመራ ቅዳ ለስህተት ሪፖርቶች ይረዳል፣ የተመረጠ ጽሑፍም መጠኖችም የሉትም።
 
 በMIT ፈቃድ ስር ነጻ እና ክፍት ምንጭ። ሙሉ የምንጭ ኮዱ በGitHub ላይ በhttps://github.com/dairong/highlight-currency-converter ይገኛል፣ እዚያም ቅጥያው በትክክል ምን እንደሚያደርግ ማንበብ፣ ችግር ሪፖርት ማድረግ ወይም ማሻሻያ መጠቆም ትችላለህ።
+
+ስለ የChrome መጫኛ ማስጠንቅቂያ ማስታወሻ፦ የተሻሻለ ጥበቃን ከተጠቀሙ Chrome ይህ ቅጥያ በEnhanced Safe Browsing እንደማይታመን ሊናገር ይችላል። ይህ ለአዲስ የChrome Web Store ገንቢ የGoogle መደበኛ ማስታወቂያ ነው፤ እምነት በአጠቃላይ ለመገንባት ጥቂት ወራት ይወስዳል። ይህ የማልዌር ወይም የፖሊሲ ግኝት አይደለም።

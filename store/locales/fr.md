@@ -33,3 +33,5 @@ La vie privée d'abord : le montant surligné est converti sur votre propre ordi
 - Les taux sont mis en cache 20 heures. Si l’actualisation échoue, le dernier tableau enregistré est utilisé et la carte indique qu’il est ancien. Un serveur de taux personnalisé facultatif peut être défini dans les Paramètres, avec Frankfurter en secours. Copier les diagnostics dans la fenêtre aide pour les rapports de bogue, sans texte sélectionné ni montants.
 
 Gratuite et open source sous licence MIT. Le code source complet est sur GitHub à https://github.com/dairong/highlight-currency-converter, où vous pouvez lire exactement ce que fait l'extension, signaler un problème ou suggérer une amélioration.
+
+Une remarque sur l'avertissement d'installation de Chrome : si vous utilisez la protection renforcée, Chrome peut indiquer que cette extension n'est pas approuvée par Enhanced Safe Browsing. Il s'agit de l'avis habituel de Google pour un nouveau développeur du Chrome Web Store, et Google indique que la confiance prend généralement quelques mois à s'établir. Ce n'est ni une détection de logiciel malveillant ni un constat de politique.

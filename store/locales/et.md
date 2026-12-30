@@ -33,3 +33,5 @@ Privaatsus ennekõike: esiletõstetud summa teisendatakse sinu enda arvutis ja s
 - Kursid salvestatakse vahemällu 20 tunniks. Kui värskendamine ebaõnnestub, kasutatakse viimati salvestatud tabelit ja kaart märgib selle vananenuks. Seadetes saab määrata valikulise kohandatud kursiserveri, varuks Frankfurter. Kopeeri diagnostika hüpikaknas aitab veateadete puhul ega sisalda valitud teksti ega summasid.
 
 Tasuta ja avatud lähtekoodiga MIT-litsentsi alusel. Kogu lähtekood on GitHubis aadressil https://github.com/dairong/highlight-currency-converter, kus saad täpselt lugeda, mida laiendus teeb, teatada probleemist või pakkuda välja täiustuse.
+
+Märkus Chrome'i installihoiatuse kohta: kui kasutate täiustatud kaitset, võib Chrome öelda, et Enhanced Safe Browsing ei usalda seda laiendust. See on Google'i tavaline teade uue Chrome Web Store'i arendaja kohta ja Google ütleb, et usalduse kujunemine võtab tavaliselt paar kuud. See ei ole pahavara ega reeglite rikkumise tuvastamine.

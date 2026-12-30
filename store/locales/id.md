@@ -33,3 +33,5 @@ Privasi diutamakan: jumlah yang Anda sorot dikonversi di komputer Anda sendiri d
 - Kurs disimpan dalam cache selama 20 jam. Jika penyegaran gagal, tabel terakhir yang disimpan digunakan dan kartu menyatakan sudah usang. Server kurs kustom opsional dapat diatur di Setelan, dengan Frankfurter sebagai cadangan. Salin diagnostik di popup membantu laporan bug dan tidak berisi teks pilihan atau jumlah.
 
 Gratis dan sumber terbuka di bawah lisensi MIT. Kode sumber lengkap ada di GitHub di https://github.com/dairong/highlight-currency-converter, tempat Anda dapat membaca persis apa yang dilakukan ekstensi, melaporkan masalah, atau menyarankan perbaikan.
+
+Catatan tentang peringatan pemasangan Chrome: jika Anda menggunakan perlindungan yang ditingkatkan, Chrome mungkin mengatakan ekstensi ini tidak dipercaya oleh Enhanced Safe Browsing. Itu adalah pemberitahuan standar Google untuk developer Chrome Web Store baru, dan Google mengatakan kepercayaan umumnya memerlukan beberapa bulan untuk terbentuk. Ini bukan temuan malware atau kebijakan.

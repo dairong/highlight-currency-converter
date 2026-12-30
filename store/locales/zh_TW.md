@@ -33,3 +33,5 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabi
 - 匯率快取 20 小時。如果重新整理失敗，將使用上次儲存的表，卡片會標明已過期。可在設定中指定選用的自訂匯率伺服器，並以 Frankfurter 作為後備。彈出視窗中的「複製診斷資訊」有助於回報問題，其中不包含選取的文字或金額。
 
 在 MIT 授權下免費且開放原始碼。完整原始碼位於 GitHub 的 https://github.com/dairong/highlight-currency-converter，您可以在那裡準確了解擴充功能的功能、回報問題或提出改進建議。
+
+關於 Chrome 安裝警告的說明：如果您使用增強型保護，Chrome 可能會提示此擴充功能未獲得 Enhanced Safe Browsing 的信任。這是 Google 對 Chrome 線上應用程式商店新開發人員的標準通知，Google 表示建立信任通常需要幾個月。這並不表示發現了惡意軟體或政策問題。

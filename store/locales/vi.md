@@ -33,3 +33,5 @@ Quyền riêng tư là trước hết: số tiền bạn bôi đen được quy 
 - Tỷ giá được lưu đệm 20 giờ. Nếu làm mới thất bại, bảng đã lưu gần nhất được dùng và thẻ cho biết đã cũ. Trong Cài đặt bạn có thể đặt máy chủ tỷ giá tùy chỉnh tùy chọn, với Frankfurter dự phòng. Sao chép chẩn đoán trong cửa sổ giúp báo lỗi và không chứa văn bản đã chọn hay số tiền.
 
 Miễn phí và mã nguồn mở theo giấy phép MIT. Toàn bộ mã nguồn ở trên GitHub tại https://github.com/dairong/highlight-currency-converter, nơi bạn có thể đọc chính xác tiện ích làm gì, báo cáo sự cố hoặc đề xuất cải tiến.
+
+Lưu ý về cảnh báo cài đặt của Chrome: nếu bạn dùng tính năng bảo vệ nâng cao, Chrome có thể nói tiện ích này không được Enhanced Safe Browsing tin cậy. Đây là thông báo tiêu chuẩn của Google dành cho nhà phát triển mới trên Chrome Web Store, và Google cho biết việc tạo dựng niềm tin thường mất vài tháng. Đây không phải là kết luận về phần mềm độc hại hay chính sách.

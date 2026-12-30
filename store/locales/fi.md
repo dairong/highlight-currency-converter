@@ -33,3 +33,5 @@ Yksityisyys ensin: korostamasi summa muunnetaan omalla tietokoneellasi eikä sit
 - Kurssit välimuistitetaan 20 tunniksi. Jos päivitys epäonnistuu, käytetään viimeksi tallennettua taulukkoa ja kortti kertoo sen olevan vanhentunut. Asetuksissa voit määrittää valinnaisen oman kurssipalvelimen, varalla Frankfurter. Kopioi diagnostiikka ponnahdusikkunassa auttaa virheraporteissa eikä sisällä valittua tekstiä tai summia.
 
 Ilmainen ja avoimen lähdekoodin MIT-lisenssillä. Koko lähdekoodi on GitHub-palvelussa osoitteessa https://github.com/dairong/highlight-currency-converter, jossa voit lukea tarkasti, mitä laajennus tekee, ilmoittaa ongelmasta tai ehdottaa parannusta.
+
+Huomautus Chromen asennusvaroituksesta: jos käytät tehostettua suojausta, Chrome voi sanoa, ettei Enhanced Safe Browsing luota tähän laajennukseen. Tämä on Googlen tavallinen ilmoitus uudesta Chrome Web Store -kehittäjästä, ja Googlen mukaan luottamuksen syntyminen kestää yleensä muutaman kuukauden. Kyse ei ole haittaohjelma- tai käytäntölöydöksestä.

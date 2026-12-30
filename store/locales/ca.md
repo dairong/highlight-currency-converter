@@ -33,3 +33,5 @@ Privadesa primer: l'import que ressaltes es converteix al teu ordinador i mai s'
 - Els tipus es desen a la memòria cau 20 hores. Si l’actualització falla, s’usa l’última taula desada i la targeta indica que és antiga. A Configuració podeu definir un servidor de tipus personalitzat opcional, amb Frankfurter com a reserva. Copia els diagnòstics a la finestra ajuda en informes d’errors i no conté text seleccionat ni quantitats.
 
 Gratuïta i de codi obert amb llicència MIT. El codi font complet és a GitHub a https://github.com/dairong/highlight-currency-converter, on pots llegir exactament què fa l'extensió, informar d'un problema o suggerir una millora.
+
+Nota sobre l'avís d'instal·lació de Chrome: si utilitzeu la protecció millorada, Chrome pot dir que Enhanced Safe Browsing no confia en aquesta extensió. És l'avís habitual de Google per a un desenvolupador nou de Chrome Web Store, i Google diu que la confiança sol trigar uns quants mesos a establir-se. No és una detecció de programari maliciós ni de polítiques.

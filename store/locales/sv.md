@@ -33,3 +33,5 @@ Integritet först: beloppet du markerar räknas om på din egen dator och skicka
 - Kurser cachas i 20 timmar. Om uppdatering misslyckas används den senast sparade tabellen och kortet säger att den är inaktuell. I Inställningar kan du ange en valfri anpassad kursserver, med Frankfurter som reserv. Kopiera diagnostik i popupen hjälper vid felrapporter och innehåller ingen markerad text eller belopp.
 
 Gratis och öppen källkod under MIT-licensen. Hela källkoden finns på GitHub på https://github.com/dairong/highlight-currency-converter, där du kan läsa exakt vad tillägget gör, rapportera ett problem eller föreslå en förbättring.
+
+En anmärkning om Chromes installationsvarning: om du använder förstärkt skydd kan Chrome säga att det här tillägget inte är betrott av Enhanced Safe Browsing. Det är Googles vanliga meddelande för en ny utvecklare i Chrome Web Store, och Google säger att det vanligtvis tar några månader att bygga upp förtroende. Det är inte ett fynd om skadlig kod eller policy.

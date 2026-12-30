@@ -33,3 +33,5 @@ Privatnost je na prvom mestu: označeni iznos pretvara se na vašem računaru i 
 - Курсеви се кеширају 20 сати. Ако освежавање не успе, користи се последња сачувана табела и картица каже да је застарела. У Подешавањима можете поставити необавезни прилагођени сервер курсева, са Frankfurter као резервом. Копирај дијагностику у прозору помаже у пријавама грешака и не садржи изабрани текст ни износе.
 
 Besplatno i otvorenog koda pod licencom MIT. Ceo izvorni kod je na GitHub na https://github.com/dairong/highlight-currency-converter, gde možete da pročitate šta ekstenzija radi, prijavite problem ili predložite poboljšanje.
+
+Napomena o Chrome upozorenju pri instalaciji: ako koristite poboljšanu zaštitu, Chrome može da kaže da Enhanced Safe Browsing ne veruje ovom proširenju. To je uobičajeno Google obaveštenje za novog programera u Chrome veb prodavnici, a Google kaže da je za sticanje poverenja obično potrebno nekoliko meseci. To nije nalaz o zlonamernom softveru ili pravilima.

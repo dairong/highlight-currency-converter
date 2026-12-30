@@ -33,3 +33,5 @@ Privatumas svarbiausia: pažymėta suma konvertuojama jūsų kompiuteryje ir nie
 - Kursai talpinami 20 valandų. Jei atnaujinimas nepavyksta, naudojama paskutinė išsaugota lentelė, o kortelė nurodo, kad ji pasenusi. Nustatymuose galima nurodyti pasirenkamą pasirinktinį kursų serverį, atsarginis yra Frankfurter. Kopijuoti diagnostiką lange padeda pranešant apie klaidas ir joje nėra pasirinkto teksto ar sumų.
 
 Nemokama ir atvirojo kodo pagal MIT licenciją. Visas šaltinio kodas yra GitHub adresu https://github.com/dairong/highlight-currency-converter, kur galite tiksliai perskaityti, ką plėtinys daro, pranešti apie problemą ar pasiūlyti patobulinimą.
+
+Pastaba apie „Chrome“ diegimo įspėjimą: jei naudojate sustiprintą apsaugą, „Chrome“ gali pranešti, kad „Enhanced Safe Browsing“ nepasitiki šiuo plėtiniu. Tai įprastas „Google“ pranešimas apie naują „Chrome“ internetinės parduotuvės kūrėją, o „Google“ teigia, kad pasitikėjimui susiformuoti paprastai prireikia kelių mėnesių. Tai nėra kenkėjiškos programinės įrangos ar taisyklių pažeidimo nustatymas.

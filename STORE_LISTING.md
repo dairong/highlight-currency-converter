@@ -10,7 +10,8 @@ https://dairong.org/. This file describes the latest tagged build,
 1.5.0, which has not been submitted. Localized summaries and descriptions
 for 54 locales in `store/locales/` are refreshed for 1.4.14
 capabilities, menu label, adjacent-currency detection, and the
-changeable shortcut, still pending dashboard application. Applying them is tracked in issue #10, the v1.4.x release
+changeable shortcut, and the Enhanced Safe Browsing new-developer note,
+still pending dashboard application. Applying them is tracked in issue #10, the v1.4.x release
 issue.
 
 ## Name
@@ -85,6 +86,12 @@ Free and open source under the MIT licence. The full source code is on
 GitHub at https://github.com/dairong/highlight-currency-converter, where
 you can read exactly what the extension does, report a problem, or suggest
 an improvement.
+
+A note on Chrome's install warning: if you use Enhanced protection, Chrome
+may say this extension is not trusted by Enhanced Safe Browsing. That is
+Google's standard notice for a new Chrome Web Store developer, and Google
+says trust generally takes a few months to establish. It is not a malware
+or policy finding.
 
 ## Category
 

@@ -35,3 +35,5 @@ Privacy first: the amount you highlight is converted on your own computer and ne
 - Rates are cached for 20 hours. If a refresh fails, the last saved table is used and the card says it is stale. An optional custom rate server can be set in Settings, with Frankfurter as fallback. Copy diagnostics in the popup helps with bug reports and contains no highlighted text or amounts.
 
 Free and open source under the MIT licence. The full source code is on GitHub at https://github.com/dairong/highlight-currency-converter, where you can read exactly what the extension does, report a problem, or suggest an improvement.
+
+A note on Chrome's install warning: if you use Enhanced protection, Chrome may say this extension is not trusted by Enhanced Safe Browsing. That is Google's standard notice for a new Chrome Web Store developer, and Google says trust generally takes a few months to establish. It is not a malware or policy finding.

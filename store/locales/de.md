@@ -33,3 +33,5 @@ Datenschutz zuerst: Der markierte Betrag wird auf Ihrem eigenen Computer umgerec
 - Kurse werden 20 Stunden zwischengespeichert. Schlägt eine Aktualisierung fehl, wird die zuletzt gespeicherte Tabelle verwendet und die Karte kennzeichnet sie als veraltet. Ein optionaler eigener Kursserver kann in den Einstellungen festgelegt werden, mit Frankfurter als Rückfall. „Diagnose kopieren“ im Popup hilft bei Fehlerberichten und enthält keinen markierten Text und keine Beträge.
 
 Kostenlos und quelloffen unter der MIT-Lizenz. Der vollständige Quellcode steht auf GitHub unter https://github.com/dairong/highlight-currency-converter, wo Sie genau lesen können, was die Erweiterung tut, ein Problem melden oder eine Verbesserung vorschlagen können.
+
+Ein Hinweis zur Installationswarnung von Chrome: Wenn Sie den erweiterten Schutz verwenden, kann Chrome sagen, dass diese Erweiterung von Enhanced Safe Browsing nicht als vertrauenswürdig eingestuft wird. Das ist Googles üblicher Hinweis für einen neuen Entwickler im Chrome Web Store, und Google sagt, dass der Aufbau von Vertrauen in der Regel einige Monate dauert. Es handelt sich nicht um einen Malware- oder Richtlinienbefund.

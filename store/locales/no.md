@@ -33,3 +33,5 @@ Personvern først: beløpet du markerer, regnes om på din egen datamaskin og se
 - Kurser hurtigbufres i 20 timer. Hvis oppdatering mislykkes, brukes den sist lagrede tabellen, og kortet sier at den er utdatert. I Innstillinger kan du angi en valgfri tilpasset kursserver, med Frankfurter som reserve. Kopier diagnostikk i popupen hjelper ved feilrapporter og inneholder ingen merket tekst eller beløp.
 
 Gratis og åpen kildekode under MIT-lisensen. Hele kildekoden ligger på GitHub på https://github.com/dairong/highlight-currency-converter, der du kan lese nøyaktig hva utvidelsen gjør, rapportere et problem eller foreslå en forbedring.
+
+En merknad om Chromes installasjonsadvarsel: Hvis du bruker forbedret beskyttelse, kan Chrome si at denne utvidelsen ikke er klarert av Enhanced Safe Browsing. Det er Googles standardvarsel for en ny utvikler i Chrome Nettmarked, og Google sier at det vanligvis tar noen måneder å bygge tillit. Det er ikke en konklusjon om skadelig programvare eller retningslinjer.

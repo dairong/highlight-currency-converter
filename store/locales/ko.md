@@ -33,3 +33,5 @@ Prepared for the Chrome Web Store dashboard. Refreshed for version 1.4.14 capabi
 - 환율은 20시간 캐시됩니다. 새로고침에 실패하면 마지막으로 저장된 표를 사용하고 카드에 오래된 정보임을 표시합니다. 설정에서 선택적 사용자 지정 환율 서버를 지정할 수 있으며 Frankfurter로 대체됩니다. 팝업의 진단 복사 기능은 오류 보고에 도움이 되며 선택한 텍스트나 금액은 포함되지 않습니다.
 
 MIT 라이선스에 따라 무료이며 오픈 소스입니다. 전체 소스 코드는 GitHub의 https://github.com/dairong/highlight-currency-converter에 있으며, 확장 프로그램이 정확히 무엇을 하는지 읽거나, 문제를 신고하거나, 개선을 제안할 수 있습니다.
+
+Chrome 설치 경고에 대한 안내: 향상된 보호 기능을 사용하는 경우 Chrome에서 이 확장 프로그램이 Enhanced Safe Browsing의 신뢰를 받지 못한다고 표시할 수 있습니다. 이는 Chrome Web Store의 신규 개발자에 대한 Google의 일반적인 안내이며, Google에 따르면 신뢰가 형성되기까지 보통 몇 달이 걸립니다. 악성 코드나 정책 위반 판정이 아닙니다.

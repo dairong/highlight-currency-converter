@@ -33,3 +33,5 @@ Privacidade em primeiro lugar: o valor destacado é convertido no seu próprio c
 - As taxas ficam em cache por 20 horas. Se a atualização falhar, usa-se a última tabela guardada e o cartão indica que está desatualizada. Nas Definições pode definir um servidor de taxas personalizado opcional, com o Frankfurter como alternativa. Copiar diagnósticos no pop-up ajuda em relatórios de erros e não contém texto selecionado nem valores.
 
 Gratuita e de código aberto sob a licença MIT. O código-fonte completo está no GitHub em https://github.com/dairong/highlight-currency-converter, onde pode ler exatamente o que a extensão faz, relatar um problema ou sugerir uma melhoria.
+
+Uma nota sobre o aviso de instalação do Chrome: se utilizar a proteção melhorada, o Chrome pode dizer que esta extensão não é considerada fidedigna pelo Enhanced Safe Browsing. É o aviso habitual da Google para um novo programador da Chrome Web Store e a Google afirma que a confiança demora geralmente alguns meses a estabelecer-se. Não se trata de uma deteção de malware nem de uma conclusão sobre políticas.
