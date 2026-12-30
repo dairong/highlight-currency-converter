@@ -80,7 +80,8 @@ test("prepared store listings exist for every locale", () => {
     const text = fs.readFileSync(file, "utf8");
     assert.match(text, /## Summary/, locale);
     assert.match(text, /## Description/, locale);
-    assert.match(text, /not on the Chrome Web Store yet/, locale);
+    assert.match(text, /Prepared for the Chrome Web Store dashboard/, locale);
+    assert.doesNotMatch(text, /not on the Chrome Web Store yet/, locale);
     const summary = text.split("## Summary")[1]
       .split("## Description")[0].trim();
     assert.ok(summary.length <= 132,
