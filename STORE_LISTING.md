@@ -3,14 +3,14 @@
 Listing copy and reviewer answers for Highlight Currency Converter.
 Version 1.3.2 was submitted on December 28, 2026 and published on
 December 29, 2026. Version 1.4.14 was submitted on December 29, 2026
-from its tag, as recorded in `store/SUBMISSION_1.4.14.md`, so the
-whole-page prototype in 1.5.0 is not included. It is pending review
-with automatic publishing after approval. The developer Official URL
-is the verified https://dairong.org/. This file describes the latest tagged build,
+from its tag and published on December 30, 2026, as recorded in
+`store/SUBMISSION_1.4.14.md`, so the whole-page prototype in 1.5.0 is
+not included. The developer Official URL is the verified
+https://dairong.org/. This file describes the latest tagged build,
 1.5.0, which has not been submitted. Localized summaries and descriptions
 for 54 locales in `store/locales/` are refreshed for 1.4.14
 capabilities, menu label, adjacent-currency detection, and the
-changeable shortcut, ready to apply after 1.4.14 publishes. Applying them is tracked in issue #10, the v1.4.x release
+changeable shortcut, still pending dashboard application. Applying them is tracked in issue #10, the v1.4.x release
 issue.
 
 ## Name
@@ -153,8 +153,9 @@ Tools, under the Productivity group, as selected in the dashboard.
   the publisher account, not a personal address.
 - [x] Developer account set up and version 1.3.2 published.
 - [x] Screenshots refreshed and uploaded with the 1.4.14 submission.
-- [x] `store/locales/` copy refreshed for 1.4.14; apply localized
-  listings after 1.4.14 publishes (tracked in issue #10).
+- [ ] Apply refreshed localized listings from `store/locales/` in the
+  dashboard; still pending application after 1.4.14 publication
+  (tracked in issue #10).
 
 ## Package
 
