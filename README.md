@@ -18,8 +18,7 @@ Version history and release status live in [CHANGELOG.md](CHANGELOG.md).
 ## Install
 
 Install it from the
-[Chrome Web Store](https://chromewebstore.google.com/detail/omifbadoogdlibdiloadpbphfpnhjncd)
-(pending Chrome Web Store approval).
+[Chrome Web Store](https://chromewebstore.google.com/detail/omifbadoogdlibdiloadpbphfpnhjncd).
 
 ### Install from source
 
