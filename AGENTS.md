@@ -6,6 +6,7 @@ This file is for any AI agent working in this repository. `CLAUDE.md` imports it
 
 This repo follows the Superpowers workflow (obra/superpowers, MIT), adapted. David's explicit instructions override it where they conflict. No telemetry, no visual companion.
 
+- When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code.
 - Size the work first. Small fixes take the lightweight path: pinpoint, fix, test, verify. Medium changes get a short spec in the issue and a brief plan. Large or risky changes get options and a recorded decision before code.
 - Check existing libraries and Chrome platform APIs before hand-building. This extension deliberately has zero dependencies; adding one needs a recorded reason.
 - Test-driven where practical, regression proof always. Every bug fix requires a regression test or harness assertion that fails before the fix and passes after, where mechanically possible. Parser, detection, rate validation, and message handling changes start with a failing test. No delete-and-rewrite rule: if code was written before its test, show the test catches the bug by reverting or mutating the fix where feasible and watching it fail, then restore and watch it pass.
